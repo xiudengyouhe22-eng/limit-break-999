@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>あなたの1日、レシートにします｜8つの二択で今日の値段が出る</title>
+<meta name="description" content="8つの二択を12秒で選ぶと、あなたの1日が感熱レシートになって出てきます。合計金額・睡眠時間・幸福度・称号つき。無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="脳汁ゲー案内所">
+<meta property="og:title" content="あなたの1日、レシートにします">
+<meta property="og:description" content="8つの二択を12秒で選ぶと、あなたの1日が感熱レシートになって出てきます。合計金額・睡眠時間・幸福度・称号つき。">
+<meta property="og:url" content="https://xiudengyouhe22-eng.github.io/limit-break-999/14-receipt-life/">
+<meta property="og:image" content="https://xiudengyouhe22-eng.github.io/limit-break-999/14-receipt-life/ogp.png">
+<meta property="og:image:secure_url" content="https://xiudengyouhe22-eng.github.io/limit-break-999/14-receipt-life/ogp.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="あなたの1日、レシートにします">
+<meta name="twitter:description" content="8つの二択を12秒で選ぶと、あなたの1日が感熱レシートになって出てきます。合計金額・睡眠時間・幸福度・称号つき。">
+<meta name="twitter:image" content="https://xiudengyouhe22-eng.github.io/limit-break-999/14-receipt-life/ogp.png">
+<meta name="theme-color" content="#0c110d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="1日レシート">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;height:100%;width:100%;background:#070a08;color:#f3efe2;overflow:hidden;
+    overscroll-behavior:none;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;}
+  #stage{position:fixed;inset:0;overflow:hidden;touch-action:none;
+    background:
+      radial-gradient(120% 60% at 50% -10%, #2c4a33 0%, #16211a 45%, #0a0e0b 78%, #070a08 100%),
+      #070a08;}
+  /* ---- store shelf glow in the dark ---- */
+  #store{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+  #store .glow{position:absolute;border-radius:50%;filter:blur(46px);opacity:.5;}
+  #store .g1{width:320px;height:120px;left:-60px;top:150px;background:#6fd08a;}
+  #store .g2{width:300px;height:110px;right:-70px;top:230px;background:#ffd166;opacity:.28;}
+  #store .g3{width:280px;height:200px;left:40px;bottom:-40px;background:#2a6d47;opacity:.35;}
+  #store .shelf{position:absolute;left:-10%;right:-10%;height:2px;background:linear-gradient(90deg,transparent,rgba(180,230,190,.16),transparent);}
+  #store .s1{top:170px;} #store .s2{top:262px;} #store .s3{top:352px;}
+
+  /* ---- printer ---- */
+  #printer{position:absolute;left:0;right:0;top:0;height:calc(88px + env(safe-area-inset-top));z-index:13;
+    background:linear-gradient(180deg,#33392f 0%,#242a22 42%,#161b15 76%,#0e120e 100%);
+    border-bottom:1px solid rgba(0,0,0,.6);
+    box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.13);}
+  #printer .brand{position:absolute;left:16px;top:calc(10px + env(safe-area-inset-top));display:flex;align-items:center;gap:9px;}
+  #printer .mark{width:22px;height:22px;border-radius:6px;background:linear-gradient(145deg,#7ef0a6,#1f9e58);
+    box-shadow:0 0 16px rgba(110,240,160,.55);display:flex;align-items:center;justify-content:center;font-size:12px;color:#06220f;font-weight:900;}
+  #printer .lg{font-size:15px;font-weight:900;letter-spacing:.06em;color:#dff7e6;line-height:1;}
+  #printer .lg small{display:block;margin-top:4px;font-size:7.5px;letter-spacing:.32em;color:#7fb894;font-weight:700;}
+  #printer .led{position:absolute;right:64px;top:calc(16px + env(safe-area-inset-top));width:7px;height:7px;border-radius:50%;
+    background:#4dff8f;box-shadow:0 0 10px #4dff8f;animation:led 1.6s infinite;}
+  @keyframes led{0%,88%{opacity:1}92%{opacity:.15}100%{opacity:1}}
+  #mute{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top));width:38px;height:38px;z-index:14;
+    border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#bfe7cd;
+    font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  #mute:active{transform:scale(.92);}
+  #cutflash{position:absolute;left:0;right:0;top:64%;height:3px;z-index:7;pointer-events:none;
+    background:linear-gradient(90deg,transparent,#fff,transparent);opacity:0;}
+  #cutflash.on{animation:cutf .45s ease-out;}
+  @keyframes cutf{0%{opacity:0;transform:translateY(0) scaleX(.3)}18%{opacity:1;transform:translateY(0) scaleX(1)}
+    100%{opacity:0;transform:translateY(-40px) scaleX(1)}}
+  #printer .slot{position:absolute;left:5%;right:5%;bottom:6px;height:9px;border-radius:4px;
+    background:#040604;box-shadow:inset 0 3px 6px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.16);}
+  #printer .slot:after{content:"";position:absolute;left:8px;right:8px;top:2px;height:1px;background:rgba(140,255,180,.12);}
+  #printer .cutter{position:absolute;left:5%;right:5%;bottom:15px;height:3px;
+    background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.22),rgba(255,255,255,.05));}
+
+  /* ---- receipt ---- */
+  #paperWrap{position:absolute;left:0;right:0;top:calc(88px + env(safe-area-inset-top));bottom:0;z-index:4;
+    display:flex;justify-content:center;align-items:flex-start;overflow:hidden;padding:0;}
+  #paper{position:relative;width:calc(100% - 26px);max-width:372px;min-height:0;
+    background:linear-gradient(180deg,#fdfbf2 0%,#faf6ea 34%,#f6f1e1 72%,#f1ebd9 100%);
+    border-radius:1px;color:#1a1712;padding:14px 16px 26px;
+    box-shadow:0 14px 34px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.5) inset,
+      inset 18px 0 22px -18px rgba(90,80,50,.28),inset -18px 0 22px -18px rgba(90,80,50,.28);
+    transform-origin:top center;will-change:transform;overflow:visible;}
+  #paper:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:1px;
+    background:repeating-linear-gradient(180deg,rgba(120,105,70,.045) 0 1px,transparent 1px 4px);opacity:.7;}
+  #paper:after{content:"";position:absolute;left:-1px;right:-1px;bottom:-9px;height:10px;pointer-events:none;
+    background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="10" viewBox="0 0 14 10"><path d="M0 0H14L7 10Z" fill="%23f1ebd9"/></svg>') repeat-x;
+    background-size:14px 10px;}
+  #paper .curl{position:absolute;left:-2px;right:-2px;bottom:-16px;height:18px;pointer-events:none;
+    background:radial-gradient(60% 100% at 50% 0%,rgba(0,0,0,.35),transparent 70%);filter:blur(2px);}
+
+  #pLines{display:flex;flex-direction:column-reverse;}
+  #pHead{text-align:center;padding-bottom:2px;}
+  #pHead .store{font-size:17px;font-weight:900;letter-spacing:.14em;line-height:1.1;}
+  #pHead .en{font-size:6.5px;letter-spacing:.42em;color:#6c6555;font-weight:700;margin-top:2px;}
+  #pHead .addr,#pHead .tel{font-size:6.5px;color:#7a7261;margin-top:1px;letter-spacing:.02em;}
+  #pHead .dt{font-size:8.5px;color:#3e382c;margin-top:3px;font-variant-numeric:tabular-nums;}
+  #pHead .reg{font-size:6.5px;color:#7a7261;margin-top:1px;}
+  #pHead .hrule{height:1px;margin:6px 0 2px;background:repeating-linear-gradient(90deg,#b9b19c 0 3px,transparent 3px 6px);}
+
+  .ln{position:relative;display:flex;align-items:baseline;gap:4px;padding:4px 0 5px;
+    border-bottom:1px solid rgba(140,128,96,.16);transform-origin:left center;}
+  .ln .nm{font-weight:800;letter-spacing:.01em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ln .ld{flex:1 1 auto;min-width:6px;border-bottom:1px dotted rgba(90,80,55,.4);transform:translateY(-3px);}
+  .ln .am{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap;
+    font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;}
+  #paper.play .ln .nm{font-size:13px;color:#6a6252;transition:font-size .16s,color .16s;}
+  #paper.play .ln .am{font-size:12px;color:#6a6252;transition:font-size .16s,color .16s;}
+  #paper.play .ln.l1 .nm{font-size:18px;color:#2b261d;}
+  #paper.play .ln.l1 .am{font-size:17px;color:#2b261d;}
+  #paper.play .ln.l0 .nm{font-size:25px;color:#0f0d09;font-weight:900;letter-spacing:-.01em;}
+  #paper.play .ln.l0 .am{font-size:24px;color:#0f0d09;font-weight:900;}
+  #paper.play .ln.l0{border-bottom:none;padding:6px 0 8px;}
+  #paper.play #pHead{opacity:.78;}
+  #paper.play .ln.l0:after{content:"";position:absolute;left:-6px;right:-6px;top:4px;bottom:6px;z-index:-1;
+    background:linear-gradient(90deg,rgba(180,240,200,.22),rgba(180,240,200,0));border-radius:2px;}
+  .ln.printing{animation:inkIn .26s steps(10,end) both;}
+  @keyframes inkIn{from{clip-path:inset(0 0 100% 0);opacity:.4;}to{clip-path:inset(0 0 0 0);opacity:1;}}
+  @keyframes feed{0%{transform:translateY(-3px)}55%{transform:translateY(2px)}100%{transform:translateY(0)}}
+  #paper.feeding{animation:feed .18s ease-out;}
+
+  /* ---- question panel ---- */
+  #qPanel{position:absolute;left:0;right:0;bottom:0;z-index:9;
+    padding:10px 14px calc(14px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(9,12,9,.86) 0%,rgba(8,11,8,.97) 34%,#070a08 100%);
+    border-top:1px solid rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transform:translateY(0);transition:transform .3s cubic-bezier(.4,0,.2,1),opacity .25s;}
+  #qPanel.hide{transform:translateY(112%);opacity:0;pointer-events:none;}
+  #qMeta{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;}
+  #qCount{font-size:10px;letter-spacing:.2em;color:#85b598;font-weight:800;font-variant-numeric:tabular-nums;}
+  #qClock{font-size:10px;letter-spacing:.16em;color:#6d7f70;font-weight:700;}
+  #qTimer{height:3px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:10px;}
+  #qTimer i{display:block;height:100%;width:100%;border-radius:2px;
+    background:linear-gradient(90deg,#3ddc84,#c8f06a);transform-origin:left center;}
+  #qText{font-size:19px;font-weight:900;letter-spacing:.02em;line-height:1.35;text-align:center;
+    min-height:52px;display:flex;align-items:center;justify-content:center;color:#f6f3e7;
+    text-shadow:0 2px 12px rgba(0,0,0,.6);}
+  #qText em{font-style:normal;color:#c8f06a;}
+  .choices{display:flex;gap:9px;margin-top:9px;}
+  .ch{flex:1 1 0;min-width:0;height:70px;border:none;border-radius:14px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:5px;position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#fbf8ec,#e7e1cd);color:#17140f;
+    box-shadow:0 4px 0 #b3ab92,0 8px 18px rgba(0,0,0,.45);
+    font-family:inherit;transition:transform .07s,box-shadow .07s,background .12s;
+    padding:0 8px;touch-action:manipulation;}
+  .ch .lb{font-size:16px;font-weight:900;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ch .ar{font-size:15px;opacity:.5;font-weight:900;}
+  .ch:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:#ffb347;}
+  .ch.right:before{background:#5fd0ff;}
+  .ch:active{transform:translateY(3px);box-shadow:0 1px 0 #b3ab92,0 4px 10px rgba(0,0,0,.4);}
+  .ch.pick{background:linear-gradient(180deg,#d8ffb0,#a7ee6e);box-shadow:0 0 0 3px rgba(200,240,106,.5),0 4px 0 #6ea43e;}
+  .ch.pick:after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.5);animation:flash .34s ease-out forwards;}
+  @keyframes flash{from{opacity:.9}to{opacity:0}}
+  #qHint{text-align:center;font-size:10px;color:#5f7064;margin-top:8px;letter-spacing:.08em;}
+
+  /* ---- start screen ---- */
+  #startScr{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:0;padding:calc(96px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+    background:radial-gradient(ellipse at 50% 40%,rgba(10,20,13,.72) 0%,rgba(6,9,7,.94) 62%,#070a08 100%);
+    opacity:0;pointer-events:none;transition:opacity .32s;}
+  #startScr.show{opacity:1;pointer-events:auto;}
+  .ts{position:relative;width:100%;max-width:330px;padding:20px 18px 26px;text-align:center;
+    background:linear-gradient(180deg,#fdfbf3,#f4efdf);color:#17140f;border-radius:2px;
+    box-shadow:0 18px 44px rgba(0,0,0,.62);transform:rotate(-.8deg);}
+  .ts:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:9px;
+    background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="9" viewBox="0 0 14 9"><path d="M0 0H14L7 9Z" fill="%23f4efdf"/></svg>') repeat-x;}
+  .ts .k{font-size:9px;letter-spacing:.42em;color:#8b8272;font-weight:800;}
+  .ts .m{margin-top:12px;font-size:12px;font-weight:800;color:#5f5748;letter-spacing:.14em;}
+  .ts .t{margin-top:4px;font-size:29px;font-weight:900;line-height:1.18;letter-spacing:-.01em;}
+  .ts .t b{display:block;font-size:33px;letter-spacing:-.02em;
+    background:linear-gradient(180deg,#1d1a12,#4a412c);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .ts .s{margin-top:12px;font-size:11.5px;line-height:1.75;color:#5c5546;font-weight:700;}
+  .ts .rule{height:1px;margin:14px 0 10px;background:repeating-linear-gradient(90deg,#b9b19c 0 3px,transparent 3px 6px);}
+  .ts .row{display:flex;justify-content:space-between;font-size:10px;color:#6b6353;font-weight:800;letter-spacing:.06em;}
+  .ts .row b{font-variant-numeric:tabular-nums;color:#1a1712;letter-spacing:.18em;}
+  #startBtn{margin-top:22px;width:100%;max-width:330px;height:64px;border:none;border-radius:16px;cursor:pointer;
+    font-family:inherit;font-size:19px;font-weight:900;letter-spacing:.08em;color:#04220f;
+    background:linear-gradient(180deg,#9bf07a,#37c46b);box-shadow:0 6px 0 #1c8446,0 14px 30px rgba(55,196,107,.32);
+    transition:transform .07s,box-shadow .07s;}
+  #startBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #1c8446,0 8px 18px rgba(55,196,107,.3);}
+  .tsNote{margin-top:14px;font-size:10.5px;color:#7f9488;letter-spacing:.06em;text-align:center;line-height:1.7;}
+  .tsFoot{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;
+    font-size:9px;color:#4d5c52;letter-spacing:.1em;}
+
+  /* ---- result shelf ---- */
+  body.res #paperWrap{bottom:calc(84px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;}
+  body.res #paper{width:calc(100% - 20px);max-width:378px;padding:13px 16px 20px;}
+  #paper.result .ln .nm{font-size:13.5px;}
+  #paper.result .ln .am{font-size:13px;}
+  #paper.result .ln{padding:2.5px 0 3.5px;}
+  #paper.result #pHead{text-align:center;}
+  #paper.result #pHead .store{font-size:19px;}
+  #paper.result #pHead .en{font-size:7px;}
+  #paper.result #pHead .addr,#paper.result #pHead .tel{font-size:7px;}
+  #paper.result #pHead .dt{font-size:9px;}
+  #paper.result #pHead .reg{font-size:7px;}
+  #pLines.normal{flex-direction:column;}
+  .rule{height:1px;margin:7px 0;background:repeating-linear-gradient(90deg,#b3aa93 0 3px,transparent 3px 6px);}
+  #pTail{display:none;}
+  #paper.result #pTail{display:block;opacity:0;transition:opacity .2s;}
+  #paper.result #pTail.on{opacity:1;}
+  .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:800;
+    color:#2a251c;padding:2px 0;font-variant-numeric:tabular-nums;}
+  .row span:last-child{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.02em;}
+  .row.total{font-size:15px;font-weight:900;color:#0f0d09;padding:4px 0 2px;}
+  .row.total span:last-child{font-size:25px;letter-spacing:-.02em;}
+  .row.small{font-size:9px;color:#7b7361;font-weight:700;padding:0;}
+  .row.small span:last-child{font-size:9px;}
+
+  #tStamp{display:none;margin:10px auto 6px;width:max-content;max-width:100%;padding:6px 12px;
+    border:2px solid #b83a2e;border-radius:3px;color:#b83a2e;transform:rotate(-6deg);text-align:center;
+    box-shadow:0 0 0 1px rgba(184,58,46,.35) inset;opacity:0;}
+  #paper.result #tStamp{display:block;}
+  #tStamp span{display:block;font-size:7.5px;letter-spacing:.34em;font-weight:800;opacity:.85;}
+  #tStamp b{display:block;font-size:19px;font-weight:900;letter-spacing:.02em;line-height:1.2;margin-top:1px;}
+  #tStamp.on{animation:stampIn .26s cubic-bezier(.2,1.6,.4,1) both;}
+  @keyframes stampIn{0%{opacity:0;transform:rotate(-6deg) scale(1.9);}60%{opacity:1;}100%{opacity:1;transform:rotate(-6deg) scale(1);}}
+  .bc{display:none;margin:8px auto 4px;text-align:center;}
+  #paper.result .bc{display:block;}
+  .bc canvas{width:190px;height:40px;display:block;margin:0 auto;opacity:.9;}
+  .bc .num{font-size:8px;letter-spacing:.16em;color:#5d5647;font-variant-numeric:tabular-nums;margin-top:2px;
+    font-family:ui-monospace,Menlo,monospace;}
+  .thanks{font-size:8.5px;text-align:center;color:#6f6757;margin-top:7px;letter-spacing:.06em;}
+  .url{font-size:6.5px;text-align:center;color:#9a9281;margin-top:3px;letter-spacing:.02em;
+    font-family:ui-monospace,Menlo,monospace;}
+
+  /* ---- result bar ---- */
+  #resBar{position:absolute;left:0;right:0;bottom:0;z-index:11;height:calc(76px + env(safe-area-inset-bottom));
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;
+    background:linear-gradient(180deg,rgba(9,12,9,.94),#070a08);border-top:1px solid rgba(255,255,255,.08);
+    transform:translateY(120%);transition:transform .3s cubic-bezier(.4,0,.2,1);}
+  #resBar.on{transform:translateY(0);}
+  .rb{flex:1 1 0;height:54px;border-radius:13px;border:1px solid rgba(255,255,255,.14);cursor:pointer;
+    background:rgba(255,255,255,.07);color:#e9f5ec;font-family:inherit;font-size:12.5px;font-weight:900;
+    letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;}
+  .rb .ic{font-size:16px;line-height:1;}
+  .rb.save{background:linear-gradient(180deg,#9bf07a,#37c46b);color:#04220f;border-color:transparent;box-shadow:0 4px 0 #1c8446;}
+  .rb:active{transform:scale(.96);}
+
+  /* ---- image modal ---- */
+  #imgModal{position:fixed;inset:0;z-index:30;background:rgba(4,6,5,.92);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:12px;padding:24px;opacity:0;pointer-events:none;transition:opacity .25s;}
+  #imgModal.on{opacity:1;pointer-events:auto;}
+  #shot{max-width:min(88vw,340px);max-height:64vh;border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.7);}
+  #imgModal .hint{font-size:12px;color:#b9cabc;letter-spacing:.04em;text-align:center;line-height:1.7;}
+  #imgModal .mrow{display:flex;gap:8px;width:100%;max-width:340px;}
+  #imgModal button{flex:1;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.08);color:#eaf6ee;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer;}
+  #imgModal button.pri{background:linear-gradient(180deg,#9bf07a,#37c46b);color:#04220f;border-color:transparent;}
+
+  #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,8px);
+    background:rgba(12,20,14,.94);border:1px solid rgba(140,240,170,.3);color:#dff7e6;font-size:12px;font-weight:800;
+    padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;}
+  #toast.on{opacity:1;transform:translate(-50%,0);}
+
+  @media (min-height:760px){ #qText{font-size:20px;} }
+  @media (min-width:520px){
+    #stage:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);}
+    #printer,#paperWrap,#qPanel,#resBar,#startScr{left:50%;right:auto;width:430px;transform:translateX(-50%);}
+    #mute{left:50%;right:auto;margin-left:155px;}
+    #qPanel.hide{transform:translateX(-50%) translateY(112%);}
+    #resBar{transform:translateX(-50%) translateY(120%);}
+    #resBar.on{transform:translateX(-50%) translateY(0);}
+    #startScr{transform:translateX(-50%);}
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="store"><i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i>
+    <i class="shelf s1"></i><i class="shelf s2"></i><i class="shelf s3"></i></div>
+
+  <div id="printer">
+    <div class="brand"><span class="mark">脳</span><span class="lg">脳汁マート<small>NOUJIRU MART</small></span></div>
+    <i class="led"></i>
+    <div class="cutter"></div>
+    <div class="slot"></div>
+  </div>
+  <button id="mute" aria-label="サウンド">🔊</button>
+
+  <div id="paperWrap">
+    <div id="cutflash"></div>
+    <div id="paper" class="play">
+      <div id="pLines"></div>
+      <div id="pTail"></div>
+      <div class="curl"></div>
+    </div>
+  </div>
+
+  <div id="qPanel" class="hide">
+    <div id="qMeta"><span id="qCount">1 / 8</span><span id="qClock">のこり 1.5s</span></div>
+    <div id="qTimer"><i id="qTimerFill"></i></div>
+    <div id="qText">残業、引き受ける？</div>
+    <div class="choices">
+      <button class="ch left" data-side="l"><span class="ar">←</span><span class="lb">引き受ける</span></button>
+      <button class="ch right" data-side="r"><span class="lb">断る</span><span class="ar">→</span></button>
+    </div>
+    <div id="qHint">左右にスワイプでも選べます</div>
+  </div>
+
+  <div id="startScr">
+    <div class="ts">
+      <div class="k">NOUJIRU MART 24h</div>
+      <div class="m">本日のお買い上げ</div>
+      <div class="t">あなたの1日、<b>レシートにします</b></div>
+      <div class="s">8つの二択を、12秒で。<br>選んだぶんだけ、紙に残ります。</div>
+      <div class="rule"></div>
+      <div class="row"><span>合計</span><b>￥? ? ? ?</b></div>
+      <div class="row"><span>睡眠</span><b>?.?h</b></div>
+      <div class="row"><span>幸福度</span><b>??%</b></div>
+    </div>
+    <button id="startBtn">レジを打つ</button>
+    <div class="tsNote">左右スワイプ／タップ　·　1問1.5秒<br>音が出ます（右上でミュート）</div>
+    <div class="tsFoot">無料・登録不要｜脳汁ゲー案内所</div>
+  </div>
+
+  <div id="resBar">
+    <button class="rb save" id="saveBtn"><span class="ic">⬇</span><span>画像で保存</span></button>
+    <button class="rb" id="xBtn"><span class="ic">𝕏</span><span>Xでシェア</span></button>
+    <button class="rb" id="againBtn"><span class="ic">↻</span><span>もう一回</span></button>
+  </div>
+
+  <div id="imgModal">
+    <img id="shot" alt="あなたの1日のレシート">
+    <div class="hint">長押しで保存できます<br>Xに貼るときは画像を添付してください</div>
+    <div class="mrow">
+      <button class="pri" id="modalShare">共有する</button>
+      <button id="modalClose">閉じる</button>
+    </div>
+  </div>
+  <div id="toast"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(s){ return document.querySelector(s); };
+var clamp = function(v,a,b){ return v<a?a:(v>b?b:v); };
+var fmt = function(n){ return (n<0?"−":"") + Math.abs(Math.round(n)).toLocaleString("ja-JP"); };
+var yen = function(n){ return "¥" + fmt(n); };
+
+/* =========================================================
+   audio
+   ========================================================= */
+var AC=null, master=null, muted=false;
+try{ muted = localStorage.getItem("receipt_muted")==="1"; }catch(e){}
+function ensureAudio(){
+  if(!AC){
+    var C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return;
+    AC = new C();
+    master = AC.createGain();
+    master.gain.value = muted ? 0 : 0.55;
+    master.connect(AC.destination);
+  }
+  if(AC.state === "suspended"){ AC.resume(); }
+}
+var noiseBuf=null;
+function getNoise(){
+  if(noiseBuf) return noiseBuf;
+  var len = Math.floor(AC.sampleRate*1.2);
+  var b = AC.createBuffer(1, len, AC.sampleRate);
+  var d = b.getChannelData(0);
+  for(var i=0;i<len;i++){ d[i] = (Math.random()*2-1) * (1 - i/len*0.2); }
+  noiseBuf = b; return b;
+}
+function printSound(dur, freq, vol){
+  if(!AC) return;
+  var t0 = AC.currentTime;
+  dur = dur || 0.24; freq = freq || 2500; vol = vol || 0.5;
+  var src = AC.createBufferSource(); src.buffer = getNoise(); src.loop = true;
+  var bp = AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value = freq; bp.Q.value = 1.1;
+  var hp = AC.createBiquadFilter(); hp.type="highpass"; hp.frequency.value = 700;
+  var g = AC.createGain(); g.gain.value = 0;
+  src.connect(bp); bp.connect(hp); hp.connect(g); g.connect(master);
+  var steps = Math.max(4, Math.floor(dur/0.022));
+  for(var i=0;i<steps;i++){
+    var tt = t0 + i*(dur/steps);
+    g.gain.setValueAtTime(0.0001, tt);
+    g.gain.exponentialRampToValueAtTime(vol*(0.55+Math.random()*0.6), tt+0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, tt + (dur/steps)*0.86);
+  }
+  src.start(t0); src.stop(t0+dur+0.03);
+  // motor thump
+  var o = AC.createOscillator(); o.type="sawtooth"; o.frequency.value = 78;
+  var og = AC.createGain(); og.gain.value = 0;
+  o.connect(og); og.connect(master);
+  og.gain.setValueAtTime(0.0001,t0); og.gain.linearRampToValueAtTime(0.035,t0+0.02);
+  og.gain.linearRampToValueAtTime(0.0001,t0+dur);
+  o.start(t0); o.stop(t0+dur+0.02);
+}
+function tone(f, when, dur, type, vol){
+  if(!AC) return;
+  var t0 = AC.currentTime + (when||0);
+  var o = AC.createOscillator(); o.type = type||"square"; o.frequency.value = f;
+  var g = AC.createGain(); g.gain.value = 0;
+  o.connect(g); g.connect(master);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol||0.16, t0+0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0+(dur||0.07));
+  o.start(t0); o.stop(t0+(dur||0.07)+0.02);
+}
+function cutSound(){
+  if(!AC) return;
+  var t0 = AC.currentTime;
+  var src = AC.createBufferSource(); src.buffer = getNoise();
+  var bp = AC.createBiquadFilter(); bp.type="highpass"; bp.frequency.value=1500;
+  var g = AC.createGain(); g.gain.setValueAtTime(0.6,t0);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+0.14);
+  src.connect(bp); bp.connect(g); g.connect(master);
+  src.start(t0); src.stop(t0+0.16);
+  var o = AC.createOscillator(); o.type="triangle"; o.frequency.setValueAtTime(220,t0);
+  o.frequency.exponentialRampToValueAtTime(60,t0+0.12);
+  var og = AC.createGain(); og.gain.setValueAtTime(0.0001,t0);
+  og.gain.exponentialRampToValueAtTime(0.28,t0+0.006);
+  og.gain.exponentialRampToValueAtTime(0.0001,t0+0.16);
+  o.connect(og); og.connect(master); o.start(t0); o.stop(t0+0.18);
+}
+function uiSound(){ tone(880,0,0.05,"sine",0.09); }
+function beepTotal(i){
+  tone(1046 + i*110, 0, 0.055, "square", 0.10);
+}
+function finalChime(){
+  tone(1318,0,0.09,"square",0.13);
+  tone(1760,0.09,0.16,"square",0.13);
+  tone(2093,0.20,0.24,"triangle",0.10);
+}
+
+/* =========================================================
+   data
+   ========================================================= */
+function C(t,n,a,s,h,ot){ return {t:t,n:n,a:a,s:s||0,h:h||0,ot:ot||0}; }
+var POOL = [
+  {q:"残業、引き受ける？", l:C("引き受ける","残業代",0,-1.3,-9,1), r:C("断る","定時退社",0,0.3,8)},
+  {q:"タクシーで帰る？", l:C("乗る","タクシー",2180,0.2,5), r:C("歩く","夜の徒歩",0,0,-2)},
+  {q:"朝ごはん、食べる？", l:C("食べる","コンビニ朝食",398,-0.1,6), r:C("抜く","朝食抜き",0,-0.6,-7)},
+  {q:"上司の誘い、行く？", l:C("行く","飲み会",4200,-0.9,-4), r:C("断る","お断り",0,0.4,-3)},
+  {q:"SNS、1時間見る？", l:C("見る","SNS 1時間",0,-1.0,-6), r:C("見ない","SNS断ち",0,0.2,5)},
+  {q:"散歩、する？", l:C("する","夕暮れの散歩",0,0,12), r:C("しない","おうち時間",0,0,-4)},
+  {q:"コンビニ、寄る？", l:C("寄る","コンビニ",512,0,3), r:C("まっすぐ","寄り道なし",0,0,-1)},
+  {q:"コーヒー、買う？", l:C("買う","カフェラテ",480,0,7), r:C("我慢","水道水",0,0,-4)},
+  {q:"昼、外で食べる？", l:C("外食","ランチ",1100,0,6), r:C("自炊","弁当",0,-0.3,-2)},
+  {q:"昼寝、する？", l:C("する","昼寝 20分",0,0.3,8), r:C("しない","睡魔と戦う",0,-0.2,-5)},
+  {q:"ポチる？", l:C("ポチる","ネット通販",3200,0,10), r:C("やめる","カートで放置",0,0,-5)},
+  {q:"ゲーム、1時間？", l:C("やる","ゲーム",0,-0.6,10), r:C("やめる","積みゲー",0,0,-3)},
+  {q:"誘いの電話、出る？", l:C("出る","友人の電話",0,-0.4,9), r:C("あとで","あとで返す",0,0,-6)},
+  {q:"会議で発言する？", l:C("する","会議で発言",0,0,8), r:C("黙る","沈黙",0,0,-6)},
+  {q:"お菓子、食べる？", l:C("食べる","コンビニスイーツ",298,0,8), r:C("我慢","糖質制限",0,0,-6)},
+  {q:"湯船、つかる？", l:C("つかる","入浴",0,0.2,9), r:C("シャワー","シャワーだけ",0,0,-2)},
+  {q:"明日の準備、する？", l:C("する","明日の準備",0,0.4,5), r:C("しない","朝でいい",0,-0.4,-4)},
+  {q:"洗濯、回す？", l:C("回す","洗濯",0,0,3), r:C("明日","洗濯物が山",0,0,-4)},
+  {q:"動画、垂れ流す？", l:C("流す","YouTube",0,-0.7,3), r:C("消す","静かな夜",0,0.2,2)},
+  {q:"深夜ラーメン、行く？", l:C("食べる","深夜ラーメン",980,-0.3,6), r:C("我慢","白湯",0,0.1,-3)},
+  {q:"睡眠、何時間とる？", l:C("6時間","睡眠 6h",0,-1.0,-2), r:C("7時間半","睡眠 7.5h",0,0.5,5)},
+  {q:"満員電車、見送る？", l:C("見送る","1本見送り",0,0,3), r:C("乗る","満員電車",0,0,-5)},
+  {q:"席、譲る？", l:C("譲る","席を譲る",0,0,10), r:C("座る","座ったまま",0,0,-4)},
+  {q:"ストレッチ、する？", l:C("する","ストレッチ",0,0.1,6), r:C("しない","肩こり",0,0,-4)},
+  {q:"飲み物、買う？", l:C("自販機","自販機",160,0,1), r:C("水筒","水筒",0,0,2)},
+  {q:"家計簿、つける？", l:C("つける","家計簿",0,0,4), r:C("つけない","見なかったこと",0,0,-3)},
+  {q:"「お疲れさま」言う？", l:C("言う","ご挨拶",0,0,3), r:C("スルー","すれ違い",0,0,-5)},
+  {q:"明日の天気、見る？", l:C("見る","天気予報",0,0,2), r:C("見ない","傘なし",0,0,-4)},
+  {q:"夜のスマホ、やめる？", l:C("やめる","スマホ断ち",0,0.5,4), r:C("見続ける","無限スクロール",0,-0.8,-4)},
+  {q:"花、買って帰る？", l:C("買う","小さな花",550,0,12), r:C("買わない","まっすぐ帰る",0,0,0)}
+];
+
+var S = {
+  phase:"attract",       // attract | title | play | cut | result
+  qs:[], qi:0, lines:[], money:0, sleep:7.0, happy:60, ot:0,
+  picks:[], qStart:0, qDur:1500, locked:false, qActive:false,
+  total:0, bag:5, sub:0, deposit:10000, title:"", titleSub:"", barcode:"",
+  dateStr:"", dateLong:"", started:0, muted:muted
+};
+
+function shufflePick(){
+  var idx = [], i;
+  for(i=0;i<POOL.length;i++) idx.push(i);
+  for(var j=idx.length-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=idx[j]; idx[j]=idx[k]; idx[k]=t; }
+  var out = idx.slice(0,8).map(function(n){ return POOL[n]; });
+  // keep the receipt interesting: at least 2 lines that actually cost money
+  var paid = function(q){ return q.l.a > 0 || q.r.a > 0; };
+  var guard = 0;
+  while(out.filter(paid).length < 2 && guard++ < 40){
+    var freePos = -1;
+    for(i=out.length-1;i>=0;i--){ if(!paid(out[i])){ freePos = i; break; } }
+    var poolPaid = POOL.filter(function(q){ return paid(q) && out.indexOf(q) === -1; });
+    if(freePos < 0 || !poolPaid.length) break;
+    out[freePos] = poolPaid[Math.floor(Math.random()*poolPaid.length)];
+  }
+  // shuffle the final order
+  for(var m=out.length-1;m>0;m--){ var n2=Math.floor(Math.random()*(m+1)); var tt=out[m]; out[m]=out[n2]; out[n2]=tt; }
+  return out;
+}
+function nowParts(){
+  var d = new Date();
+  var wd = ["日","月","火","水","木","金","土"][d.getDay()];
+  var p = function(n){ return (n<10?"0":"")+n; };
+  return {
+    short: d.getFullYear()+"年"+p(d.getMonth()+1)+"月"+p(d.getDate())+"日("+wd+") "+p(d.getHours())+":"+p(d.getMinutes()),
+    long: d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())
+  };
+}
+
+/* =========================================================
+   paper rendering
+   ========================================================= */
+var paper = $("#paper"), pLines = $("#pLines"), pTail = $("#pTail"), wrap = $("#paperWrap");
+
+function headHTML(){
+  return '<div id="pHead">'
+    + '<div class="store">脳汁マート</div>'
+    + '<div class="en">NOUJIRU MART</div>'
+    + '<div class="addr">東京都脳汁区1-2-3 脳汁ビル1F</div>'
+    + '<div class="tel">TEL 03-9999-9999</div>'
+    + '<div class="dt">'+S.dateStr+'</div>'
+    + '<div class="reg">レジ#01　担当：店長</div>'
+    + '<div class="hrule"></div>'
+    + '</div>';
+}
+function lineEl(nm, amt){
+  var d = document.createElement("div");
+  d.className = "ln";
+  d.innerHTML = '<span class="nm"></span><span class="ld"></span><span class="am"></span>';
+  d.querySelector(".nm").textContent = nm;
+  d.querySelector(".am").textContent = yen(amt);
+  return d;
+}
+function refreshClasses(){
+  var kids = pLines.children;
+  var n = 0;
+  for(var i=kids.length-1;i>=0;i--){
+    var el = kids[i];
+    if(el.id === "pHead") continue;
+    el.classList.remove("l0","l1","l2");
+    el.classList.add(n===0?"l0":(n===1?"l1":"l2"));
+    n++;
+  }
+}
+
+/* attract demo: rapid printing on load */
+var demoLines = [["残業代",0],["タクシー",2180],["コンビニ",398],["カフェラテ",480],["深夜ラーメン",980],["肩こり",0],["レジ袋",5],["合計",4043]];
+function attract(){
+  S.phase = "attract";
+  S.dateStr = nowParts().short;
+  pLines.innerHTML = headHTML();
+  paper.className = "play";
+  wrap.style.top = "";
+  $("#qPanel").classList.add("hide");
+  $("#startScr").classList.remove("show");
+  var i = 0;
+  var iv = setInterval(function(){
+    if(S.phase !== "attract"){ clearInterval(iv); return; }
+    if(i >= demoLines.length){ clearInterval(iv); return; }
+    var L = demoLines[i++];
+    var el = lineEl(L[0], L[1]);
+    el.style.setProperty("animation-delay","0ms");
+    pLines.appendChild(el); refreshClasses();
+    el.classList.add("printing");
+    paper.classList.add("feeding");
+    setTimeout(function(){ paper.classList.remove("feeding"); }, 190);
+    var bar = wrap.scrollHeight;
+    if(bar > wrap.clientHeight){ wrap.scrollTop = bar; }
+  }, 95);
+  setTimeout(function(){
+    if(S.phase === "attract"){ endAttract(); }
+  }, 1480);
+}
+function endAttract(){
+  if(S.phase !== "attract") return;
+  S.phase = "title";
+  cutSound();
+  paper.style.transition = "transform .34s cubic-bezier(.5,0,.9,.6),opacity .34s";
+  paper.style.transform = "translateY(-46%) rotate(-1.5deg)";
+  paper.style.opacity = "0";
+  setTimeout(function(){
+    pLines.innerHTML = "";
+    paper.style.transition = "";
+    paper.style.transform = "";
+    paper.style.opacity = "";
+    paper.style.display = "none";
+    $("#startScr").classList.add("show");
+  }, 350);
+}
+
+/* =========================================================
+   play
+   ========================================================= */
+var qPanel = $("#qPanel"), qCount = $("#qCount"), qText = $("#qText"),
+    qFill = $("#qTimerFill"), qClock = $("#qClock");
+var btnL = document.querySelector(".ch.left"), btnR = document.querySelector(".ch.right");
+
+function startGame(){
+  ensureAudio(); uiSound();
+  S.phase = "play"; S.qi = 0; S.picks = []; S.lines = [];
+  S.money = 0; S.sleep = 7.0; S.happy = 60; S.ot = 0; S.started = Date.now(); S.qActive = false;
+  var np = nowParts(); S.dateStr = np.short; S.dateLong = np.long;
+  S.qs = shufflePick();
+  S.total = 0;
+  document.body.classList.remove("res");
+  $("#resBar").classList.remove("on");
+  paper.style.display = "";
+  paper.className = "play";
+  pLines.className = "";
+  pTail.className = ""; pTail.innerHTML = ""; pTail.style.display = "";
+  pLines.innerHTML = headHTML();
+  wrap.scrollTop = 0;
+  $("#startScr").classList.remove("show");
+  printSound(0.20, 3000, 0.42);
+  nextQuestion(380);
+}
+
+function nextQuestion(grace){
+  if(S.qi >= 8){ finishPlay(); return; }
+  var q = S.qs[S.qi];
+  S.locked = false;
+  S.qActive = true;
+  S.qStart = performance.now() + (grace || 0);
+  startTick();
+  qText.textContent = q.q;
+  btnL.querySelector(".lb").textContent = q.l.t;
+  btnR.querySelector(".lb").textContent = q.r.t;
+  btnL.classList.remove("pick"); btnR.classList.remove("pick");
+  qCount.textContent = (S.qi+1) + " / 8";
+  $("#qHint").textContent = "左右にスワイプでも選べます";
+  qPanel.classList.remove("hide");
+  clearTimeout(qTimer);
+  qTimer = setTimeout(function(){
+    if(S.phase === "play" && !S.locked && S.qActive) choose("l", true, "timeout");
+  }, (grace || 0) + S.qDur + 30);
+}
+
+var rafId = null, qTimer = null;
+function tick(){
+  if(S.phase !== "play" || !S.qActive){ rafId = null; return; }
+  if(!S.locked){
+    var el = performance.now() - S.qStart;
+    var left = clamp(S.qDur - el, 0, S.qDur);
+    qFill.style.transform = "scaleX(" + (left/S.qDur) + ")";
+    qClock.textContent = "のこり " + (left/1000).toFixed(1) + "s";
+    if(left <= 0){ choose("l", true); }
+  }
+  rafId = requestAnimationFrame(tick);
+}
+function startTick(){ if(!rafId) rafId = requestAnimationFrame(tick); }
+
+function choose(side, byTimeout, via){
+  if(S.phase !== "play" || S.locked) return;
+  S.locked = true;
+  S.qActive = false;
+  clearTimeout(qTimer);
+  var q = S.qs[S.qi];
+  var c = side === "l" ? q.l : q.r;
+  var btn = side === "l" ? btnL : btnR;
+  btn.classList.add("pick");
+  if(!byTimeout) uiSound();
+  var hint = document.getElementById("qHint");
+  if(hint) hint.textContent = byTimeout ? ("時間切れ →「" + c.t + "」") : "左右にスワイプでも選べます";
+  printSound(0.22, 2600 + Math.random()*800, 0.4);
+  paper.classList.add("feeding");
+  setTimeout(function(){ paper.classList.remove("feeding"); }, 190);
+
+  var el = lineEl(c.n, c.a);
+  el.classList.add("printing");
+  pLines.appendChild(el);
+  refreshClasses();
+
+  S.picks.push({side:side, name:c.n, amt:c.a, label:c.t, q:q.q, timeout:!!byTimeout, via: via || (byTimeout?"timeout":"ui")});
+  S.lines.push(c);
+  S.money += c.a; S.sleep += (c.s||0); S.happy += (c.h||0); if(c.ot) S.ot++;
+  S.qi++;
+
+  setTimeout(function(){
+    if(S.qi >= 8){ finishPlay(); }
+    else { btnL.classList.remove("pick"); btnR.classList.remove("pick"); nextQuestion(); }
+  }, 285);
+}
+
+/* =========================================================
+   finish / cut
+   ========================================================= */
+function pickTitle(){
+  var m = Math.round(S.money), sl = S.sleep, h = S.happy;
+  if(S.ot >= 3) return ["残業の申し子","今日も会社に人生を預けてきた"];
+  if(sl <= 4.9) return ["睡眠負債の帝王","明日の自分が立て替えてくれる"];
+  if(h <= 34) return ["今日もお疲れ","元気は店頭に置いてきた"];
+  if(m <= 600) return ["令和の徳を積む人","今日はほとんど何も買わずに生きた"];
+  if(h >= 82) return ["ごきげん万歳","小さな幸せを拾い集めた一日"];
+  if(m >= 8000) return ["財布の紐が存在しない","お会計の音が高かった"];
+  if(m <= 1600) return ["質素の極み","財布の傷が浅い"];
+  if(m <= 3000) return ["日常の達人","ちょうどよく生きている"];
+  if(m <= 5000) return ["ふつうの社会人","今日もつつましく散財した"];
+  return ["散財の予感","明日の自分、ごめん"];
+}
+
+function finishPlay(){
+  if(S.phase !== "play") return;
+  S.qActive = false;
+  S.phase = "cut";
+  qPanel.classList.add("hide");
+  S.sub = Math.round(S.money);
+  S.total = S.sub + S.bag;
+  S.sleep = clamp(S.sleep, 3.0, 9.5);
+  S.happy = clamp(S.happy, 0, 99);
+  S.deposit = Math.max(10000, Math.ceil(S.total/1000)*1000);
+  var t = pickTitle(); S.title = t[0]; S.titleSub = t[1];
+  S.barcode = "4999 9999 " + String(1000 + (S.total % 9000)) + " " + String(100 + (Math.round(S.sleep*10) % 900));
+
+  cutSound();
+  var cf = document.getElementById("cutflash");
+  if(cf){ cf.classList.remove("on"); void cf.offsetWidth; cf.classList.add("on"); }
+  paper.style.transition = "transform .18s";
+  paper.style.transform = "translateY(2px)";
+  setTimeout(function(){
+    paper.style.transform = "";
+    paper.style.transition = "";
+    setTimeout(showResult, 240);
+  }, 160);
+}
+
+function buildTail(){
+  return '<div class="rule"></div>'
+    + '<div class="row"><span>小計</span><span>' + yen(S.sub) + '</span></div>'
+    + '<div class="row"><span>レジ袋</span><span>' + yen(S.bag) + '</span></div>'
+    + '<div class="row total"><span>合計</span><span id="tTotal">¥0</span></div>'
+    + '<div class="rule"></div>'
+    + '<div class="row"><span>お預り</span><span>' + yen(S.deposit) + '</span></div>'
+    + '<div class="row"><span>お釣り</span><span>' + yen(S.deposit - S.total) + '</span></div>'
+    + '<div class="rule"></div>'
+    + '<div class="row"><span>睡眠</span><span>' + S.sleep.toFixed(1) + 'h</span></div>'
+    + '<div class="row"><span>幸福度</span><span>' + Math.round(S.happy) + '%</span></div>'
+    + '<div class="rule"></div>'
+    + '<div id="tStamp"><span>本日の称号</span><b>' + S.title + '</b></div>'
+    + '<div class="bc"><canvas id="bcv" width="380" height="80"></canvas><div class="num">' + S.barcode + '</div></div>'
+    + '<div class="thanks">お買い上げありがとうございました</div>'
+    + '<div class="url">xiudengyouhe22-eng.github.io/limit-break-999/14-receipt-life/</div>';
+}
+
+function showResult(){
+  S.phase = "result";
+  document.body.classList.add("res");
+  paper.className = "result";
+  // rebuild chronologically
+  var html = headHTML();
+  for(var i=0;i<S.lines.length;i++){
+    html += '<div class="ln"><span class="nm"></span><span class="ld"></span><span class="am"></span></div>';
+  }
+  pLines.innerHTML = html;
+  pLines.className = "normal";
+  var rows = pLines.querySelectorAll(".ln");
+  for(var j=0;j<rows.length;j++){
+    rows[j].querySelector(".nm").textContent = S.lines[j].n;
+    rows[j].querySelector(".am").textContent = yen(S.lines[j].a);
+    rows[j].style.opacity = "0";
+  }
+  pTail.innerHTML = buildTail();
+  pTail.className = "";
+  wrap.scrollTop = 0;
+
+  printSound(0.32, 2900, 0.4);
+  var k = 0;
+  var iv = setInterval(function(){
+    if(k >= rows.length){ clearInterval(iv); afterLines(); return; }
+    var r = rows[k++];
+    r.style.transition = "none";
+    r.style.clipPath = "inset(0 0 100% 0)";
+    r.style.opacity = "1";
+    // force reflow then reveal
+    void r.offsetHeight;
+    r.style.transition = "clip-path .12s linear";
+    r.style.clipPath = "inset(0 0 0 0)";
+  }, 42);
+
+  function afterLines(){
+    pTail.classList.add("on");
+    countUp();
+  }
+  function countUp(){
+    var t0 = performance.now(), dur = 760, lastBeep = 0;
+    var totEl = document.getElementById("tTotal");
+    function step(now){
+      var p = clamp((now-t0)/dur, 0, 1);
+      var e = 1 - Math.pow(1-p, 3);
+      var v = Math.round(S.total * e);
+      totEl.textContent = yen(v);
+      if(now - lastBeep > 95 && p < 1){ lastBeep = now; beepTotal(Math.round(p*5)); }
+      if(p < 1){ requestAnimationFrame(step); }
+      else { totEl.textContent = yen(S.total); finalChime(); stampIt(); }
+    }
+    requestAnimationFrame(step);
+  }
+  var stamped = false;
+  function stampIt(){
+    if(stamped) return; stamped = true;
+    var st = document.getElementById("tStamp");
+    if(st) st.classList.add("on");
+    if(st) st.style.opacity = "1";
+    cutSound();
+    setTimeout(function(){
+      var bc = document.getElementById("bcv");
+      if(bc) drawBarcode(bc, S.total);
+      printSound(0.18, 3400, 0.35);
+      setTimeout(function(){
+        $("#resBar").classList.add("on");
+      }, 220);
+    }, 160);
+  }
+}
+
+/* =========================================================
+   barcode
+   ========================================================= */
+function drawBarcode(canvas, seed){
+  var g = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height;
+  g.clearRect(0,0,W,H);
+  g.fillStyle = "#2b2418";
+  var x = 12;
+  var s = seed*7919 + 13;
+  var rnd = function(){ s = (s*1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+  while(x < W-12){
+    var w = 2 + Math.round(rnd()*4);
+    var h = H - (rnd()<0.18 ? 16 : 0);
+    g.fillRect(x, 0, w, h);
+    x += w + 2 + Math.round(rnd()*4);
+  }
+}
+
+/* =========================================================
+   result image (1080 x 1350)
+   ========================================================= */
+function jpFont(size, weight){
+  return (weight||"") + " " + size + 'px "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif';
+}
+function monoFont(size, weight){
+  return (weight||"") + " " + size + 'px ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace';
+}
+function buildCard(){
+  var W = 1080, H = 1350;
+  var c = document.createElement("canvas"); c.width = W; c.height = H;
+  var g = c.getContext("2d");
+
+  /* ---- store background ---- */
+  var bg = g.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,"#16231a"); bg.addColorStop(.45,"#0d1511"); bg.addColorStop(1,"#060a08");
+  g.fillStyle = bg; g.fillRect(0,0,W,H);
+  var gl = g.createRadialGradient(880,120,40,880,120,600);
+  gl.addColorStop(0,"rgba(120,225,155,.26)"); gl.addColorStop(1,"rgba(120,225,155,0)");
+  g.fillStyle = gl; g.fillRect(0,0,W,H);
+  var gl2 = g.createRadialGradient(120,1200,40,120,1200,520);
+  gl2.addColorStop(0,"rgba(235,195,95,.18)"); gl2.addColorStop(1,"rgba(235,195,95,0)");
+  g.fillStyle = gl2; g.fillRect(0,0,W,H);
+  g.strokeStyle = "rgba(190,245,210,.07)"; g.lineWidth = 2;
+  [176,296,416].forEach(function(y){ g.beginPath(); g.moveTo(0,y); g.lineTo(W,y); g.stroke(); });
+  var vg = g.createRadialGradient(W/2,H/2,220,W/2,H/2,900);
+  vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,.66)");
+  g.fillStyle = vg; g.fillRect(0,0,W,H);
+
+  /* ---- paper ---- */
+  var px = 132, pw = 816, ptop = 44, pbot = 1292;
+  var cx = W/2;
+  g.save();
+  g.translate(cx, H/2); g.rotate(-0.008); g.translate(-cx, -H/2);
+
+  g.save();
+  g.shadowColor = "rgba(0,0,0,.7)"; g.shadowBlur = 50; g.shadowOffsetY = 24;
+  g.fillStyle = "#f7f2e2"; g.fillRect(px, ptop+8, pw, pbot-ptop-8);
+  g.restore();
+
+  var pg = g.createLinearGradient(px,ptop,px,pbot);
+  pg.addColorStop(0,"#fdfbf2"); pg.addColorStop(.5,"#f9f4e6"); pg.addColorStop(1,"#f0e9d5");
+  g.fillStyle = pg; g.fillRect(px, ptop, pw, pbot-ptop);
+
+  g.save(); g.beginPath(); g.rect(px,ptop,pw,pbot-ptop); g.clip();
+  for(var ty=ptop; ty<pbot; ty+=5){
+    g.fillStyle = "rgba(120,105,70," + (0.010 + Math.random()*0.012) + ")";
+    g.fillRect(px, ty, pw, 1);
+  }
+  var sg = g.createLinearGradient(px,0,px+pw,0);
+  sg.addColorStop(0,"rgba(120,100,60,.16)"); sg.addColorStop(.06,"rgba(120,100,60,0)");
+  sg.addColorStop(.94,"rgba(120,100,60,0)"); sg.addColorStop(1,"rgba(120,100,60,.16)");
+  g.fillStyle = sg; g.fillRect(px,ptop,pw,pbot-ptop);
+  g.restore();
+
+  /* serrated bottom */
+  g.beginPath(); g.moveTo(px, pbot);
+  var teeth = 54, tw = pw/teeth;
+  for(var i=0;i<teeth;i++){
+    g.lineTo(px + i*tw + tw/2, pbot + (i%2 ? 9 : 5));
+    g.lineTo(px + (i+1)*tw, pbot);
+  }
+  g.closePath(); g.fillStyle = "#f0e9d5"; g.fill();
+
+  /* wavy top */
+  g.beginPath(); g.moveTo(px, ptop+5);
+  for(var tx=0; tx<=pw; tx+=16){ g.lineTo(px+tx, ptop + 5 + Math.sin(tx/44)*2.2); }
+  g.lineTo(px+pw, ptop); g.lineTo(px, ptop); g.closePath();
+  g.fillStyle = "#fdfbf2"; g.fill();
+
+  var ink = "#191510", ink2 = "#58503f", dash = "#b6ab90";
+  g.textAlign = "center"; g.textBaseline = "alphabetic";
+
+  /* ---- header ---- */
+  g.fillStyle = ink; g.font = jpFont(56,"900");
+  g.fillText("脳汁マート", cx, ptop+68);
+  g.fillStyle = ink2; g.font = jpFont(15,"700");
+  drawSpaced(g, "NOUJIRU MART", cx, ptop+94, 7);
+  g.fillStyle = ink2; g.font = jpFont(17,"400");
+  g.fillText("東京都脳汁区1-2-3 脳汁ビル1F　TEL 03-9999-9999", cx, ptop+126);
+  g.fillStyle = ink; g.font = jpFont(22,"600");
+  g.fillText(S.dateStr, cx, ptop+158);
+  g.fillStyle = ink2; g.font = jpFont(16,"400");
+  g.fillText("レジ#01　担当：店長", cx, ptop+182);
+  dashedLine(g, px+44, px+pw-44, ptop+204, dash);
+
+  /* ---- items ---- */
+  var lx = px + 52, rx = px + pw - 52;
+  var y = ptop + 232;
+  for(var k=0;k<S.lines.length;k++){
+    var L = S.lines[k];
+    g.textAlign = "left"; g.fillStyle = ink; g.font = jpFont(28,"700");
+    g.fillText(L.n, lx, y);
+    g.textAlign = "right"; g.fillStyle = ink; g.font = monoFont(28,"700");
+    var amtTxt = yen(L.a);
+    g.fillText(amtTxt, rx, y);
+    var nw = g.measureText(amtTxt).width;
+    g.textAlign = "left";
+    g.strokeStyle = "rgba(120,108,78,.34)"; g.lineWidth = 1.3;
+    g.setLineDash([2,6]);
+    var nmw = g.measureText(L.n).width;
+    g.beginPath(); g.moveTo(lx + nmw + 18, y+8); g.lineTo(rx - nw - 18, y+8); g.stroke();
+    g.setLineDash([]);
+    y += 47;
+  }
+
+  /* points */
+  g.textAlign = "right"; g.fillStyle = ink2; g.font = jpFont(18,"400");
+  g.fillText("点数　8点", rx, y + 2);
+  dashedLine(g, px+44, px+pw-44, y + 20, dash);
+
+  /* ---- totals ---- */
+  var ry = y + 54;
+  var rowv = function(label, val, size, weight, colVal){
+    g.textAlign = "left"; g.fillStyle = ink2; g.font = jpFont(size,"400");
+    g.fillText(label, lx, ry);
+    g.textAlign = "right"; g.fillStyle = colVal||ink; g.font = monoFont(size, weight||"500");
+    g.fillText(val, rx, ry);
+  };
+  rowv("小計", yen(S.sub), 22, "500");
+  ry += 36;
+  rowv("レジ袋", yen(S.bag), 22, "500");
+  ry += 46;
+  g.textAlign = "left"; g.fillStyle = ink; g.font = jpFont(28,"900");
+  g.fillText("合計", lx, ry);
+  g.textAlign = "right"; g.fillStyle = ink; g.font = monoFont(54,"900");
+  g.fillText(yen(S.total), rx, ry+10);
+  ry += 44;
+  rowv("（内消費税 10%）", yen(Math.round(S.total/11)), 16, "400", "#7c7461");
+  ry += 32;
+  rowv("お預り", yen(S.deposit), 21, "400");
+  ry += 32;
+  rowv("お釣り", yen(S.deposit-S.total), 21, "400");
+  dashedLine(g, px+44, px+pw-44, ry + 20, dash);
+
+  /* ---- life numbers ---- */
+  ry += 52;
+  rowv("睡眠", S.sleep.toFixed(1)+"h", 25, "700", ink);
+  ry += 38;
+  rowv("幸福度", Math.round(S.happy)+"%", 25, "700", ink);
+
+  /* ---- stamp ---- */
+  var stW = 400, stH = 92, stY2 = ry + 20;
+  g.save();
+  g.translate(cx + 44, stY2 + stH/2); g.rotate(-0.09);
+  g.globalAlpha = .93;
+  g.strokeStyle = "#b8392c"; g.lineWidth = 4;
+  g.strokeRect(-stW/2, -stH/2, stW, stH);
+  g.lineWidth = 1.4;
+  g.strokeRect(-stW/2+7, -stH/2+7, stW-14, stH-14);
+  g.fillStyle = "#b8392c"; g.textAlign = "center";
+  g.font = jpFont(13,"700");
+  drawSpaced(g, "本日の称号", 0, -18, 5);
+  g.font = jpFont(34,"900");
+  g.fillText(S.title, 0, 24);
+  g.restore();
+  g.globalAlpha = 1;
+
+  /* ---- barcode ---- */
+  var bcW = 430, bcH = 70, bcX = cx - bcW/2, bcY = stY2 + stH + 22;
+  g.fillStyle = "#211c12";
+  var bseed = S.total*7919 + 13;
+  var brnd = function(){ bseed = (bseed*1103515245 + 12345) & 0x7fffffff; return bseed / 0x7fffffff; };
+  var bx = bcX;
+  while(bx < bcX + bcW){
+    var bw = 2 + Math.round(brnd()*5);
+    var bh = bcH - (brnd()<0.16 ? 13 : 0);
+    g.fillRect(bx, bcY, bw, bh);
+    bx += bw + 3 + Math.round(brnd()*4);
+  }
+  g.textAlign = "center"; g.fillStyle = ink2; g.font = monoFont(16,"600");
+  g.fillText(S.barcode, cx, bcY + bcH + 20);
+
+  /* ---- footer ---- */
+  g.fillStyle = "#6f6757"; g.font = jpFont(16,"400");
+  g.fillText("お買い上げありがとうございました", cx, pbot - 40);
+  g.fillStyle = "#9a9281"; g.font = monoFont(12,"400");
+  g.fillText("xiudengyouhe22-eng.github.io/limit-break-999/14-receipt-life/", cx, pbot - 17);
+
+  g.restore();
+
+  /* caption under the paper */
+  g.textAlign = "center";
+  g.fillStyle = "rgba(216,255,230,.9)"; g.font = jpFont(19,"800");
+  drawSpaced(g, "あなたの1日、レシートにします", cx, H - 10, 2);
+  return c;
+}
+
+function dashedLine(g,x1,x2,y,col){
+  g.strokeStyle = col; g.lineWidth = 2; g.setLineDash([7,7]);
+  g.beginPath(); g.moveTo(x1,y); g.lineTo(x2,y); g.stroke();
+  g.setLineDash([]);
+}
+function drawSpaced(g, text, x, y, sp){
+  var total = 0, i;
+  for(i=0;i<text.length;i++) total += g.measureText(text[i]).width + sp;
+  total -= sp;
+  var cx = x - total/2;
+  g.textAlign = "left";
+  for(i=0;i<text.length;i++){
+    g.fillText(text[i], cx, y);
+    cx += g.measureText(text[i]).width + sp;
+  }
+  g.textAlign = "center";
+}
+function drawSpacedIn(g, text, x, y, sp){
+  drawSpaced(g, text, x, y, sp);
+}
+
+/* =========================================================
+   share / save
+   ========================================================= */
+function shareText(){
+  return "今日のあなた、いくらでした？\n"
+    + "8つの二択で、1日がレシートになって出てきます。\n\n"
+    + "合計 " + yen(S.total) + " ／ 睡眠 " + S.sleep.toFixed(1) + "h ／ 幸福度 " + Math.round(S.happy) + "%\n"
+    + "称号：「" + S.title + "」\n\n"
+    + "あなたの1日は、いくら？";
+}
+function gameUrl(){
+  if(/^https?:/.test(location.protocol)) return location.href.split("#")[0];
+  return "https://xiudengyouhe22-eng.github.io/limit-break-999/14-receipt-life/";
+}
+function toast(msg){
+  var t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(t._t); t._t = setTimeout(function(){ t.classList.remove("on"); }, 1600);
+}
+var lastCard = null;
+function openImage(){
+  ensureAudio(); uiSound();
+  if(!lastCard) lastCard = buildCard();
+  try{
+    var url = lastCard.toDataURL("image/png");
+    $("#shot").src = url;
+    $("#imgModal").classList.add("on");
+    // try a direct share sheet (best on iOS) - only if the user came from 保存
+    if(navigator.canShare){
+      lastCard.toBlob(function(b){
+        try{
+          var f = new File([b], "receipt.png", {type:"image/png"});
+          if(navigator.canShare({files:[f]})){
+            navigator.share({files:[f], text:shareText()}).catch(function(){});
+          } else { autoDownload(b); }
+        }catch(e){ autoDownload(b); }
+      }, "image/png");
+    } else {
+      lastCard.toBlob(function(b){ autoDownload(b); }, "image/png");
+    }
+  }catch(e){ toast("画像の生成に失敗しました"); }
+}
+function autoDownload(blob){
+  try{
+    var u = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = u; a.download = "receipt-life.png";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
+  }catch(e){}
+}
+function shareX(){
+  ensureAudio(); uiSound();
+  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText())
+    + "&url=" + encodeURIComponent(gameUrl())
+    + "&hashtags=" + encodeURIComponent("あなたの1日レシート,バカゲー");
+  window.open(u, "_blank");
+}
+
+/* =========================================================
+   wiring
+   ========================================================= */
+$("#startBtn").addEventListener("click", function(e){
+  e.preventDefault(); e.stopPropagation();
+  ensureAudio();
+  startGame();
+  startTick();
+});
+btnL.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); ensureAudio(); choose("l", false, "tap"); });
+btnR.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); ensureAudio(); choose("r", false, "tap"); });
+
+/* swipe */
+var sx = null, sy = null, stime = 0, moved = false;
+var stage = $("#stage");
+stage.addEventListener("pointerdown", function(e){
+  if(S.phase === "attract"){ endAttract(); return; }
+  ensureAudio();
+  if(e.target.closest("button")) return;
+  sx = e.clientX; sy = e.clientY; stime = performance.now(); moved = false;
+}, {passive:true});
+stage.addEventListener("pointermove", function(e){
+  if(sx === null) return;
+  if(Math.abs(e.clientX - sx) > 8) moved = true;
+}, {passive:true});
+stage.addEventListener("pointerup", function(e){
+  if(sx === null) return;
+  var dx = e.clientX - sx, dy = e.clientY - sy;
+  sx = null;
+  if(S.phase !== "play") return;
+  if(Math.abs(dx) > 34 && Math.abs(dx) > Math.abs(dy) * 1.15 && performance.now() - stime < 900){
+    choose(dx < 0 ? "l" : "r", false, "swipe");
+  }
+}, {passive:true});
+stage.addEventListener("pointercancel", function(){ sx = null; });
+
+/* mute */
+var muteBtn = $("#mute");
+muteBtn.textContent = muted ? "🔇" : "🔊";
+muteBtn.addEventListener("click", function(e){
+  e.preventDefault(); e.stopPropagation();
+  ensureAudio();
+  muted = !muted;
+  if(master) master.gain.value = muted ? 0 : 0.55;
+  muteBtn.textContent = muted ? "🔇" : "🔊";
+  try{ localStorage.setItem("receipt_muted", muted ? "1" : "0"); }catch(err){}
+  if(!muted) uiSound();
+});
+
+$("#saveBtn").addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); openImage(); });
+$("#xBtn").addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); shareX(); });
+$("#againBtn").addEventListener("click", function(e){
+  e.preventDefault(); e.stopPropagation();
+  ensureAudio(); uiSound();
+  $("#resBar").classList.remove("on");
+  $("#imgModal").classList.remove("on");
+  document.body.classList.remove("res");
+  pTail.innerHTML = ""; pLines.innerHTML = ""; pTail.style.display = "none";
+  paper.className = "play";
+  paper.style.display = "none";
+  S.phase = "title";
+  $("#startScr").classList.add("show");
+});
+$("#modalClose").addEventListener("click", function(){ $("#imgModal").classList.remove("on"); });
+$("#modalShare").addEventListener("click", function(){
+  try{
+    lastCard.toBlob(function(b){
+      var f = new File([b], "receipt.png", {type:"image/png"});
+      if(navigator.canShare && navigator.canShare({files:[f]})){
+        navigator.share({files:[f], text:shareText()}).catch(function(){});
+      } else { autoDownload(b); }
+    }, "image/png");
+  }catch(e){}
+});
+
+document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
+document.addEventListener("dblclick", function(e){ e.preventDefault(); }, {passive:false});
+
+/* boot */
+function bootAttract(){ if(S.phase !== "attract") return; attract(); }
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", function(){ setTimeout(bootAttract, 150); });
+} else {
+  setTimeout(bootAttract, 150);
+}
+
+/* debug API */
+window.GAME = {
+  state: function(){
+    return {
+      phase: S.phase, qi: S.qi, locked: S.locked, picks: S.picks.slice(),
+      lines: S.lines.map(function(l){ return l.n; }),
+      money: Math.round(S.money), total: S.total, sleep: Math.round(S.sleep*10)/10,
+      happy: Math.round(S.happy), title: S.title, titleSub: S.titleSub,
+      ot: S.ot, dateStr: S.dateStr, barcode: S.barcode,
+      panel: !$("#qPanel").classList.contains("hide"),
+      resBar: $("#resBar").classList.contains("on")
+    };
+  },
+  start: function(){ ensureAudio(); startGame(); startTick(); },
+  choose: function(side){ choose(side === "r" ? "r" : "l", false, "debug"); },
+  timeout: function(){ choose("l", true); },
+  skipAttract: function(){ endAttract(); },
+  attract: function(){ paper.style.display = ""; paper.style.opacity = ""; paper.style.transform = ""; attract(); },
+  card: function(){
+    var c = buildCard();
+    var url = c.toDataURL("image/png");
+    return {w:c.width, h:c.height, len:url.length, url:url};
+  }
+};
+})();
+</script>
+<script src="../ads.js" defer></script>
+</body>
+</html>
