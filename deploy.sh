@@ -46,9 +46,9 @@ for i in $(seq 1 30); do
 done
 
 echo "== verify =="
-for p in "" arcade/ 1-salaryman/ 2-kanji-blade/ 3-painting-fix/ 4-majority-choice/ \
-         5-shachiku-gacha/ 6-spospo-blast/ 7-one-shot-fly/ 8-iai-slash/ 9-weird-tower/ 10-dont-release/ \
-         12-not-human/ 13-gravity-hole/ 14-receipt-life/ 15-paper-bridge/; do
+for p in "" arcade/ 1-salaryman/ 4-majority-choice/ 5-shachiku-gacha/ \
+         6-spospo-blast/ 7-one-shot-fly/ 8-iai-slash/ 12-not-human/ 13-gravity-hole/ \
+         14-receipt-life/ 16-six-slots/; do
   printf "%-22s " "/$p"
   curl -s -o /dev/null -w "html:%{http_code} " "${URL}${p}"
   curl -s -o /dev/null -w "ogp.png:%{http_code} %{content_type} %{size_download}B\n" "${URL}${p}ogp.png"
