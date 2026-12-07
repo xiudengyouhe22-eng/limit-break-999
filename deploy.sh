@@ -30,8 +30,12 @@ git push origin gh-pages
 git checkout main
 
 echo "== enable pages =="
-gh api -X POST "repos/${OWNER}/${REPO}/pages" -f 'source[branch]=gh-pages' -f 'source[path]=/' 2>&1 | head -20 || \
-  gh api -X PUT "repos/${OWNER}/${REPO}/pages" -f 'source[branch]=gh-pages' -f 'source[path]=/' 2>&1 | head -20
+# Pages is already enabled on gh-pages; this call only keeps the setting in sync and needs a
+# token with Pages admin. A 403 here must not stop the build wait and verification below.
+if ! gh api -X POST "repos/${OWNER}/${REPO}/pages" -f 'source[branch]=gh-pages' -f 'source[path]=/' >/dev/null 2>&1; then
+  gh api -X PUT "repos/${OWNER}/${REPO}/pages" -f 'source[branch]=gh-pages' -f 'source[path]=/' >/dev/null 2>&1 \
+    || echo "(pages API not writable with this token — continuing; serving branch is already gh-pages)"
+fi
 
 echo "== wait for the Pages build =="
 for i in $(seq 1 30); do
