@@ -23,6 +23,8 @@ git push -u origin main
 
 echo "== publish gh-pages (what Pages actually serves) =="
 git checkout gh-pages
+# mirror main exactly: drop files that main no longer has (deleted games) as well
+git rm -r -q . >/dev/null 2>&1 || true
 git checkout main -- .
 git add -A
 git commit -m "publish: deploy $(date -u +%Y-%m-%dT%H:%M:%SZ)" || echo "(gh-pages already up to date)"
