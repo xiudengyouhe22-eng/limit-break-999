@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>六連スロット｜5つの章で、あなたの結末が決まる</title>
-<meta name="description" content="6つのスロットが一斉に回って、体力・知力・運・魅力・技術・胆力が決まる。各能力の上限は20。気に入ったリールを2本までキープしながら5つの章を進み、合計120点でランクと結末が決まる。無料・登録不要。">
+<meta name="description" content="6つのスロットが一斉に回って、体力・知力・運・魅力・技術・胆力が決まる。各能力の上限は20。気に入ったリールを2本までキープしながら5つの章・全10回を進み、途中の選択で出目と補正が変わる。素点120にコンボボーナスが乗ってランクと結末が決まる。無料・登録不要。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="脳汁ゲー案内所">
 <meta property="og:title" content="六連スロット｜5つの章で、あなたの結末が決まる">
@@ -57,8 +57,8 @@
   #roundBox{display:flex;flex-direction:column;align-items:center;gap:4px;}
   #roundLbl{font-size:9.5px;letter-spacing:.2em;color:#9c8fd0;font-weight:800;font-variant-numeric:tabular-nums;}
   #roundLbl b{color:#fff;font-size:12px;}
-  #pips{display:flex;gap:4px;}
-  .pip{width:14px;height:3px;border-radius:2px;background:rgba(255,255,255,.16);}
+  #pips{display:flex;gap:3px;}
+  .pip{width:9px;height:3px;border-radius:2px;background:rgba(255,255,255,.16);}
   .pip.done{background:#8b6cff;box-shadow:0 0 8px rgba(139,108,255,.9);}
   .pip.now{background:#fff;box-shadow:0 0 10px #fff;}
   .muteSpace{flex:0 0 auto;width:36px;height:36px;}
@@ -76,7 +76,8 @@
     border:1px solid rgba(160,120,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);}
   #chapBar:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
     background:linear-gradient(180deg,#ffd76a,#ff2d3d 60%,#ff6ad5);box-shadow:0 0 12px rgba(255,80,90,.8);}
-  #chapLbl{display:block;font-size:8.5px;letter-spacing:.18em;color:#b9a6ff;font-weight:900;line-height:1.25;}
+  #chapLbl{display:block;font-size:8.5px;letter-spacing:.16em;color:#b9a6ff;font-weight:900;line-height:1.25;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   #chapLine{display:block;font-size:10.5px;line-height:1.42;color:#f3edff;font-weight:800;height:34px;overflow:hidden;
     text-shadow:0 0 12px rgba(170,130,255,.55);}
   #chapLine .hot{color:#ff5f6d;text-shadow:0 0 10px rgba(255,60,80,.95);font-weight:900;}
@@ -86,6 +87,12 @@
     animation:rainbow 1.4s linear infinite;filter:drop-shadow(0 0 8px rgba(255,120,220,.9));}
   #chapLine.pop{animation:linePop .42s cubic-bezier(.2,1.4,.4,1);}
   @keyframes linePop{0%{opacity:0;transform:translateY(5px) scale(.97)}60%{opacity:1}100%{transform:none}}
+  #buffBar{display:none;flex-wrap:wrap;gap:3px;margin-top:4px;}
+  #buffBar.on{display:flex;}
+  #buffBar i{font-style:normal;font-size:8px;font-weight:900;padding:1px 5px;border-radius:99px;line-height:1.2;
+    background:rgba(255,215,106,.16);color:#ffd76a;border:1px solid rgba(255,215,106,.4);white-space:nowrap;}
+  #buffBar i.cy{background:rgba(110,240,255,.13);color:#6ff0ff;border-color:rgba(110,240,255,.38);}
+  #buffBar i.rd{background:rgba(255,45,61,.16);color:#ff8d99;border-color:rgba(255,45,61,.45);}
 
   /* ---------------- reels ---------------- */
   #reels{flex:1 1 auto;min-height:0;max-height:640px;align-self:center;width:100%;
@@ -112,6 +119,12 @@
   .rk.t3{color:#ffd45e;text-shadow:0 0 10px rgba(255,200,60,.85);}
   .rk.t4{color:#ff4557;text-shadow:0 0 10px rgba(255,50,70,.95);}
   .rk.t5{color:#fff;text-shadow:0 0 6px #fff,0 0 14px #ff6ad5,0 0 22px #6ff0ff;}
+  .bf{display:none;flex:0 0 auto;font-size:8px;font-weight:900;line-height:1.2;padding:1px 4px;border-radius:99px;
+    letter-spacing:0;font-variant-numeric:tabular-nums;}
+  .bf.on{display:inline-block;}
+  .bf.p{color:#2a1a00;background:#ffd76a;box-shadow:0 0 8px rgba(255,200,60,.75);}
+  .bf.b{color:#04121b;background:#6ff0ff;box-shadow:0 0 8px rgba(110,240,255,.75);}
+  .bf.g{color:#fff;background:#ff2d3d;box-shadow:0 0 8px rgba(255,45,61,.8);}
   .win{position:relative;flex:1 1 auto;min-height:0;margin-top:2px;border-radius:10px;overflow:hidden;
     background:linear-gradient(180deg,#050310 0%,#140a2a 50%,#050310 100%);
     box-shadow:inset 0 10px 16px rgba(0,0,0,.8),inset 0 -10px 16px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.04);}
@@ -165,6 +178,8 @@
   .tchip.t4{background:#ff2d3d;color:#fff;box-shadow:0 0 22px rgba(255,45,61,1),0 0 48px rgba(255,20,40,.7);}
   .tchip.t5{background:linear-gradient(90deg,#6ff0ff,#ff6ad5,#ffd76a);color:#14082a;
     box-shadow:0 0 26px rgba(255,120,220,1),0 0 56px rgba(110,240,255,.8);}
+  .tchip.boost{top:56%;background:#6ff0ff;color:#04121b;font-size:10.5px;letter-spacing:.02em;
+    box-shadow:0 0 22px rgba(110,240,255,.95),0 0 44px rgba(60,200,255,.6);}
 
   /* ---------------- bottom ---------------- */
   #foot{flex:0 0 auto;padding-top:5px;}
@@ -272,6 +287,37 @@
   #againBtn{width:100%;max-width:344px;padding:11px 0;font-size:14px;}
   .arcade{display:inline-block;margin-top:1px;padding:5px 13px;border-radius:99px;border:1px solid rgba(140,210,255,.34);
     background:rgba(8,16,32,.55);color:#9fd8ff;font-size:10px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.85;line-height:1.3;}
+
+  /* ---------------- story choice ---------------- */
+  #scrChoice{justify-content:center;gap:0;overflow-y:auto;
+    padding:calc(18px + env(safe-area-inset-top)) 14px calc(78px + env(safe-area-inset-bottom));}
+  #scrChoice .chHead{text-align:center;margin-bottom:12px;width:100%;max-width:344px;}
+  #scrChoice .chK{font-size:9px;letter-spacing:.24em;color:#ff9be6;font-weight:900;text-indent:.24em;}
+  #scrChoice .chT{font-size:17px;font-weight:900;line-height:1.3;color:#fff;margin-top:5px;
+    text-shadow:0 0 16px rgba(170,130,255,.9),0 0 30px rgba(255,106,213,.45);}
+  #scrChoice .chS{font-size:9.5px;color:#b3a8d8;font-weight:700;margin-top:5px;line-height:1.4;}
+  #choiceList{display:flex;flex-direction:column;gap:8px;width:100%;max-width:344px;margin:0 auto;}
+  .opt{position:relative;display:block;width:100%;text-align:left;appearance:none;-webkit-appearance:none;
+    font-family:inherit;color:#fff;cursor:pointer;overflow:hidden;
+    border-radius:14px;border:1px solid rgba(160,120,255,.36);padding:9px 11px 9px 14px;
+    background:linear-gradient(100deg,rgba(62,30,124,.78),rgba(18,9,38,.9));
+    box-shadow:0 6px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07);
+    transition:transform .09s,box-shadow .2s,border-color .2s;}
+  .opt:active{transform:scale(.972);}
+  .opt:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(180deg,#ffd76a,#ff2d3d 70%,#ff6ad5);box-shadow:0 0 12px rgba(255,80,90,.7);}
+  .opt .ot{display:block;font-size:13.5px;font-weight:900;letter-spacing:.02em;line-height:1.25;}
+  .opt .od{display:block;font-size:9.5px;font-weight:700;color:#c9beed;margin-top:2px;line-height:1.35;}
+  .opt .ocs{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px;}
+  .oc{font-size:8.5px;font-weight:900;padding:2px 6px;border-radius:99px;white-space:nowrap;
+    background:rgba(255,215,106,.16);color:#ffd76a;border:1px solid rgba(255,215,106,.42);}
+  .oc.cy{background:rgba(110,240,255,.13);color:#6ff0ff;border-color:rgba(110,240,255,.4);}
+  .oc.rd{background:rgba(255,45,61,.16);color:#ff8d99;border-color:rgba(255,45,61,.46);}
+  .opt.chosen{border-color:#ffd76a;box-shadow:0 0 28px rgba(255,200,60,.65),inset 0 0 22px rgba(255,200,60,.12);}
+  .opt:disabled{cursor:default;}
+  .opt:disabled:not(.chosen){opacity:.4;}
+  #rChoice{font-size:8.5px;line-height:1.45;color:#ffd76a;font-weight:800;margin-bottom:2px;}
+  #rChoice:empty{display:none;}
 
   /* ---------------- fx ---------------- */
   #fx{position:fixed;inset:0;z-index:15;pointer-events:none;width:100%;height:100%;}
@@ -392,8 +438,8 @@
     <div id="top">
       <div class="brand"><span class="en">SIX SLOT</span><span class="jp">六連スロット</span></div>
       <div id="roundBox">
-        <div id="roundLbl">CH.<b id="roundNum">1</b>/5</div>
-        <div id="pips"><i class="pip now"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></div>
+        <div id="roundLbl">TURN <b id="roundNum">1</b>/10</div>
+        <div id="pips"><i class="pip now"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></div>
       </div>
       <div class="muteSpace"></div>
     </div>
@@ -401,6 +447,7 @@
     <div id="chapBar">
       <span id="chapLbl">PROLOGUE</span>
       <span id="chapLine">6つの能力が、あなたの5章を決める。</span>
+      <div id="buffBar"></div>
     </div>
 
     <div id="reels"></div>
@@ -432,9 +479,10 @@
     <div class="rules">
       6つのリールが一斉に回って、<br>
       <b>体力・知力・運・魅力・技術・胆力</b>が決まる。<br>
-      各能力の上限は<b>20</b>、合計<b>120</b>点。<br>
-      章の終わりに、気に入ったリールを<br>
+      各能力の上限は<b>20</b>、6つの合計は最大<b>120</b>。<br>
+      回すたびに、気に入ったリールを<br>
       <b>2本までキープ</b>（入れ替えOK）。<br>
+      <b>5つの章・全10回</b>。途中の<b>選択</b>で出目が変わる。<br>
       5つの章を越えた先で、結末が分岐する。
       <div class="six">
         <span>体力</span><span>知力</span><span>運</span><span>魅力</span><span>技術</span><span>胆力</span>
@@ -443,10 +491,10 @@
         <i class="lg0">1-5</i><i class="lg1">6-10</i><i class="lg2">11-14</i><i class="lg3">15-17</i><i class="lg4">18-19</i><i class="lg5">20 神域</i>
       </div>
     </div>
-    <div id="bestOnTitle">自己ベスト <b id="bestVal">—</b> / 120</div>
+    <div id="bestOnTitle">自己ベスト <b id="bestVal">—</b></div>
     <button class="btn" id="startBtn">スロットを回す</button>
     <a class="arcade" href="../arcade/">他の脳汁ゲームも遊ぶ</a>
-    <div id="playNote">1プレイ約30秒 ／ 登録なし ／ 音あり</div>
+    <div id="playNote">1プレイ約50秒 ／ 登録なし ／ 音あり</div>
   </div>
 
   <div id="scrResult" class="screen">
@@ -463,6 +511,7 @@
     </div>
     <div id="rStoryWrap">
       <span id="rStoryLbl">5章のあらすじ</span>
+      <div id="rChoice"></div>
       <div id="rStory"></div>
     </div>
     <div id="rStats">
@@ -477,6 +526,15 @@
     </div>
     <button class="btn" id="againBtn">もう一回回す</button>
     <a class="arcade" href="../arcade/">他の脳汁ゲームも遊ぶ</a>
+  </div>
+
+  <div id="scrChoice" class="screen">
+    <div class="chHead">
+      <div class="chK" id="chK">CHAPTER — CHOICE</div>
+      <div class="chT" id="chT">道が分かれる。</div>
+      <div class="chS" id="chS">選んだ一手が、次のリールの出目を変える。</div>
+    </div>
+    <div id="choiceList"></div>
   </div>
 
   <div id="imgModal">
@@ -495,14 +553,15 @@
 /* =========================================================
    constants
    ========================================================= */
-var ROUNDS = 5;
+var ROUNDS = 10;         /* 全10回転（5章 × 各2回） */
+var TURNS_PER_CH = 2;
 var LOCK_MAX = 2;
 var MAXV = 20;            /* 1 reel cap */
 var MAX_TOTAL = MAXV * 6; /* 120 */
 var CELLS = 34;          /* cells in one strip (last one is the landing value) */
 var TARGET_IDX = CELLS - 3;
-var SPIN_BASE = 1600;    /* ms, first reel */
-var SPIN_STAGGER = 215;  /* ms added per reel */
+var SPIN_BASE = 1250;    /* ms, first reel */
+var SPIN_STAGGER = 150;  /* ms added per reel */
 var HASHTAG = "脳汁ゲー,六連スロット";
 var LS_BEST = "six-slots-v2-best";
 var LS_MUTE = "six-slots-v1-muted";
@@ -536,12 +595,12 @@ function tierOf(v){
 
 /* ランク（素点120点満点） */
 var RANKS = [
-  { r:"SSS", min:108 },
-  { r:"SS",  min:102 },
-  { r:"S",   min:95  },
-  { r:"A",   min:87  },
-  { r:"B",   min:77  },
-  { r:"C",   min:66  },
+  { r:"SSS", min:178 },
+  { r:"SS",  min:168 },
+  { r:"S",   min:156 },
+  { r:"A",   min:144 },
+  { r:"B",   min:130 },
+  { r:"C",   min:114 },
   { r:"D",   min:0   }
 ];
 
@@ -580,6 +639,44 @@ var SHORT_ACT = {
   "魅力":"門番を通す", "技術":"橋を直す", "胆力":"暗闇を抜ける"
 };
 
+/* 章の中盤（各章2投目）に1回ずつ出る選択肢。round番号 -> イベント */
+var CH_EVENTS = {
+  2: { t:"王都の城門、止められた。", s:"通る手はひとつじゃない。選んだ手が次の出目を変える。", opts:[
+    { label:"門番と力比べ", desc:"実力で黙らせる。体力と胆力が伸びる。", plus:[[0,4]], bias:[[0,"high"],[5,"high"]] },
+    { label:"通行証を偽造する", desc:"見た目は完璧。技術と知力が伸びる。", plus:[[4,4]], bias:[[4,"high"],[1,"high"]] },
+    { label:"大道芸で人垣を沸かせる", desc:"拍手で門が開く。魅力と運が伸びる。", plus:[[3,4]], bias:[[3,"high"],[2,"high"]] }
+  ]},
+  4: { t:"森の奥で、道が分かれる。", s:"選んだ一手が、次のリールの出目を変える。", opts:[
+    { label:"正面から斬り込む", desc:"木々を薙ぎ倒して一直線。体力と胆力が伸びる。", plus:[[0,4]], bias:[[0,"high"],[5,"high"]] },
+    { label:"古文書を読み解く", desc:"森に眠る古文書を解読。知力と技術が伸びる。", plus:[[1,4]], bias:[[1,"high"],[4,"high"]] },
+    { label:"怪しい宝箱を開ける", desc:"開けるまで分からない。全リールが一か八かの大振れ。", plus:[[2,3]], allBias:"gamble" }
+  ]},
+  6: { t:"崩れゆく遺跡、ここが正念場。", s:"この一手で、後半のビルドが決まる。", opts:[
+    { label:"瓦礫を力ずくでどかす", desc:"崩落を押し返して道を開く。体力と胆力が大きく伸びる。", plus:[[0,5]], bias:[[0,"high"],[5,"high"]] },
+    { label:"罠の回路を解析する", desc:"罠を全部バラして抜ける。知力と技術が大きく伸びる。", plus:[[4,5]], bias:[[1,"high"],[4,"high"]] },
+    { label:"足場ごと賭けに出る", desc:"落ちるか渡るか。全リールが一か八か、運が味方する。", plus:[[2,4]], allBias:"gamble" }
+  ]},
+  8: { t:"魔王城の門前、最後の分岐。", s:"ここで選んだ武器が、決戦を決める。", opts:[
+    { label:"門番を説得する", desc:"言葉で道を開く。魅力と知力が伸びる。", plus:[[3,5]], bias:[[3,"high"],[1,"high"]] },
+    { label:"裏口を工作する", desc:"静かに忍び込む。技術と運が伸びる。", plus:[[4,4],[2,3]], bias:[[4,"high"],[2,"high"]] },
+    { label:"魔王の名を叫ぶ", desc:"恐怖を力に変える。胆力と体力が伸びる。", plus:[[5,5]], bias:[[5,"high"],[0,"high"]] }
+  ]},
+  10:{ t:"魔王の玉座、最後の一投前。", s:"この選択で、あなたの結末が決まる。", opts:[
+    { label:"魔王と正面から斬り結ぶ", desc:"真っ向勝負。体力と胆力が伸びる。", plus:[[0,4],[5,3]], bias:[[0,"high"],[5,"high"]] },
+    { label:"魔王の弱点を突く", desc:"見切って一撃。知力と技術が伸びる。", plus:[[1,4],[4,3]], bias:[[1,"high"],[4,"high"]] },
+    { label:"すべてを運に任せる", desc:"祈って振る。全リールが一か八か、大振れ。", plus:[[2,4]], allBias:"gamble" }
+  ]}
+};
+
+/* 1..20 の抽選重み（通常は一様 / high=高値寄り / gamble=両極に振れる） */
+var BIAS_W = {
+  high:   [0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9, 1.2,1.2,1.2,1.2, 2.0,2.0,2.0, 1.8,1.8,1.8],
+  gamble: [1.4,1.4,1.4,1.4,1.4, 0.55,0.55,0.55,0.55,0.55, 0.8,0.8,0.8,0.8, 2.2,2.2,2.2, 3.2,3.2,3.2]
+};
+
+function chIdx(round){ return Math.min(CH.length - 1, Math.floor((round - 1) / TURNS_PER_CH)); }
+function turnOf(round){ return ((round - 1) % TURNS_PER_CH) + 1; }
+
 function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
 
 /* =========================================================
@@ -594,9 +691,12 @@ var S = {
   combo:0,
   best:0,
   muted:false,
-  chapters:[],         /* [{n,t,line,short}] */
+  chapters:[],         /* [{n,t,line,short,ci,turn}] */
   result:null,
-  shot:null
+  shot:null,
+  buff:[{plus:0,bias:null},{plus:0,bias:null},{plus:0,bias:null},{plus:0,bias:null},{plus:0,bias:null},{plus:0,bias:null}],
+  buffAll:null,        /* "gamble" なら全リールが一か八か */
+  chapterChoice:{}     /* ci -> 選んだ選択肢 */
 };
 
 try {
@@ -898,6 +998,22 @@ function cardChip(i, t){
   setTimeout(function(){ if (d.parentNode) d.parentNode.removeChild(d); }, 960);
 }
 
+function cardFloat(i, text, cls){
+  var c = cards[i];
+  if (!c) return;
+  var d = document.createElement("div");
+  d.className = "tchip " + (cls || "");
+  d.textContent = text;
+  c.appendChild(d);
+  tweenEl(d, 1000, function(p){
+    var op = p < 0.1 ? p / 0.1 : (p > 0.72 ? 1 - (p - 0.72) / 0.28 : 1);
+    var ty = p < 0.6 ? -4 * easeOutCubic(p / 0.6) : -4 - 14 * ((p - 0.6) / 0.4);
+    d.style.opacity = op.toFixed(3);
+    d.style.transform = "translate(-50%," + ty.toFixed(1) + "px)";
+  });
+  setTimeout(function(){ if (d.parentNode) d.parentNode.removeChild(d); }, 1060);
+}
+
 function showBanner(text, kind, ch, sub){
   var b = $("#banner");
   b.className = kind || "";
@@ -936,7 +1052,7 @@ function cutin(text, isMax){
 /* =========================================================
    cards
    ========================================================= */
-var cards = [], strips = [], cellEls = [], bars = [], rankEls = [], lockEls = [];
+var cards = [], strips = [], cellEls = [], bars = [], rankEls = [], lockEls = [], buffEls = [];
 var cellH = 84, winH = 96;
 
 function buildCards(){
@@ -950,6 +1066,7 @@ function buildCards(){
       '<div class="cap">' +
         '<span class="kn">' + st.kanji + '</span>' +
         '<span class="nm">' + st.jp + '</span>' +
+        '<span class="bf"></span>' +
         '<span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">' +
           '<rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></svg></span>' +
         '<span class="rk">-</span>' +
@@ -973,6 +1090,7 @@ function buildCards(){
     bars.push(card.querySelector(".bar i"));
     rankEls.push(card.querySelector(".rk"));
     lockEls.push(card.querySelector(".lk"));
+    buffEls.push(card.querySelector(".bf"));
 
     card.addEventListener("pointerdown", function(ev){
       ev.preventDefault();
@@ -1063,6 +1181,130 @@ function clampV(v){
   return Math.max(1, Math.min(MAXV, v));
 }
 
+/* =========================================================
+   choices / stat buffs
+   ========================================================= */
+function drawBase(bias){
+  var w = bias === "high" ? BIAS_W.high : (bias === "gamble" ? BIAS_W.gamble : null);
+  if (!w) return 1 + Math.floor(Math.random() * MAXV);
+  var tot = 0, i;
+  for (i = 0; i < MAXV; i++) tot += w[i];
+  var r = Math.random() * tot;
+  for (i = 0; i < MAXV; i++){ r -= w[i]; if (r <= 0) return i + 1; }
+  return MAXV;
+}
+function buffOf(i){ return S.buff[i] || { plus:0, bias:null }; }
+function drawValue(i){
+  var b = buffOf(i);
+  var bias = b.bias || S.buffAll || null;
+  var raw = drawBase(bias);
+  var v = Math.min(MAXV, raw + (b.plus || 0));
+  return { v:v, raw:raw, boost:v - raw, bias:bias };
+}
+function applyBuff(opt){
+  (opt.plus || []).forEach(function(p){
+    var b = S.buff[p[0]];
+    if (!b) return;
+    b.plus = Math.min(10, (b.plus || 0) + p[1]);
+  });
+  (opt.bias || []).forEach(function(p){
+    var b = S.buff[p[0]];
+    if (!b) return;
+    if (b.bias !== "high") b.bias = p[1];
+  });
+  if (opt.allBias) S.buffAll = opt.allBias;
+}
+function buffText(i){
+  var b = buffOf(i);
+  var txt = "";
+  if (b.plus > 0) txt += "+" + b.plus;
+  if (b.bias === "high") txt += "↑";
+  else if (!b.bias && S.buffAll === "gamble") txt += "賭";
+  return txt;
+}
+function renderBuffs(){
+  for (var i = 0; i < 6; i++){
+    var el = buffEls[i];
+    if (!el) continue;
+    var b = buffOf(i);
+    var t = buffText(i);
+    if (!t){ el.className = "bf"; el.textContent = ""; continue; }
+    el.className = "bf on " + (b.plus > 0 ? "p" : (b.bias === "high" ? "b" : "g"));
+    el.textContent = t;
+  }
+  var bar = $("#buffBar");
+  if (!bar) return;
+  var html = "", gambleOn = false;
+  for (var k = 0; k < 6; k++){
+    var bb = buffOf(k);
+    if (bb.plus > 0) html += "<i>" + STATS[k].jp + "+" + bb.plus + "</i>";
+    else if (bb.bias === "high") html += '<i class="cy">' + STATS[k].jp + "↑</i>";
+    else if (!bb.bias && S.buffAll === "gamble") gambleOn = true;
+  }
+  if (gambleOn) html += '<i class="rd">全体 一か八か</i>';
+  bar.innerHTML = html;
+  bar.className = html ? "on" : "";
+}
+function optChipsHTML(o){
+  var out = "";
+  (o.plus || []).forEach(function(p){ out += '<span class="oc">' + STATS[p[0]].jp + "+" + p[1] + "</span>"; });
+  (o.bias || []).forEach(function(p){ out += '<span class="oc cy">' + STATS[p[0]].jp + " 高確率↑</span>"; });
+  if (o.allBias === "gamble") out += '<span class="oc rd">全リール 一か八か</span>';
+  return out;
+}
+function showChoice(){
+  var ev = CH_EVENTS[S.round];
+  if (!ev){ beginSpin(); return; }
+  S.phase = "choice";
+  var ch = CH[chIdx(S.round)];
+  $("#chK").textContent = ch.n + "　— CHOICE";
+  $("#chT").textContent = ev.t;
+  $("#chS").textContent = ev.s;
+  var list = $("#choiceList");
+  list.innerHTML = "";
+  ev.opts.forEach(function(o, idx){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.innerHTML = '<span class="ot">' + esc(o.label) + '</span>' +
+      '<span class="od">' + esc(o.desc) + '</span>' +
+      '<span class="ocs">' + optChipsHTML(o) + '</span>';
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); chooseOption(idx, b); });
+    list.appendChild(b);
+  });
+  $("#scrChoice").classList.add("show");
+  setButton("選択肢を選ぶ", true, false);
+  setHint("選んだ効果は次のリールから効く");
+  $("#reels").classList.remove("picking");
+  sfxChapter();
+}
+function chooseOption(idx, btn){
+  if (S.phase !== "choice") return;
+  var ev = CH_EVENTS[S.round];
+  if (!ev || !ev.opts[idx]) return;
+  var opt = ev.opts[idx];
+  S.phase = "apply";
+  var all = document.querySelectorAll("#choiceList .opt");
+  for (var i = 0; i < all.length; i++) all[i].disabled = true;
+  if (btn) btn.classList.add("chosen");
+  applyBuff(opt);
+  S.chapterChoice[chIdx(S.round)] = {
+    label: opt.label, desc: opt.desc,
+    plus: opt.plus || [], bias: opt.bias || [], allBias: opt.allBias || null
+  };
+  sfxUI();
+  tone({ type:"triangle", f0:880, dur:0.12, gain:0.09 });
+  tone({ type:"triangle", f0:1320, dur:0.16, gain:0.07, at:0.06 });
+  flash("gold");
+  renderBuffs();
+  toast(opt.label + " を選択");
+  setTimeout(function(){
+    $("#scrChoice").classList.remove("show");
+    S.phase = "spin";
+    beginSpin();
+  }, 460);
+}
+
 function spinRound(){
   if (S.phase !== "spin") return;
   measure();
@@ -1080,12 +1322,15 @@ function spinRound(){
       continue;
     }
     card.classList.remove("locked");
-    var target = (forcedTargets && forcedTargets[i]) ? clampV(forcedTargets[i]) : (1 + Math.floor(Math.random() * MAXV));
+    var dv = drawValue(i);
+    var forced = forcedTargets && forcedTargets[i];
+    var target = forced ? clampV(forced) : dv.v;
+    var raw = forced ? target : dv.raw;
     setStrip(i, target);
     placeStrip(i, 0);
     card.classList.add("rolling");
     active.push({
-      i: i, target: target, t0: t0, dur: SPIN_BASE + i * SPIN_STAGGER,
+      i: i, target: target, raw: raw, boost: target - raw, t0: t0, dur: SPIN_BASE + i * SPIN_STAGGER,
       startY: yRest(0), endY: yRest(TARGET_IDX), lastIdx: 0, done: false, card: card, strip: strips[i]
     });
     spunThisRound.push(i);
@@ -1146,6 +1391,8 @@ function land(r){
   renderCard(r.i, true);
   sfxLand(landOrder++);
 
+  if (r.boost > 0 && t > tierOf(r.raw)) cardFloat(r.i, "補正+" + r.boost, "boost");
+
   if (t >= 3){
     var c = cardCenter(r.i);
     sfxTier(t);
@@ -1200,12 +1447,12 @@ function onAllLanded(){
 
   setTimeout(function(){
     if (S.round >= ROUNDS){
-      setHint("全5章、完結");
+      setHint("全10回、完結");
       setTimeout(finishGame, 900);
     } else {
       enterKeep();
     }
-  }, (cb.pts > 0 ? 950 : 620));
+  }, (cb.pts > 0 ? 780 : 520));
 }
 
 function comboTally(indices){
@@ -1249,7 +1496,9 @@ function bestAndWorst(idx){
 }
 
 function pushChapter(spun){
-  var ci = S.round - 1;
+  if (!spun || !spun.length) return;
+  var ci = chIdx(S.round);
+  var turn = turnOf(S.round);
   var ch = CH[ci];
   var bw = bestAndWorst(spun);
   var bi = bw.bi, wi = bw.wi;
@@ -1267,9 +1516,12 @@ function pushChapter(spun){
     line = head + bstat + bv + "（" + TIERS[bt].name + "）で" + pick(ACT[bstat]) + "！";
   }
 
+  var chc = S.chapterChoice[ci];
   if (wi !== bi && wv <= 5){
     var wstat = STATS[wi].jp;
     line += " " + wstat + wv + "のせいで" + pick(FAIL[wstat]) + "。";
+  } else if (chc && turn > 1){
+    line += " 『" + chc.label + "』の選択が効いた。";
   } else if (ci > 0 && S.chapters.length && bt >= 3){
     var kept = keptStatName();
     if (kept) line += " キープの" + kept + "が効いた。";
@@ -1279,7 +1531,7 @@ function pushChapter(spun){
   if (bt >= 5) short = bstat + "20で神域";
   else if (bt >= 4) short = bstat + bv + "で覚醒";
 
-  S.chapters.push({ n: ch.n, t: ch.t, line: line, short: short, tier: bt });
+  S.chapters.push({ n: ch.n, t: ch.t, line: line, short: short, tier: bt, ci: ci, turn: turn });
   setStory(line, bt);
 }
 
@@ -1305,12 +1557,12 @@ function setStory(text, tier){
   el.classList.add("pop");
 }
 function setChapterLabel(){
-  var ch = CH[Math.min(S.round, ROUNDS) - 1];
-  $("#chapLbl").textContent = ch.n + "　" + ch.t;
+  var ch = CH[chIdx(S.round)];
+  $("#chapLbl").textContent = ch.n + "　" + ch.t + "　" + turnOf(S.round) + "投目";
 }
 
 function teaser(){
-  var ch = CH[Math.min(S.round, ROUNDS) - 1];
+  var ch = CH[chIdx(S.round)];
   var kept = [];
   for (var i = 0; i < 6; i++) if (S.locked[i]) kept.push(STATS[i].jp + S.values[i]);
   if (!kept.length) return ch.sub;
@@ -1362,15 +1614,20 @@ function nextRound(){
   S.round++;
   S.phase = "spin";
   updateRoundLabel();
-  var ch = CH[Math.min(S.round, ROUNDS) - 1];
-  showChapterIntro();
+  if (CH_EVENTS[S.round]){ showChoice(); return; }
+  beginSpin();
+}
+
+function beginSpin(){
+  if (S.phase !== "spin") return;
+  if (turnOf(S.round) === 1) showChapterIntro();
   setStory(teaser(), 0);
   setTimeout(function(){ spinRound(); }, 260);
 }
 
 function showChapterIntro(){
-  var ch = CH[Math.min(S.round, ROUNDS) - 1];
-  showBanner(ch.t, "", ch.n, ch.sub);
+  var ch = CH[chIdx(S.round)];
+  showBanner(ch.t, "", ch.n + "　" + turnOf(S.round) + "投目", ch.sub);
   sfxChapter();
 }
 
@@ -1411,8 +1668,8 @@ function buildEnding(vals, total, rank){
   if (c20 >= 3) return { t:"物語の外に出た者", b:"20が三つ。もう採点する側がいない。あなたは伝説ではなく、伝説の単位になった。" };
   if (c20 === 2) return { t:"六つの理を超えた神域の存在", b:"20が二つ並んだ瞬間、世界のルールがあなた専用に書き換わった。" };
   if (mn <= 3 && vals[top] >= 18) return { t:"紙耐久の一撃必殺", b:"たった一撃で決めた。その一撃を受ける前に倒れなかったのが奇跡。" };
-  if (gap <= 5 && total >= 95) return { t:"六角形の完全体", b:"穴がない。だから誰も勝てない。もっとも退屈な最強。" };
-  if (rank === "D" || total < 58) return { t:"生きて帰ってきただけの冒険者", b:"魔王は倒せなかった。だが五つの章を生き延びた。それはそれで、たぶん勝ち。" };
+  if (gap <= 5 && total >= 106) return { t:"六角形の完全体", b:"穴がない。だから誰も勝てない。もっとも退屈な最強。" };
+  if (rank === "D" || total < 72) return { t:"生きて帰ってきただけの冒険者", b:"魔王は倒せなかった。だが十回の投擲を生き延びた。それはそれで、たぶん勝ち。" };
 
   var e = ENDINGS[topStat];
   if (vals[top] >= 20){
@@ -1425,6 +1682,25 @@ function buildEnding(vals, total, rank){
     return { t: "二つの武器で勝った策士", b: STATS[top].jp + "と" + STATS[second].jp + "、どちらも一級品。勝ち筋が二つある者は強い。" };
   }
   return { t: e.t, b: e.b };
+}
+
+function buildSummary(){
+  var out = [];
+  for (var c = 0; c < CH.length; c++){
+    var rows = [], bestTier = 0;
+    for (var k = 0; k < S.chapters.length; k++){
+      var e = S.chapters[k];
+      if (e.ci === c){
+        rows.push(e);
+        if (e.tier > bestTier) bestTier = e.tier;
+      }
+    }
+    if (!rows.length) continue;
+    var texts = rows.map(function(r){ return r.short; });
+    out.push({ n: CH[c].n, text: texts.join(" → "), tier: bestTier,
+      choice: (S.chapterChoice[c] ? S.chapterChoice[c].label : "") });
+  }
+  return out;
 }
 
 function finishGame(){
@@ -1453,7 +1729,7 @@ function finishGame(){
     total: total, base: base, rank: rank, title: title, ending: ending,
     values: vals, avg: Math.round(base / 6), max: maxV, maxI: maxI,
     combo: S.combo, bonus: S.bonus, maxCount: maxCount, best: S.best,
-    chapters: S.chapters.slice()
+    chapters: S.chapters.slice(), summary: buildSummary(), rounds: ROUNDS
   };
   S.shot = null;
 
@@ -1478,9 +1754,9 @@ function renderResultRadar(){
   var half = Math.min(w, h) / 2;
   var numSize = Math.max(13, Math.min(19, w * 0.058));
   var nameSize = Math.max(9, Math.min(14, w * 0.04));
-  var rad = (half - 12 - numSize) / 1.2;
+  var rad = (half - 12 - numSize) / 1.35;
   paintRadar(g, w / 2, h / 2, rad, S.result.values, {
-    ringW:1.3, axisW:1, polyW:2.6, dotR:4.2, labelGap:rad * 0.2,
+    ringW:1.3, axisW:1, polyW:2.6, dotR:3.8, labelGap:rad * 0.3,
     nameSize:nameSize, numSize:numSize, center:null
   });
 }
@@ -1507,10 +1783,13 @@ function renderResult(){
   }).join("");
 
   var story = "";
-  R.chapters.forEach(function(c, i){
-    story += '<div class="sr t' + (c.tier || 0) + '"><b>' + c.n + '</b><span>' + esc(c.short) + "</span></div>";
+  (R.summary || []).forEach(function(c){
+    story += '<div class="sr t' + (c.tier || 0) + '"><b>' + esc(c.n) + '</b><span>' + esc(c.text) + "</span></div>";
   });
   $("#rStory").innerHTML = story;
+  var chTxt = [];
+  (R.summary || []).forEach(function(c){ if (c.choice) chTxt.push(c.n + "「" + c.choice + "」"); });
+  $("#rChoice").textContent = chTxt.length ? "選択：" + chTxt.join(" / ") : "";
 
   $("#rAvg").textContent = R.avg;
   $("#rMax").textContent = R.max;
@@ -1602,11 +1881,15 @@ function startGame(){
   S.chapters = [];
   S.result = null;
   S.shot = null;
+  S.buff = [{plus:0,bias:null},{plus:0,bias:null},{plus:0,bias:null},{plus:0,bias:null},{plus:0,bias:null},{plus:0,bias:null}];
+  S.buffAll = null;
+  S.chapterChoice = {};
   $("#reels").classList.remove("picking");
   $("#scrTitle").classList.remove("show");
   $("#scrResult").classList.remove("show");
   for (var i = 0; i < 6; i++){ renderCard(i, false); placeStrip(i, TARGET_IDX); }
   updateMeters();
+  renderBuffs();
   updateRoundLabel();
   measure();
   setStory(CH[0].sub, 0);
@@ -1813,18 +2096,33 @@ function buildCard(){
     g.fillText(cell[1], x + cw / 2, sy + 70);
   });
 
+  /* 章ごとの選択 */
+  var chsTxt = [];
+  (R.summary || []).forEach(function(c){ if (c.choice) chsTxt.push(c.n + " " + c.choice); });
+  if (chsTxt.length){
+    g.textAlign = "center";
+    var cs = 15; g.font = jpFont(cs, "800");
+    var ct = "選択：" + chsTxt.join(" / ");
+    while (g.measureText(ct).width > 860 && cs > 10){ cs -= 1; g.font = jpFont(cs, "800"); }
+    g.fillStyle = "rgba(255,215,106,.92)";
+    g.fillText(ct, W / 2, 1066);
+  }
+
   /* 5章あらすじ */
   g.textAlign = "left";
   var ry = 1094;
   g.fillStyle = "rgba(160,140,255,.9)"; g.font = jpFont(15, "800");
   g.fillText("5章のあらすじ", 96, ry - 10);
-  var story = R.chapters;
+  var story = R.summary || R.chapters;
   var sy2 = ry + 18;
   story.forEach(function(c, i){
     g.fillStyle = "rgba(180,150,255,.95)"; g.font = jpFont(15, "900");
     g.fillText(c.n, 96, sy2 + i * 25);
-    g.fillStyle = "rgba(220,210,250,.92)"; g.font = jpFont(16, "700");
-    g.fillText(c.short, 190, sy2 + i * 25);
+    var txt = c.text || c.short || "";
+    var fs = 16; g.font = jpFont(fs, "700");
+    while (g.measureText(txt).width > 760 && fs > 11){ fs -= 1; g.font = jpFont(fs, "700"); }
+    g.fillStyle = "rgba(220,210,250,.92)";
+    g.fillText(txt, 190, sy2 + i * 25);
   });
 
   /* ending body */
@@ -1868,13 +2166,16 @@ function spacedText2(g, text, x, y, sp, align){
 function shareText(){
   var R = S.result;
   var lines = [];
-  lines.push("六連スロット、5つの章を越えて合計 " + R.total + "（" + R.rank + "）");
+  lines.push("六連スロット、5つの章・全10回を越えて合計 " + R.total + "（" + R.rank + "）");
   if (R.bonus > 0) lines.push("素点 " + R.base + "/120 ＋ コンボボーナス " + R.bonus);
   lines.push("体力" + R.values[0] + " 知力" + R.values[1] + " 運" + R.values[2] + " 魅力" + R.values[3] + " 技術" + R.values[4] + " 胆力" + R.values[5]);
   lines.push("称号：「" + R.title + "」");
   lines.push("結末：「" + R.ending.t + "」");
   lines.push("");
-  lines.push(R.chapters.map(function(c){ return c.n + " " + c.short; }).join(" / "));
+  lines.push((R.summary || R.chapters).map(function(c){ return c.n + " " + (c.text || c.short); }).join(" / "));
+  var chTxt = (R.summary || []).filter(function(c){ return c.choice; })
+    .map(function(c){ return c.n + "「" + c.choice + "」"; });
+  if (chTxt.length) lines.push("選択：" + chTxt.join(" / "));
   lines.push("");
   lines.push("6つのリールで能力が決まる。上限20、合計120点。");
   return lines.join("\n");
@@ -1918,6 +2219,7 @@ function shareX(){
    ========================================================= */
 buildCards();
 fxInit();
+renderBuffs();
 measure();
 window.addEventListener("resize", function(){
   measure();
@@ -1976,7 +2278,10 @@ document.addEventListener("keydown", function(e){
 window.GAME = {
   state: function(){
     return {
-      phase: S.phase, round: S.round, values: S.values.slice(), locked: S.locked.slice(),
+      phase: S.phase, round: S.round, rounds: ROUNDS, turn: turnOf(S.round), chapter: chIdx(S.round) + 1,
+      values: S.values.slice(), locked: S.locked.slice(),
+      buffs: S.buff.map(function(b){ return { plus:b.plus, bias:b.bias }; }), buffAll: S.buffAll,
+      choices: S.chapterChoice,
       bonus: S.bonus, combo: S.combo, total: S.phase === "result" ? S.result.total : null,
       rank: S.phase === "result" ? S.result.rank : null,
       best: S.best, spinning: active.length,
@@ -2021,6 +2326,38 @@ window.GAME = {
   result: function(){ return S.result; },
   tier: function(v){ return tierOf(v); },
   story: function(){ return S.chapters.slice(); },
+  choiceOpts: function(){
+    var ev = CH_EVENTS[S.round];
+    if (!ev) return null;
+    return ev.opts.map(function(o){ return { label:o.label, desc:o.desc, plus:o.plus || [], bias:o.bias || [], allBias:o.allBias || null }; });
+  },
+  choose: function(i){ chooseOption(i); },
+  buffs: function(){
+    return { per: S.buff.map(function(b){ return { plus:b.plus, bias:b.bias }; }),
+      all: S.buffAll, chapterChoice: S.chapterChoice };
+  },
+  sample: function(n){
+    n = Math.max(1, Math.min(20000, Math.round(n || 2000)));
+    var sum = [0,0,0,0,0,0], sq = [0,0,0,0,0,0], hi = [0,0,0,0,0,0], low = [0,0,0,0,0,0];
+    var minv = [99,99,99,99,99,99], maxv = [0,0,0,0,0,0];
+    for (var k = 0; k < n; k++){
+      for (var i = 0; i < 6; i++){
+        var dv = drawValue(i);
+        sum[i] += dv.v;
+        sq[i] += dv.v * dv.v;
+        if (dv.v >= 15) hi[i]++;
+        if (dv.v <= 5) low[i]++;
+        if (dv.v < minv[i]) minv[i] = dv.v;
+        if (dv.v > maxv[i]) maxv[i] = dv.v;
+      }
+    }
+    return { n:n, labels: STATS.map(function(s){ return s.jp; }),
+      mean: sum.map(function(v){ return Math.round(v / n * 100) / 100; }),
+      sd: sum.map(function(v, i){ var m = v / n; return Math.round(Math.sqrt(Math.max(0, sq[i] / n - m * m)) * 100) / 100; }),
+      rate15: hi.map(function(v){ return Math.round(v / n * 1000) / 1000; }),
+      rate5: low.map(function(v){ return Math.round(v / n * 1000) / 1000; }),
+      min: minv, max: maxv };
+  },
   card: function(){
     var c = buildCard();
     var url = c.toDataURL("image/png");
@@ -2033,7 +2370,8 @@ window.GAME = {
       vw: window.innerWidth, vh: window.innerHeight, dpr: window.devicePixelRatio };
   },
   adRects: function(){
-    var ids = ["#startBtn", "#mainBtn", "#saveBtn", "#shareBtn", "#againBtn", "#arcade", "#imgModal .btn", "#bestOnTitle"];
+    var ids = ["#startBtn", "#mainBtn", "#saveBtn", "#shareBtn", "#againBtn", "#arcade", "#imgModal .btn", "#bestOnTitle",
+               "#choiceList .opt"];
     var out = {};
     ids.forEach(function(sel){
       var el = document.querySelector(sel);
