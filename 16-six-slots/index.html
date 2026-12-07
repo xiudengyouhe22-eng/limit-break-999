@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>六連スロット｜6つの能力を5ラウンドで決めろ</title>
+<meta name="description" content="6つのスロットが一斉に回って、体力・知力・運・魅力・技術・胆力が決まる。気に入ったリールを2本までキープしながら全5ラウンド。合計でランクと称号が決まる。無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="脳汁ゲー案内所">
+<meta property="og:title" content="六連スロット｜6つの能力を5ラウンドで決めろ">
+<meta property="og:description" content="6つのリールが一斉に回ってステータスが決まる。キープは2本まで。5ラウンドの合計でSSS〜Dのランクと称号が決まる。">
+<meta property="og:url" content="https://xiudengyouhe22-eng.github.io/limit-break-999/16-six-slots/">
+<meta property="og:image" content="https://xiudengyouhe22-eng.github.io/limit-break-999/16-six-slots/ogp.png">
+<meta property="og:image:secure_url" content="https://xiudengyouhe22-eng.github.io/limit-break-999/16-six-slots/ogp.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="六連スロット｜6つの能力を5ラウンドで決めろ">
+<meta name="twitter:description" content="6つのリールが一斉に回ってステータスが決まる。キープは2本まで。5ラウンドの合計でSSS〜Dのランクと称号が決まる。">
+<meta name="twitter:image" content="https://xiudengyouhe22-eng.github.io/limit-break-999/16-six-slots/ogp.png">
+<meta name="theme-color" content="#07030f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="六連スロット">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;height:100%;width:100%;background:#07030f;color:#eaf2ff;overflow:hidden;
+    overscroll-behavior:none;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Helvetica Neue",Helvetica,Arial,"Liberation Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;}
+  #stage{position:fixed;inset:0;overflow:hidden;touch-action:none;
+    background:
+      radial-gradient(120% 70% at 50% -12%, #2a1152 0%, #150a2e 38%, #0a0418 68%, #07030f 100%),
+      #07030f;}
+  #stage:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(rgba(120,140,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(120,140,255,.055) 1px,transparent 1px);
+    background-size:34px 34px;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 78%);
+            mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 78%);}
+  .glow{position:absolute;border-radius:50%;pointer-events:none;filter:blur(60px);opacity:.5;}
+  .g1{width:320px;height:320px;left:-120px;top:-80px;background:#7b2bff;}
+  .g2{width:300px;height:300px;right:-130px;top:120px;background:#ff2fb0;opacity:.28;}
+  .g3{width:340px;height:260px;left:20px;bottom:-90px;background:#00b7ff;opacity:.24;}
+
+  #game{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;
+    display:flex;flex-direction:column;
+    padding:calc(8px + env(safe-area-inset-top)) 10px calc(78px + env(safe-area-inset-bottom));
+    z-index:2;}
+
+  /* ---------------- top bar ---------------- */
+  #top{display:flex;align-items:center;justify-content:space-between;gap:8px;height:48px;flex:0 0 auto;padding:0 2px;}
+  .brand{display:flex;flex-direction:column;line-height:1.05;min-width:0;}
+  .brand .en{font-size:9px;letter-spacing:.34em;color:#8b7fb8;font-weight:800;}
+  .brand .jp{font-size:15px;font-weight:900;letter-spacing:.04em;color:#e9e2ff;}
+  #roundBox{display:flex;flex-direction:column;align-items:center;gap:4px;}
+  #roundLbl{font-size:9.5px;letter-spacing:.2em;color:#9c8fd0;font-weight:800;font-variant-numeric:tabular-nums;}
+  #roundLbl b{color:#fff;font-size:12px;}
+  #pips{display:flex;gap:4px;}
+  .pip{width:14px;height:3px;border-radius:2px;background:rgba(255,255,255,.16);}
+  .pip.done{background:#8b6cff;box-shadow:0 0 8px rgba(139,108,255,.9);}
+  .pip.now{background:#fff;box-shadow:0 0 10px #fff;}
+  .muteSpace{flex:0 0 auto;width:36px;height:36px;}
+  #mute{position:fixed;z-index:60;top:calc(10px + env(safe-area-inset-top));left:50%;
+    margin-left:calc(min(50vw, 215px) - 48px);
+    width:36px;height:36px;border-radius:11px;border:1px solid rgba(255,255,255,.16);
+    background:rgba(14,7,30,.72);color:#b9acff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+  #mute svg{width:17px;height:17px;display:block;}
+  #mute:active{transform:scale(.92);}
+
+  /* ---------------- reels ---------------- */
+  #reels{flex:1 1 auto;min-height:0;max-height:640px;align-self:center;width:100%;
+    display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:8px;padding:6px 0 4px;}
+  .card{--c:#8b6cff;position:relative;display:flex;flex-direction:column;min-height:0;
+    border-radius:16px;padding:6px 7px 7px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(30,16,60,.92),rgba(13,7,28,.96));
+    border:1px solid rgba(255,255,255,.09);
+    box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);}
+  .card:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.75;}
+  .cap{display:flex;align-items:center;gap:5px;flex:0 0 auto;height:20px;}
+  .kn{width:18px;height:18px;border-radius:6px;display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:900;color:#0a0418;background:var(--c);box-shadow:0 0 10px var(--c);}
+  .nm{font-size:11.5px;font-weight:800;color:#cfc4f2;letter-spacing:.04em;}
+  .lk{width:12px;height:12px;margin-left:auto;display:none;color:#ffd76a;}
+  .lk svg{width:12px;height:12px;display:block;}
+  .rk{margin-left:auto;font-size:10px;font-weight:900;letter-spacing:.02em;color:#6f6592;
+    min-width:20px;text-align:right;font-variant-numeric:tabular-nums;}
+  .card.locked .lk{display:block;}
+  .card.locked .rk{margin-left:2px;}
+  .rk.tE{color:#6f6592;} .rk.tD{color:#7f8fb8;} .rk.tC{color:#61a8ff;}
+  .rk.tB{color:#4ff0d0;} .rk.tA{color:#ffd76a;} .rk.tS{color:#ffcf3f;text-shadow:0 0 10px rgba(255,207,63,.8);}
+  .rk.tMAX{color:#fff;text-shadow:0 0 6px #fff,0 0 14px #ff6ad5,0 0 22px #6ff0ff;}
+  .win{position:relative;flex:1 1 auto;min-height:0;margin-top:2px;border-radius:10px;overflow:hidden;
+    background:linear-gradient(180deg,#050310 0%,#140a2a 50%,#050310 100%);
+    box-shadow:inset 0 10px 16px rgba(0,0,0,.8),inset 0 -10px 16px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.04);}
+  .win:after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(4,1,12,.9) 0%,rgba(4,1,12,0) 27%,rgba(4,1,12,0) 73%,rgba(4,1,12,.9) 100%);}
+  .strip{position:absolute;left:0;right:0;top:0;will-change:transform;}
+  .cell{display:flex;align-items:center;justify-content:center;height:var(--cellH,84px);
+    font-size:var(--numFS,54px);line-height:1;font-weight:900;letter-spacing:-.03em;
+    color:#fff;font-variant-numeric:tabular-nums;
+    text-shadow:0 0 16px rgba(160,140,255,.45);}
+  .cell.hi{color:#ffe58a;text-shadow:0 0 18px rgba(255,214,80,.8);}
+  .cell.max{background:linear-gradient(90deg,#6ff0ff,#ff6ad5,#ffd76a,#6ff0ff);background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:rainbow 1.6s linear infinite;filter:drop-shadow(0 0 10px rgba(255,120,220,.8));}
+  @keyframes rainbow{0%{background-position:0% 0}100%{background-position:300% 0}}
+  .bar{position:relative;flex:0 0 auto;height:4px;margin-top:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;}
+  .bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--c),#fff);
+    transition:width .45s cubic-bezier(.2,.9,.3,1);box-shadow:0 0 10px var(--c);}
+
+  .card.rolling .strip{filter:blur(2.6px);}
+  .card.land{animation:landPop .26s ease-out;}
+  @keyframes landPop{0%{transform:translateY(-3px) scale(1.015)}60%{transform:translateY(1px) scale(.997)}100%{transform:none}}
+  .card.locked{border-color:rgba(255,215,106,.6);box-shadow:0 0 22px rgba(255,196,60,.28),inset 0 0 22px rgba(255,196,60,.09);}
+  .card.locked .nm{color:#ffe6a6;}
+  .card.locked .win{background:linear-gradient(180deg,#120b05,#241605 50%,#120b05);}
+  .card.locked .cell{color:#ffdf8a;text-shadow:0 0 18px rgba(255,190,70,.65);}
+  #reels.picking .card:not(.locked){cursor:pointer;animation:pickPulse 1.15s ease-in-out infinite;}
+  #reels.picking .card:not(.locked):after{content:"";position:absolute;inset:0;border-radius:16px;
+    border:1px dashed rgba(255,255,255,.28);pointer-events:none;}
+  @keyframes pickPulse{0%,100%{box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+    50%{box-shadow:0 0 20px rgba(150,120,255,.5),inset 0 1px 0 rgba(255,255,255,.1)}}
+  .card.shake{animation:shakeCard .3s ease-in-out;}
+  @keyframes shakeCard{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+  /* ---------------- bottom ---------------- */
+  #foot{flex:0 0 auto;padding-top:6px;}
+  #meters{display:flex;gap:6px;margin-bottom:7px;}
+  .m{flex:1;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);
+    padding:5px 2px 4px;text-align:center;}
+  .mk{display:block;font-size:8.5px;letter-spacing:.14em;color:#8d81b8;font-weight:800;}
+  .mv{display:block;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;color:#e9e2ff;margin-top:1px;line-height:1.1;}
+  .mv.gold{color:#ffd76a;text-shadow:0 0 10px rgba(255,200,60,.6);}
+  .mv.cy{color:#6ff0ff;}
+  #mainBtn{position:relative;width:100%;height:54px;border:none;border-radius:15px;cursor:pointer;
+    font-family:inherit;font-size:16px;font-weight:900;letter-spacing:.08em;color:#fff;
+    background:linear-gradient(135deg,#8b3bff,#ff2fb0 62%,#ff8a3d);
+    box-shadow:0 10px 26px rgba(180,40,255,.42),inset 0 1px 0 rgba(255,255,255,.4);
+    transition:transform .08s,filter .2s;}
+  #mainBtn:active{transform:scale(.975);}
+  #mainBtn[disabled]{filter:grayscale(.65) brightness(.72);cursor:default;box-shadow:none;}
+  #mainBtn.keep{background:linear-gradient(135deg,#1fa8ff,#6ff0ff 55%,#8bffcf);color:#04121b;
+    box-shadow:0 10px 26px rgba(60,200,255,.35),inset 0 1px 0 rgba(255,255,255,.6);}
+  #hint{text-align:center;font-size:10.5px;letter-spacing:.06em;color:#9187b8;margin-top:5px;height:13px;font-weight:700;}
+
+  /* ---------------- overlays ---------------- */
+  .screen{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;padding:calc(26px + env(safe-area-inset-top)) 22px calc(78px + env(safe-area-inset-bottom));
+    opacity:0;pointer-events:none;transition:opacity .26s;
+    background:radial-gradient(ellipse at 50% 36%,rgba(46,16,92,.97) 0%,rgba(12,5,26,.985) 58%,#07030f 100%);
+    -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);}
+  .screen.show{opacity:1;pointer-events:auto;}
+  #scrTitle{overflow-y:auto;}
+  .logo{text-align:center;line-height:1;margin:6px 0 4px;}
+  .logo .l1{display:block;font-size:12px;letter-spacing:.42em;color:#a58cff;font-weight:800;text-indent:.42em;}
+  .logo .l2{display:block;margin-top:8px;font-size:clamp(40px,12.5vw,56px);font-weight:900;letter-spacing:.02em;line-height:1;
+    background:linear-gradient(180deg,#fff 0%,#ffd76a 46%,#ff6ad5 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 22px rgba(255,120,220,.45));}
+  .logo .l3{display:block;margin-top:10px;font-size:13px;font-weight:800;color:#cbbdff;letter-spacing:.04em;}
+  .logo .l4{display:block;margin-top:7px;font-size:10px;letter-spacing:.3em;color:#7f70b8;font-weight:800;}
+  .rules{font-size:11.5px;line-height:1.85;color:#b3a8d8;text-align:center;background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:11px 14px;max-width:330px;width:100%;}
+  .rules b{color:#ffd76a;}
+  .rules .six{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:8px;}
+  .rules .six span{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:99px;
+    border:1px solid rgba(255,255,255,.14);color:#cfc4f2;}
+  .btn{appearance:none;border:none;cursor:pointer;font-family:inherit;font-weight:900;border-radius:16px;padding:15px 36px;
+    font-size:16px;letter-spacing:.06em;background:linear-gradient(135deg,#8b3bff,#ff2fb0 62%,#ff8a3d);color:#fff;
+    box-shadow:0 10px 30px rgba(180,40,255,.4),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .08s;}
+  .btn:active{transform:scale(.96);}
+  .btn.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);box-shadow:none;color:#dbd3ff;font-size:14px;padding:13px 24px;}
+  .btn.share{background:linear-gradient(135deg,#111218,#000);border:1px solid rgba(255,255,255,.34);box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:14.5px;padding:13px 26px;}
+  #bestOnTitle{font-size:10.5px;letter-spacing:.14em;color:#7f70b8;font-weight:800;}
+  #bestOnTitle b{color:#ffd76a;font-size:13px;}
+  #playNote{font-size:9.5px;letter-spacing:.1em;color:#5f5488;font-weight:700;margin-top:2px;}
+
+  /* result */
+  #scrResult{justify-content:flex-start;overflow-y:auto;gap:5px;}
+  #scrResult:before,#scrResult:after{content:"";flex:1 1 auto;min-height:0;}
+  .rLbl{font-size:9.5px;letter-spacing:.36em;color:#9c8fd0;font-weight:800;}
+  #rTotalWrap{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin-top:-3px;}
+  #rTotal{font-size:clamp(58px,17vw,76px);font-weight:900;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+    background:linear-gradient(180deg,#fff,#ffd76a 58%,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 22px rgba(255,180,0,.45));}
+  #rTotalWrap small{font-size:12px;color:#8d81b8;font-weight:800;padding-bottom:10px;}
+  #rRankLine{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:0;}
+  #rRankLine .rl{font-size:9px;letter-spacing:.28em;color:#9c8fd0;font-weight:800;text-indent:.28em;}
+  #rRank{font-size:46px;font-weight:900;letter-spacing:.02em;line-height:1;
+    background:linear-gradient(180deg,#fff,#ffd76a 60%,#ff6ad5);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 16px rgba(255,160,240,.55));}
+  #rRadar{display:block;width:min(72vw,278px);height:auto;aspect-ratio:1/1;margin:-2px auto -4px;}
+  #rRank.rSSS{background:linear-gradient(90deg,#6ff0ff,#ff6ad5,#ffd76a,#6ff0ff);background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;animation:rainbow 3s linear infinite;}
+  #rTitle{font-size:15px;font-weight:900;color:#ffe6a6;text-align:center;letter-spacing:.02em;}
+  #rBadges{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;min-height:0;}
+  .rbadge{font-size:9.5px;font-weight:800;color:#ffd76a;border:1px solid rgba(255,215,106,.5);border-radius:99px;padding:2px 8px;
+    background:rgba(255,215,106,.1);}
+  #rGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;width:100%;max-width:340px;margin-top:2px;}
+  .rs{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+    border-radius:9px;padding:4px 7px;}
+  .rs .k{width:16px;height:16px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#0a0418;}
+  .rs .n{font-size:10px;color:#b3a8d8;font-weight:700;}
+  .rs .v{margin-left:auto;font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;}
+  .rs .v.top{color:#ffd76a;text-shadow:0 0 10px rgba(255,200,60,.6);}
+  #rStats{display:flex;gap:5px;width:100%;max-width:340px;}
+  #rStats .m{padding:4px 2px 3px;}
+  #rStats .mv{font-size:13px;}
+  #rComment{font-size:11px;color:#a79ccb;text-align:center;max-width:320px;line-height:1.65;min-height:30px;margin-top:2px;}
+  .rBtns{display:flex;gap:7px;width:100%;max-width:340px;margin-top:2px;}
+  .rBtns .btn{flex:1;padding:12px 0;font-size:13.5px;border-radius:13px;}
+  .rBtns .btn.share{flex:0 0 46%;}
+  #againBtn{width:100%;max-width:340px;}
+  .arcade{display:inline-block;margin-top:2px;padding:6px 13px;border-radius:99px;border:1px solid rgba(140,210,255,.34);
+    background:rgba(8,16,32,.55);color:#9fd8ff;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.85;line-height:1.3;}
+
+  #banner{position:absolute;left:0;right:0;top:36%;z-index:18;text-align:center;pointer-events:none;opacity:0;}
+  #banner.on{animation:bannerIn 1.25s cubic-bezier(.2,1.3,.4,1) forwards;}
+  #banner .tx{display:inline-block;font-size:clamp(22px,7vw,32px);font-weight:900;letter-spacing:.06em;color:#fff;padding:7px 18px;
+    border-top:2px solid #ffd76a;border-bottom:2px solid #ffd76a;background:rgba(8,2,20,.68);
+    text-shadow:0 0 18px rgba(255,200,60,.9);}
+  @keyframes bannerIn{0%{opacity:0;transform:scale(.7)}14%{opacity:1;transform:scale(1.04)}22%{transform:scale(1)}
+    78%{opacity:1}100%{opacity:0;transform:scale(1.02)}}
+  #flash{position:absolute;inset:0;pointer-events:none;background:#fff;opacity:0;z-index:22;}
+  #flash.on{animation:flashOut .45s ease-out;}
+  @keyframes flashOut{0%{opacity:.8}100%{opacity:0}}
+  #toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,8px);
+    background:rgba(18,8,36,.95);border:1px solid rgba(255,255,255,.18);color:#eae2ff;font-size:12px;font-weight:700;
+    padding:9px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:30;white-space:nowrap;}
+  #toast.on{opacity:1;transform:translate(-50%,0);}
+
+  #imgModal{position:absolute;inset:0;z-index:40;background:rgba(4,1,12,.94);display:none;flex-direction:column;
+    align-items:center;justify-content:center;gap:12px;padding:calc(20px + env(safe-area-inset-top)) 16px calc(78px + env(safe-area-inset-bottom));}
+  #imgModal.on{display:flex;}
+  #shot{max-width:88%;max-height:70vh;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.8);}
+  #imgModal .row{display:flex;gap:8px;}
+  #imgModal .tip{font-size:10.5px;color:#8d81b8;text-align:center;line-height:1.6;}
+
+  @media (max-height:700px){
+    #top{height:40px;}
+    #reels{gap:6px;}
+    .nm{font-size:10.5px;}
+    #mainBtn{height:48px;font-size:15px;}
+    #hint{margin-top:3px;}
+  }
+  @media (max-height:730px){
+    #rRadar{width:min(52vw,178px);margin:-6px auto -8px;}
+    #rGrid{display:none;}
+    #rStats{display:none;}
+  }
+  @media (max-height:700px){
+    #scrResult{gap:3px;padding-top:calc(14px + env(safe-area-inset-top));}
+    #rTotal{font-size:46px;}
+    #rTotalWrap small{font-size:10px;padding-bottom:6px;}
+    #rRank{font-size:32px;}
+    #rRankLine .rl{font-size:8px;}
+    #rTitle{font-size:12px;}
+    #rBadges .rbadge{font-size:8.5px;padding:1px 6px;}
+    #rRadar{width:126px;margin:0 auto -6px;}
+    #rComment{font-size:9.5px;min-height:0;line-height:1.4;max-width:300px;}
+    .rBtns .btn{padding:9px 0;font-size:12px;}
+    #againBtn{padding:10px 0;font-size:13px;}
+    #scrResult .arcade{margin-top:0;padding:4px 12px;font-size:9.5px;}
+  }
+  @media (min-width:560px){
+    #stage:before{opacity:.35;}
+    #game{border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 30px 80px rgba(0,0,0,.75);
+      background:linear-gradient(180deg,rgba(12,5,26,.6),rgba(7,3,15,.75));}
+  }
+  @media (min-width:900px) and (min-height:900px){
+    #game{max-width:452px;}
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+      <button id="mute" aria-label="サウンド切替">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path id="spk" d="M11 5 6 9H3v6h3l5 4z"/><path id="wv1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path id="wv2" d="M18.5 5.5a9 9 0 0 1 0 13"/>
+          <path id="muteX" d="M16 9l5 6M21 9l-5 6" style="display:none"/>
+        </svg>
+      </button>
+
+  <div id="game">
+    <div id="top">
+      <div class="brand"><span class="en">SIX SLOT</span><span class="jp">六連スロット</span></div>
+      <div id="roundBox">
+        <div id="roundLbl">ROUND <b id="roundNum">1</b>/5</div>
+        <div id="pips"><i class="pip now"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></div>
+      </div>
+      <div class="muteSpace"></div>
+    </div>
+
+    <div id="reels"></div>
+
+    <div id="foot">
+      <div id="meters">
+        <div class="m"><span class="mk">キープ</span><span class="mv" id="keepCnt">0/2</span></div>
+        <div class="m"><span class="mk">ゾロ目</span><span class="mv" id="zoroCnt">0</span></div>
+        <div class="m"><span class="mk">ボーナス</span><span class="mv gold" id="bonusVal">+0</span></div>
+      </div>
+      <button id="mainBtn" disabled>スロットを回す</button>
+      <div id="hint">6つのリールが一斉に回る</div>
+    </div>
+  </div>
+
+  <div id="banner"><span class="tx"></span></div>
+  <div id="flash"></div>
+  <div id="toast"></div>
+
+  <div id="scrTitle" class="screen show">
+    <div class="logo">
+      <span class="l1">STATUS ROULETTE</span>
+      <span class="l2">六連スロット</span>
+      <span class="l3">6つの能力を、5ラウンドで決めろ</span>
+      <span class="l4">SIX REELS / FIVE ROUNDS</span>
+    </div>
+    <div class="rules">
+      6つのリールが一斉に回って、<br>
+      <b>体力・知力・運・魅力・技術・胆力</b>が決まる。<br>
+      ラウンドの終わりに、気に入ったリールを<br>
+      <b>2本までキープ</b>（入れ替えOK）。<br>
+      キープしたリールは次のラウンド回らない。<br>
+      5ラウンドの合計でランクと称号が決まる。
+      <div class="six">
+        <span>体力</span><span>知力</span><span>運</span><span>魅力</span><span>技術</span><span>胆力</span>
+      </div>
+    </div>
+    <div id="bestOnTitle">自己ベスト <b id="bestVal">—</b></div>
+    <button class="btn" id="startBtn">スロットを回す</button>
+    <a class="arcade" href="../arcade/">他の脳汁ゲームも遊ぶ</a>
+    <div id="playNote">1プレイ約20秒 ／ 登録なし ／ 音あり</div>
+  </div>
+
+  <div id="scrResult" class="screen">
+    <div class="rLbl">FINAL STATUS</div>
+    <div id="rTotalWrap"><span id="rTotal">0</span><small>/594</small></div>
+    <div id="rRankLine"><span class="rl">RANK</span><span id="rRank">A</span></div>
+    <div id="rTitle"></div>
+    <div id="rBadges"></div>
+    <canvas id="rRadar" width="256" height="256"></canvas>
+    <div id="rGrid"></div>
+    <div id="rStats">
+      <div class="m"><span class="mk">平均</span><span class="mv" id="rAvg">0</span></div>
+      <div class="m"><span class="mk">最高</span><span class="mv" id="rMax">0</span></div>
+      <div class="m"><span class="mk">ゾロ目</span><span class="mv" id="rZoro">0</span></div>
+      <div class="m"><span class="mk">自己ベスト</span><span class="mv" id="rBest">0</span></div>
+    </div>
+    <div id="rComment"></div>
+    <div class="rBtns">
+      <button class="btn ghost" id="saveBtn">画像を保存</button>
+      <button class="btn share" id="shareBtn">Xでシェア</button>
+    </div>
+    <button class="btn" id="againBtn">もう一回回す</button>
+    <a class="arcade" href="../arcade/">他の脳汁ゲームも遊ぶ</a>
+  </div>
+
+  <div id="imgModal">
+    <img id="shot" alt="リザルト画像">
+    <div class="tip">長押しで保存、または共有メニューから保存できます</div>
+    <div class="row">
+      <button class="btn ghost" id="modalClose">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* =========================================================
+   constants
+   ========================================================= */
+var ROUNDS = 5;
+var LOCK_MAX = 2;
+var CELLS = 34;          /* cells in one strip (last one is the landing value) */
+var TARGET_IDX = CELLS - 3;
+var SPIN_BASE = 1750;    /* ms, first reel */
+var SPIN_STAGGER = 120;  /* ms added per reel */
+var HASHTAG = "脳汁ゲー,六連スロット";
+var LS_BEST = "six-slots-v1-best";
+var LS_MUTE = "six-slots-v1-muted";
+
+var STATS = [
+  { jp:"体力", kanji:"体", en:"VIT", color:"#ff5a72" },
+  { jp:"知力", kanji:"知", en:"INT", color:"#5aa9ff" },
+  { jp:"運",   kanji:"福", en:"LUK", color:"#ffd23f" },
+  { jp:"魅力", kanji:"魅", en:"CHA", color:"#ff6ad5" },
+  { jp:"技術", kanji:"技", en:"TEC", color:"#5ff0c8" },
+  { jp:"胆力", kanji:"胆", en:"GUT", color:"#b98bff" }
+];
+
+var RANKS = [
+  { r:"SSS", min:520 },
+  { r:"SS",  min:480 },
+  { r:"S",   min:440 },
+  { r:"A",   min:400 },
+  { r:"B",   min:350 },
+  { r:"C",   min:300 },
+  { r:"D",   min:0   }
+];
+
+var RANK_WORD = { SSS:"六連神", SS:"限界突破者", S:"ステータスモンスター", A:"才能の塊", B:"ふつうの逸材", C:"伸びしろ枠", D:"これからの原石" };
+var STAT_WORD = { "体力":"鉄壁", "知力":"冷徹", "運":"強運", "魅力":"傾国", "技術":"職人", "胆力":"度胸" };
+var WEAK_LINE = {
+  "体力":"体力が伸びなかった。階段を使え。",
+  "知力":"知力が低い。難しいことは任せた。",
+  "運":"運が低い。今日は宝くじを買うな。",
+  "魅力":"魅力が低い。まず目を見て話せ。",
+  "技術":"技術が低い。ネジは回すな。",
+  "胆力":"胆力が低い。心臓を鍛えろ。"
+};
+
+var $ = function(s){ return document.querySelector(s); };
+
+/* =========================================================
+   state
+   ========================================================= */
+var S = {
+  phase:"title",       /* title | spin | keep | result */
+  round:1,
+  values:[0,0,0,0,0,0],
+  locked:[false,false,false,false,false,false],
+  bonus:0,
+  zoro:0,
+  best:0,
+  muted:false,
+  started:false,
+  result:null,
+  shot:null
+};
+
+try {
+  S.best = parseInt(localStorage.getItem(LS_BEST) || "0", 10) || 0;
+  S.muted = localStorage.getItem(LS_MUTE) === "1";
+} catch(e){}
+
+/* =========================================================
+   audio
+   ========================================================= */
+var actx = null, master = null, noiseBuf = null;
+
+function ensureAudio(){
+  if (!actx){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { actx = new AC(); } catch(e){ return null; }
+    master = actx.createGain();
+    master.gain.value = S.muted ? 0 : 0.7;
+    master.connect(actx.destination);
+  }
+  if (actx.state === "suspended"){ try { actx.resume(); } catch(e){} }
+  return actx;
+}
+function tone(o){
+  if (!actx || S.muted) return;
+  var t0 = actx.currentTime + (o.at || 0), dur = o.dur || 0.15;
+  var osc = actx.createOscillator();
+  osc.type = o.type || "sine";
+  osc.frequency.setValueAtTime(Math.max(1, o.f0), t0);
+  if (o.f1) osc.frequency.exponentialRampToValueAtTime(Math.max(1, o.f1), t0 + dur);
+  var node = osc, f;
+  if (o.filter){ f = actx.createBiquadFilter(); f.type = o.filter; f.frequency.value = o.freq || 1800; f.Q.value = o.q || 1; osc.connect(f); node = f; }
+  var g = actx.createGain();
+  var peak = (o.gain == null ? 0.16 : o.gain);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t0 + (o.attack || 0.008));
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  node.connect(g); g.connect(master);
+  osc.start(t0); osc.stop(t0 + dur + 0.03);
+}
+function noiseBurst(dur, freq, gain, at, type){
+  if (!actx || S.muted) return;
+  if (!noiseBuf){
+    var len = Math.floor(actx.sampleRate * 0.6);
+    noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
+    var d = noiseBuf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  }
+  var t0 = actx.currentTime + (at || 0);
+  var src = actx.createBufferSource(); src.buffer = noiseBuf;
+  var bp = actx.createBiquadFilter(); bp.type = type || "bandpass"; bp.frequency.value = freq || 1800; bp.Q.value = 0.9;
+  var g = actx.createGain();
+  g.gain.setValueAtTime(Math.max(0.0002, gain || 0.12), t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  src.connect(bp); bp.connect(g); g.connect(master);
+  src.start(t0); src.stop(t0 + dur + 0.02);
+}
+
+var lastTick = 0;
+function tick(){
+  var now = (window.performance && performance.now) ? performance.now() : Date.now();
+  if (now - lastTick < 42) return;
+  lastTick = now;
+  tone({ type:"square", f0:1500 + Math.random() * 500, dur:0.022, gain:0.035 });
+}
+function sfxLand(order){
+  var notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+  noiseBurst(0.09, 900, 0.16);
+  tone({ type:"sine", f0:220, f1:110, dur:0.1, gain:0.16 });
+  tone({ type:"triangle", f0:notes[order % 6], dur:0.16, gain:0.09, at:0.02 });
+}
+function sfxZoro(){
+  [880, 1174.7, 1568, 2093].forEach(function(f, i){
+    tone({ type:"triangle", f0:f, dur:0.22, gain:0.1, at:i * 0.055 });
+  });
+  noiseBurst(0.3, 5200, 0.06, 0, "highpass");
+}
+function sfxMax(){
+  [1046.5, 1318.5, 1568, 2093, 2637].forEach(function(f, i){
+    tone({ type:"square", f0:f, dur:0.16, gain:0.055, at:i * 0.045 });
+  });
+}
+function sfxLock(){
+  noiseBurst(0.05, 2600, 0.1);
+  tone({ type:"square", f0:1320, f1:880, dur:0.07, gain:0.06 });
+}
+function sfxDeny(){
+  tone({ type:"sawtooth", f0:180, f1:120, dur:0.14, gain:0.09 });
+}
+function sfxUI(){
+  tone({ type:"triangle", f0:740, dur:0.06, gain:0.06 });
+}
+function sfxFanfare(){
+  var seq = [[523.25,0],[659.25,0.1],[783.99,0.2],[1046.5,0.3],[1318.5,0.42]];
+  seq.forEach(function(n){ tone({ type:"triangle", f0:n[0], dur:0.4, gain:0.11, at:n[1] }); });
+  noiseBurst(0.6, 4200, 0.05, 0.3, "highpass");
+}
+function sfxCount(){
+  tone({ type:"square", f0:1200, dur:0.02, gain:0.03 });
+}
+
+/* =========================================================
+   cards
+   ========================================================= */
+var cards = [], strips = [], cellEls = [], bars = [], rankEls = [], lockEls = [];
+var cellH = 84, winH = 96;
+
+function buildCards(){
+  var wrap = $("#reels");
+  STATS.forEach(function(st, i){
+    var card = document.createElement("div");
+    card.className = "card";
+    card.style.setProperty("--c", st.color);
+    card.dataset.i = i;
+    card.innerHTML =
+      '<div class="cap">' +
+        '<span class="kn">' + st.kanji + '</span>' +
+        '<span class="nm">' + st.jp + '</span>' +
+        '<span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">' +
+          '<rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></svg></span>' +
+        '<span class="rk">-</span>' +
+      '</div>' +
+      '<div class="win"><div class="strip"></div></div>' +
+      '<div class="bar"><i></i></div>';
+    wrap.appendChild(card);
+
+    var strip = card.querySelector(".strip");
+    var cells = [];
+    for (var k = 0; k < CELLS; k++){
+      var c = document.createElement("div");
+      c.className = "cell";
+      c.textContent = "--";
+      strip.appendChild(c);
+      cells.push(c);
+    }
+    cards.push(card);
+    strips.push(strip);
+    cellEls.push(cells);
+    bars.push(card.querySelector(".bar i"));
+    rankEls.push(card.querySelector(".rk"));
+    lockEls.push(card.querySelector(".lk"));
+
+    card.addEventListener("pointerdown", function(ev){
+      ev.preventDefault();
+      toggleLock(i);
+    });
+  });
+}
+
+function measure(){
+  var first = cards[0];
+  if (!first) return;
+  var win = first.querySelector(".win");
+  winH = win.clientHeight;
+  cellH = Math.round(Math.min(winH * 0.86, 128));
+  var fs = Math.round(Math.min(cellH * 0.72, 88));
+  document.documentElement.style.setProperty("--cellH", cellH + "px");
+  document.documentElement.style.setProperty("--numFS", fs + "px");
+}
+
+function yRest(idx){
+  return (winH - cellH) / 2 - idx * cellH;
+}
+
+function rankOfValue(v){
+  if (v >= 99) return "MAX";
+  if (v >= 90) return "S";
+  if (v >= 80) return "A";
+  if (v >= 65) return "B";
+  if (v >= 45) return "C";
+  if (v >= 25) return "D";
+  return "E";
+}
+
+function renderCard(i, landed){
+  var v = S.values[i];
+  var rk = rankEls[i];
+  var cls = "rk";
+  if (v > 0){
+    var r = rankOfValue(v);
+    cls += " t" + r;
+    rk.textContent = (r === "MAX") ? "99" : r;
+  } else {
+    rk.textContent = "-";
+  }
+  rk.className = cls;
+  bars[i].style.width = (v > 0 ? (v / 99 * 100) : 0) + "%";
+  cards[i].classList.toggle("locked", !!S.locked[i]);
+  if (landed){
+    var last = cellEls[i][TARGET_IDX];
+    last.className = "cell" + (v === 99 ? " max" : (v >= 90 ? " hi" : ""));
+  }
+}
+
+function setStrip(i, target){
+  var els = cellEls[i];
+  for (var k = 0; k < CELLS; k++){
+    var v = (k === TARGET_IDX) ? target : (1 + Math.floor(Math.random() * 99));
+    els[k].textContent = v < 10 ? "0" + v : String(v);
+    els[k].className = "cell";
+  }
+  if (target === 99) els[TARGET_IDX].className = "cell max";
+  else if (target >= 90) els[TARGET_IDX].className = "cell hi";
+}
+
+function placeStrip(i, idx){
+  strips[i].style.transform = "translate3d(0," + yRest(idx).toFixed(2) + "px,0)";
+}
+
+/* =========================================================
+   spin
+   ========================================================= */
+var active = [];
+var rafId = 0;
+var forcedTargets = null;
+var landOrder = 0;
+var spunThisRound = [];
+
+function easeOut(t){
+  var u = 1 - t;
+  return 1 - u * u * u * u;
+}
+
+function spinRound(){
+  if (S.phase !== "spin") return;
+  measure();
+  landOrder = 0;
+  spunThisRound = [];
+  var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+  var any = false;
+
+  for (var i = 0; i < 6; i++){
+    var card = cards[i];
+    card.classList.remove("land");
+    if (S.locked[i]){
+      card.classList.add("locked");
+      placeStrip(i, TARGET_IDX);
+      continue;
+    }
+    card.classList.remove("locked");
+    var target = (forcedTargets && forcedTargets[i]) ? forcedTargets[i] : (1 + Math.floor(Math.random() * 99));
+    setStrip(i, target);
+    placeStrip(i, 0);
+    card.classList.add("rolling");
+    active.push({
+      i: i, target: target, t0: t0, dur: SPIN_BASE + i * SPIN_STAGGER,
+      startY: yRest(0), endY: yRest(TARGET_IDX), lastIdx: 0, done: false, card: card, strip: strips[i]
+    });
+    spunThisRound.push(i);
+    any = true;
+  }
+  forcedTargets = null;
+  setButton("回転中…", true, false);
+  setHint(S.round === 1 ? "6つのリールが一斉に回る" : "キープ以外のリールが回る");
+  updatePips();
+
+  if (any){
+    if (!rafId) rafId = requestAnimationFrame(loop);
+  } else {
+    setTimeout(onAllLanded, 200);
+  }
+}
+
+function loop(now){
+  var still = false;
+  for (var k = 0; k < active.length; k++){
+    var r = active[k];
+    if (r.done) continue;
+    var t = (now - r.t0) / r.dur;
+    if (t >= 1){ land(r); continue; }
+    var y = r.startY + (r.endY - r.startY) * easeOut(t);
+    r.strip.style.transform = "translate3d(0," + y.toFixed(2) + "px,0)";
+    var idx = Math.round((r.startY - y) / cellH);
+    if (idx !== r.lastIdx){ r.lastIdx = idx; tick(); }
+    if (t > 0.55) r.strip.parentNode.classList.remove("rolling");
+    still = true;
+  }
+  if (still){
+    rafId = requestAnimationFrame(loop);
+  } else {
+    rafId = 0;
+    onAllLanded();
+  }
+}
+
+function land(r){
+  r.done = true;
+  r.strip.style.transform = "translate3d(0," + yRest(TARGET_IDX).toFixed(2) + "px,0)";
+  r.card.classList.remove("rolling");
+  r.card.classList.add("land");
+  S.values[r.i] = r.target;
+  renderCard(r.i, true);
+  sfxLand(landOrder++);
+  if (r.target === 99) maxFx(r);
+  (function(card){
+    setTimeout(function(){ card.classList.remove("land"); }, 340);
+  })(r.card);
+}
+
+function maxFx(r){
+  sfxMax();
+  var f = $("#flash");
+  f.classList.remove("on");
+  void f.offsetWidth;
+  f.classList.add("on");
+  showBanner("MAX 99", "#ffd76a");
+}
+
+function onAllLanded(){
+  if (S.phase !== "spin") return;
+  active = [];
+  for (var i = 0; i < 6; i++) renderCard(i, false);
+  /* ゾロ目ボーナス（このラウンドで回ったリールの出目だけで判定） */
+  var b = zoroBonus(spunThisRound);
+  if (b.points > 0){
+    S.bonus += b.points;
+    S.zoro += 1;
+    sfxZoro();
+    showBanner("ゾロ目 ボーナス +" + b.points, "#ffd76a");
+  }
+  updateMeters();
+  setTimeout(function(){
+    if (S.round >= ROUNDS){
+      setHint("5ラウンド終了");
+      setTimeout(finishGame, 820);
+    } else {
+      enterKeep();
+    }
+  }, b.points > 0 ? 900 : 650);
+}
+
+function zoroBonus(indices){
+  var counts = {}, points = 0;
+  indices.forEach(function(i){
+    var v = S.values[i];
+    counts[v] = (counts[v] || 0) + 1;
+  });
+  for (var k in counts){
+    if (counts[k] >= 2) points += (counts[k] - 1) * 10;
+  }
+  return { points: points };
+}
+
+/* =========================================================
+   keep phase
+   ========================================================= */
+function enterKeep(){
+  S.phase = "keep";
+  $("#reels").classList.add("picking");
+  setButton("次のラウンドへ", false, true);
+  setHint("リールをタップでキープ（2本まで・入れ替えOK）");
+  updateMeters();
+}
+
+function toggleLock(i){
+  if (S.phase !== "keep") return;
+  ensureAudio();
+  if (S.locked[i]){
+    S.locked[i] = false;
+    sfxUI();
+  } else {
+    var n = 0;
+    for (var k = 0; k < 6; k++) if (S.locked[k]) n++;
+    if (n >= LOCK_MAX){
+      sfxDeny();
+      toast("キープは2本まで");
+      var c = cards[i];
+      c.classList.remove("shake");
+      void c.offsetWidth;
+      c.classList.add("shake");
+      return;
+    }
+    S.locked[i] = true;
+    sfxLock();
+  }
+  renderCard(i, false);
+  updateMeters();
+}
+
+function nextRound(){
+  if (S.phase !== "keep") return;
+  $("#reels").classList.remove("picking");
+  S.round++;
+  S.phase = "spin";
+  updateRoundLabel();
+  spinRound();
+}
+
+/* =========================================================
+   finish
+   ========================================================= */
+function totalScore(){
+  var t = S.bonus;
+  for (var i = 0; i < 6; i++) t += S.values[i];
+  return t;
+}
+function rankFor(total){
+  for (var i = 0; i < RANKS.length; i++) if (total >= RANKS[i].min) return RANKS[i].r;
+  return "D";
+}
+
+function finishGame(){
+  S.phase = "result";
+  var total = totalScore();
+  var rank = rankFor(total);
+  var vals = S.values.slice();
+  var maxV = 0, maxI = 0, minI = 0;
+  for (var i = 0; i < 6; i++){
+    if (vals[i] > maxV){ maxV = vals[i]; maxI = i; }
+    if (vals[i] < vals[minI]) minI = i;
+  }
+  var maxCount = 0;
+  for (var j = 0; j < 6; j++) if (vals[j] === 99) maxCount++;
+
+  var title = STAT_WORD[STATS[maxI].jp] + "の" + RANK_WORD[rank];
+  var comment = "";
+  if (maxCount >= 1 && minMaxGap(vals) < 30) comment = "99が" + maxCount + "本。虹を見た。";
+  else if (minMaxGap(vals) < 12) comment = "全能力が高水準。文句なし。";
+  else comment = WEAK_LINE[STATS[minI].jp];
+
+  if (total > S.best){
+    S.best = total;
+    try { localStorage.setItem(LS_BEST, String(total)); } catch(e){}
+  }
+
+  S.result = {
+    total: total, rank: rank, title: title, comment: comment,
+    values: vals, avg: Math.round(total / 6), max: maxV, maxI: maxI,
+    zoro: S.zoro, bonus: S.bonus, maxCount: maxCount, best: S.best
+  };
+  S.shot = null;
+
+  renderResult();
+  $("#scrResult").classList.add("show");
+  countUp(total);
+  sfxFanfare();
+}
+
+function minMaxGap(vals){
+  var mn = 999, mx = 0;
+  vals.forEach(function(v){ if (v < mn) mn = v; if (v > mx) mx = v; });
+  return mx - mn;
+}
+
+function renderResultRadar(){
+  var cv = $("#rRadar");
+  if (!cv || !S.result) return;
+  var rect = cv.getBoundingClientRect();
+  var w = Math.round(rect.width) || 280;
+  var h = Math.round(rect.height) || Math.round(w * 1.16);
+  var dpr = Math.min(window.devicePixelRatio || 1, 3);
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  var g = cv.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  var rad = Math.min(w * 0.305, h * 0.335);
+  paintRadar(g, w / 2, h / 2 - 2, rad, S.result.values, {
+    ringW:1.3, axisW:1, polyW:2.6, dotR:4.4, labelGap:rad * 0.24 + 5,
+    nameSize:Math.max(9.5, w * 0.037), numSize:Math.max(15, w * 0.058), center:null
+  });
+}
+
+function renderResult(){
+  var R = S.result;
+  $("#rTotal").textContent = "0";
+  var rk = $("#rRank");
+  rk.textContent = R.rank;
+  rk.className = R.rank === "SSS" ? "rSSS" : "";
+  rk.style.filter = "";
+  $("#rTitle").textContent = "「" + R.title + "」";
+
+  var badges = [];
+  if (R.maxCount > 0) badges.push("99 × " + R.maxCount);
+  if (R.zoro > 0) badges.push("ゾロ目 " + R.zoro + "回");
+  if (R.bonus > 0) badges.push("ボーナス +" + R.bonus);
+  if (R.total >= S.best) badges.push("自己ベスト更新");
+  $("#rBadges").innerHTML = badges.map(function(b){ return '<span class="rbadge">' + b + "</span>"; }).join("");
+
+  var grid = "";
+  STATS.forEach(function(st, i){
+    var v = R.values[i];
+    grid += '<div class="rs"><span class="k" style="background:' + st.color + '">' + st.kanji + "</span>" +
+            '<span class="n">' + st.jp + "</span>" +
+            '<span class="v' + (i === R.maxI ? " top" : "") + '">' + v + "</span></div>";
+  });
+  $("#rGrid").innerHTML = grid;
+  $("#rAvg").textContent = R.avg;
+  $("#rMax").textContent = R.max;
+  $("#rZoro").textContent = R.zoro;
+  $("#rBest").textContent = R.best;
+  $("#rComment").textContent = R.comment;
+  renderResultRadar();
+}
+
+function countUp(total){
+  var el = $("#rTotal");
+  var start = (window.performance && performance.now) ? performance.now() : Date.now();
+  var dur = 1150;
+  var lastShown = -1;
+  function step(now){
+    var t = Math.min(1, (now - start) / dur);
+    var e = 1 - Math.pow(1 - t, 3);
+    var v = Math.round(total * e);
+    if (v !== lastShown){
+      el.textContent = v;
+      if (v % 3 === 0) sfxCount();
+      lastShown = v;
+    }
+    if (t < 1) requestAnimationFrame(step);
+    else {
+      el.textContent = total;
+      var f = $("#flash");
+      f.classList.remove("on"); void f.offsetWidth; f.classList.add("on");
+      tone({ type:"triangle", f0:1046, dur:0.5, gain:0.12 });
+      tone({ type:"triangle", f0:1568, dur:0.5, gain:0.08, at:0.06 });
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+/* =========================================================
+   ui helpers
+   ========================================================= */
+function setButton(text, disabled, keep){
+  var b = $("#mainBtn");
+  b.textContent = text;
+  b.disabled = !!disabled;
+  b.classList.toggle("keep", !!keep);
+}
+function setHint(t){ $("#hint").textContent = t; }
+function updateMeters(){
+  var n = 0;
+  for (var k = 0; k < 6; k++) if (S.locked[k]) n++;
+  $("#keepCnt").textContent = n + "/" + LOCK_MAX;
+  $("#keepCnt").className = "mv" + (n > 0 ? " gold" : "");
+  $("#zoroCnt").textContent = S.zoro;
+  $("#zoroCnt").className = "mv" + (S.zoro > 0 ? " cy" : "");
+  $("#bonusVal").textContent = "+" + S.bonus;
+}
+function updateRoundLabel(){
+  $("#roundNum").textContent = Math.min(S.round, ROUNDS);
+  updatePips();
+}
+function updatePips(){
+  var pips = document.querySelectorAll("#pips .pip");
+  for (var i = 0; i < pips.length; i++){
+    pips[i].className = "pip" + (i < S.round - 1 ? " done" : (i === S.round - 1 ? " now" : ""));
+  }
+}
+function showBanner(text){
+  var b = $("#banner");
+  b.querySelector(".tx").textContent = text;
+  b.classList.remove("on");
+  void b.offsetWidth;
+  b.classList.add("on");
+}
+var toastTimer = 0;
+function toast(msg){
+  var t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 1300);
+}
+
+/* =========================================================
+   start / reset
+   ========================================================= */
+function startGame(){
+  ensureAudio();
+  sfxUI();
+  S.phase = "spin";
+  S.round = 1;
+  S.values = [0,0,0,0,0,0];
+  S.locked = [false,false,false,false,false,false];
+  S.bonus = 0;
+  S.zoro = 0;
+  S.result = null;
+  S.shot = null;
+  $("#reels").classList.remove("picking");
+  $("#scrTitle").classList.remove("show");
+  $("#scrResult").classList.remove("show");
+  for (var i = 0; i < 6; i++){ renderCard(i, false); placeStrip(i, TARGET_IDX); }
+  updateMeters();
+  updateRoundLabel();
+  measure();
+  spinRound();
+}
+
+/* =========================================================
+   result image (1080 x 1350)
+   ========================================================= */
+function jpFont(size, weight){
+  return (weight || "") + " " + size + 'px "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Liberation Sans",sans-serif';
+}
+function numFont(size, weight){
+  return (weight || "") + " " + size + 'px "Helvetica Neue",Helvetica,Arial,"Liberation Sans","Noto Sans JP",sans-serif';
+}
+function spacedText(g, text, x, y, sp){
+  var total = 0, i;
+  for (i = 0; i < text.length; i++) total += g.measureText(text[i]).width + sp;
+  total -= sp;
+  var cx = x - total / 2;
+  var align = g.textAlign;
+  g.textAlign = "left";
+  for (i = 0; i < text.length; i++){
+    g.fillText(text[i], cx, y);
+    cx += g.measureText(text[i]).width + sp;
+  }
+  g.textAlign = align;
+}
+
+function paintRadar(g, cx, cy, rad, values, opt){
+  opt = opt || {};
+  var ringW = opt.ringW || 1.5, axisW = opt.axisW || 1.5, polyW = opt.polyW || 4;
+  var dotR = opt.dotR || 7, labelGap = opt.labelGap || 74;
+  var nameSize = opt.nameSize || 26, numSize = opt.numSize || 40;
+  var center = opt.center;
+
+  /* rings */
+  for (var ring = 1; ring <= 4; ring++){
+    var rr = rad * ring / 4;
+    g.beginPath();
+    for (var a = 0; a < 6; a++){
+      var ang = -Math.PI / 2 + a * Math.PI / 3;
+      var px = cx + Math.cos(ang) * rr, py = cy + Math.sin(ang) * rr;
+      if (a === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath();
+    g.strokeStyle = ring === 4 ? "rgba(180,170,255,.34)" : "rgba(180,170,255,.14)";
+    g.lineWidth = ring === 4 ? ringW : ringW * 0.75;
+    g.stroke();
+  }
+  /* axes */
+  for (var ax = 0; ax < 6; ax++){
+    var ang2 = -Math.PI / 2 + ax * Math.PI / 3;
+    g.beginPath(); g.moveTo(cx, cy);
+    g.lineTo(cx + Math.cos(ang2) * rad, cy + Math.sin(ang2) * rad);
+    g.strokeStyle = "rgba(180,170,255,.16)"; g.lineWidth = axisW; g.stroke();
+  }
+  /* polygon */
+  g.beginPath();
+  for (var k = 0; k < 6; k++){
+    var ang3 = -Math.PI / 2 + k * Math.PI / 3;
+    var rv = rad * Math.max(0.03, values[k] / 99);
+    var x3 = cx + Math.cos(ang3) * rv, y3 = cy + Math.sin(ang3) * rv;
+    if (k === 0) g.moveTo(x3, y3); else g.lineTo(x3, y3);
+  }
+  g.closePath();
+  var pg = g.createRadialGradient(cx, cy, rad * 0.1, cx, cy, rad);
+  pg.addColorStop(0, "rgba(255,215,106,.55)");
+  pg.addColorStop(.55, "rgba(255,106,213,.34)");
+  pg.addColorStop(1, "rgba(110,240,255,.22)");
+  g.fillStyle = pg; g.fill();
+  g.strokeStyle = "rgba(255,240,190,.95)"; g.lineWidth = polyW; g.stroke();
+
+  /* dots + labels */
+  for (var d = 0; d < 6; d++){
+    var ang4 = -Math.PI / 2 + d * Math.PI / 3;
+    var rv2 = rad * Math.max(0.03, values[d] / 99);
+    var dx = cx + Math.cos(ang4) * rv2, dy = cy + Math.sin(ang4) * rv2;
+    g.beginPath(); g.arc(dx, dy, dotR * 1.7, 0, Math.PI * 2);
+    g.fillStyle = STATS[d].color; g.globalAlpha = .32; g.fill(); g.globalAlpha = 1;
+    g.beginPath(); g.arc(dx, dy, dotR, 0, Math.PI * 2);
+    g.fillStyle = "#fff"; g.fill();
+
+    var lx = cx + Math.cos(ang4) * (rad + labelGap);
+    var ly = cy + Math.sin(ang4) * (rad + labelGap);
+    g.textAlign = "center";
+    g.fillStyle = STATS[d].color; g.font = jpFont(nameSize, "900");
+    g.fillText(STATS[d].jp, lx, ly - nameSize * 0.22);
+    g.fillStyle = "#ffffff"; g.font = numFont(numSize, "900");
+    g.fillText(String(values[d]), lx, ly + numSize * 0.92);
+  }
+
+  if (center){
+    g.textAlign = "center";
+    g.fillStyle = "rgba(200,190,245,.85)"; g.font = jpFont(nameSize * 0.8, "800");
+    g.fillText(center.label, cx, cy - 2);
+    g.fillStyle = "#ffffff"; g.font = numFont(numSize * 0.9, "900");
+    g.fillText(center.value, cx, cy + numSize * 0.85);
+  }
+}
+
+function buildCard(){
+  var W = 1080, H = 1350;
+  var c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  var g = c.getContext("2d");
+  var R = S.result;
+
+  /* ---- background ---- */
+  var bg = g.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#170a30"); bg.addColorStop(.45, "#0c0519"); bg.addColorStop(1, "#060210");
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  function radial(x, y, r0, r1, col){
+    var gr = g.createRadialGradient(x, y, r0, x, y, r1);
+    gr.addColorStop(0, col); gr.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  }
+  radial(140, 120, 20, 620, "rgba(120,60,255,.32)");
+  radial(980, 240, 20, 560, "rgba(255,47,176,.22)");
+  radial(540, 1180, 30, 620, "rgba(0,190,255,.18)");
+
+  g.strokeStyle = "rgba(140,160,255,.07)"; g.lineWidth = 1;
+  for (var gx = 0; gx <= W; gx += 45){ g.beginPath(); g.moveTo(gx, 0); g.lineTo(gx, H); g.stroke(); }
+  for (var gy = 0; gy <= H; gy += 45){ g.beginPath(); g.moveTo(0, gy); g.lineTo(W, gy); g.stroke(); }
+
+  var vg = g.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 900);
+  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.72)");
+  g.fillStyle = vg; g.fillRect(0, 0, W, H);
+
+  /* ---- frame ---- */
+  g.strokeStyle = "rgba(255,255,255,.14)"; g.lineWidth = 2;
+  g.strokeRect(38, 38, W - 76, H - 76);
+  g.strokeStyle = "rgba(255,255,255,.06)"; g.lineWidth = 1;
+  g.strokeRect(48, 48, W - 96, H - 96);
+  var topbar = g.createLinearGradient(0, 0, W, 0);
+  topbar.addColorStop(0, "#6ff0ff"); topbar.addColorStop(.5, "#ff6ad5"); topbar.addColorStop(1, "#ffd76a");
+  g.fillStyle = topbar; g.fillRect(38, 38, W - 76, 5);
+
+  g.textAlign = "center"; g.textBaseline = "alphabetic";
+
+  /* ---- header ---- */
+  g.fillStyle = "rgba(190,175,255,.85)"; g.font = jpFont(21, "800");
+  spacedText(g, "SIX SLOT / STATUS CARD", W / 2, 108, 5);
+  g.fillStyle = "rgba(255,255,255,.34)"; g.font = jpFont(17, "600");
+  spacedText(g, "六連スロット — 5 ROUNDS", W / 2, 140, 3);
+
+  /* ---- rank + total ---- */
+  var rankGrad = g.createLinearGradient(0, 190, 0, 330);
+  rankGrad.addColorStop(0, "#ffffff"); rankGrad.addColorStop(.6, "#ffd76a"); rankGrad.addColorStop(1, "#ff6ad5");
+  g.textAlign = "left";
+  g.fillStyle = "rgba(150,135,200,.8)"; g.font = jpFont(19, "800");
+  spacedText2(g, "RANK", 120, 196, 6, "left");
+  g.fillStyle = rankGrad; g.font = numFont(R.rank.length >= 3 ? 150 : 176, "900");
+  g.fillText(R.rank, 112, 330);
+  g.textAlign = "right";
+  g.fillStyle = "rgba(150,135,200,.8)"; g.font = jpFont(19, "800");
+  spacedText2(g, "TOTAL STATUS", 960, 196, 6, "right");
+  var tg = g.createLinearGradient(0, 210, 0, 330);
+  tg.addColorStop(0, "#ffffff"); tg.addColorStop(1, "#ffd76a");
+  g.fillStyle = tg; g.font = numFont(124, "900");
+  g.fillText(String(R.total), 960, 322);
+  g.fillStyle = "rgba(190,175,255,.6)"; g.font = numFont(28, "700");
+  g.fillText("/ 594", 960, 360);
+
+  /* ---- title ---- */
+  g.textAlign = "center";
+  g.fillStyle = "rgba(255,230,166,.95)"; g.font = jpFont(40, "900");
+  g.fillText("「" + R.title + "」", W / 2, 444);
+
+  /* ---- radar ---- */
+  paintRadar(g, W / 2, 762, 184, R.values, { ringW:2, axisW:1.5, polyW:4, dotR:7,
+    labelGap:66, nameSize:26, numSize:40, center:null });
+
+  /* ---- stat strip ---- */
+  var cells = [
+    ["平均", String(R.avg)],
+    ["最高", String(R.max)],
+    ["ゾロ目", R.zoro + "回"],
+    ["ボーナス", "+" + R.bonus]
+  ];
+  var cw = 216, gap = 12, totalW = cells.length * cw + (cells.length - 1) * gap;
+  var sx = (W - totalW) / 2, sy = 1076, sh = 96;
+  cells.forEach(function(cell, i){
+    var x = sx + i * (cw + gap);
+    g.fillStyle = "rgba(255,255,255,.055)";
+    roundRect(g, x, sy, cw, sh, 16); g.fill();
+    g.strokeStyle = "rgba(255,255,255,.1)"; g.lineWidth = 1.5;
+    roundRect(g, x, sy, cw, sh, 16); g.stroke();
+    g.textAlign = "center";
+    g.fillStyle = "rgba(170,158,215,.9)"; g.font = jpFont(17, "700");
+    g.fillText(cell[0], x + cw / 2, sy + 31);
+    g.fillStyle = "#fff"; g.font = numFont(38, "900");
+    g.fillText(cell[1], x + cw / 2, sy + 76);
+  });
+
+  /* ---- comment ---- */
+  g.textAlign = "center";
+  g.fillStyle = "rgba(214,205,255,.8)"; g.font = jpFont(22, "700");
+  g.fillText(R.comment, W / 2, 1218);
+
+  /* ---- footer ---- */
+  g.fillStyle = "rgba(150,138,200,.55)"; g.font = jpFont(17, "600");
+  spacedText(g, "6 REELS / 5 ROUNDS / NO MERCY", W / 2, 1268, 4);
+  g.fillStyle = "rgba(120,110,170,.6)"; g.font = jpFont(15, "600");
+  g.fillText("xiudengyouhe22-eng.github.io/limit-break-999/16-six-slots/", W / 2, 1300);
+
+  return c;
+}
+
+function roundRect(g, x, y, w, h, r){
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+function spacedText2(g, text, x, y, sp, align){
+  g.textAlign = "left";
+  var total = 0, i;
+  for (i = 0; i < text.length; i++) total += g.measureText(text[i]).width + sp;
+  total -= sp;
+  var cx = (align === "right") ? x - total : x;
+  for (i = 0; i < text.length; i++){
+    g.fillText(text[i], cx, y);
+    cx += g.measureText(text[i]).width + sp;
+  }
+  g.textAlign = align;
+}
+
+/* =========================================================
+   share / save
+   ========================================================= */
+function shareText(){
+  var R = S.result;
+  var lines = [];
+  lines.push("六連スロット、5ラウンド回して合計 " + R.total + "（" + R.rank + "）");
+  lines.push("体力" + R.values[0] + " 知力" + R.values[1] + " 運" + R.values[2] + " 魅力" + R.values[3] + " 技術" + R.values[4] + " 胆力" + R.values[5]);
+  lines.push("称号：「" + R.title + "」");
+  lines.push("");
+  lines.push("6つのリールが一斉に回って、ステータスが決まる。");
+  return lines.join("\n");
+}
+function gameUrl(){
+  if (/^https?:/.test(location.protocol)) return location.href.split("#")[0];
+  return "https://xiudengyouhe22-eng.github.io/limit-break-999/16-six-slots/";
+}
+function openImage(){
+  ensureAudio(); sfxUI();
+  try {
+    if (!S.shot) S.shot = buildCard();
+    var url = S.shot.toDataURL("image/png");
+    $("#shot").src = url;
+    $("#imgModal").classList.add("on");
+  } catch(e){ toast("画像の生成に失敗しました"); }
+}
+function downloadCard(){
+  try {
+    if (!S.shot) S.shot = buildCard();
+    S.shot.toBlob(function(b){
+      if (!b) return;
+      var u = URL.createObjectURL(b);
+      var a = document.createElement("a");
+      a.href = u; a.download = "six-slots.png";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
+    }, "image/png");
+  } catch(e){}
+}
+function shareX(){
+  ensureAudio(); sfxUI();
+  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText())
+        + "&url=" + encodeURIComponent(gameUrl())
+        + "&hashtags=" + encodeURIComponent(HASHTAG);
+  window.open(u, "_blank");
+}
+
+/* =========================================================
+   wiring
+   ========================================================= */
+buildCards();
+measure();
+window.addEventListener("resize", function(){ measure(); if (S.phase === "result") renderResultRadar(); }, { passive:true });
+
+/* title backdrop: idle numbers so the board is not empty */
+(function seedBoard(){
+  for (var i = 0; i < 6; i++){
+    S.values[i] = 1 + Math.floor(Math.random() * 99);
+    setStrip(i, S.values[i]);
+    placeStrip(i, TARGET_IDX);
+    renderCard(i, true);
+  }
+  updateMeters();
+})();
+$("#bestVal").textContent = S.best ? S.best : "—";
+
+$("#mute").addEventListener("click", function(e){
+  e.preventDefault(); e.stopPropagation();
+  ensureAudio();
+  S.muted = !S.muted;
+  if (master) master.gain.value = S.muted ? 0 : 0.7;
+  try { localStorage.setItem(LS_MUTE, S.muted ? "1" : "0"); } catch(e2){}
+  $("#wv1").style.display = S.muted ? "none" : "";
+  $("#wv2").style.display = S.muted ? "none" : "";
+  $("#muteX").style.display = S.muted ? "" : "none";
+  if (!S.muted) sfxUI();
+});
+$("#wv1").style.display = S.muted ? "none" : "";
+$("#wv2").style.display = S.muted ? "none" : "";
+$("#muteX").style.display = S.muted ? "" : "none";
+
+$("#startBtn").addEventListener("click", function(e){
+  e.preventDefault();
+  startGame();
+});
+$("#againBtn").addEventListener("click", function(e){
+  e.preventDefault();
+  startGame();
+});
+$("#mainBtn").addEventListener("click", function(e){
+  e.preventDefault();
+  ensureAudio();
+  if (S.phase === "keep") nextRound();
+});
+$("#saveBtn").addEventListener("click", function(e){ e.preventDefault(); openImage(); });
+$("#modalClose").addEventListener("click", function(e){ e.preventDefault(); $("#imgModal").classList.remove("on"); });
+$("#shot").addEventListener("click", function(){ downloadCard(); });
+$("#shareBtn").addEventListener("click", function(e){ e.preventDefault(); shareX(); });
+
+document.addEventListener("keydown", function(e){
+  if (e.code === "Space" || e.code === "Enter"){
+    if (S.phase === "keep"){ e.preventDefault(); nextRound(); }
+  }
+});
+
+/* =========================================================
+   debug API (verification)
+   ========================================================= */
+window.GAME = {
+  state: function(){
+    return {
+      phase: S.phase, round: S.round, values: S.values.slice(), locked: S.locked.slice(),
+      bonus: S.bonus, zoro: S.zoro, total: S.phase === "result" ? S.result.total : null,
+      rank: S.phase === "result" ? S.result.rank : null,
+      best: S.best, spinning: active.length,
+      cells: cellH, win: winH,
+      btn: $("#mainBtn").textContent, btnDisabled: $("#mainBtn").disabled
+    };
+  },
+  start: function(){ startGame(); },
+  setTargets: function(arr){ forcedTargets = arr ? arr.slice(0, 6) : null; },
+  spin: function(){ if (S.phase === "spin") spinRound(); },
+  /* land everything at once (test speed-up) */
+  forceLand: function(){
+    if (S.phase !== "spin") return false;
+    for (var k = 0; k < active.length; k++){
+      var r = active[k];
+      if (!r.done) land(r);
+    }
+    active = [];
+    if (rafId){ cancelAnimationFrame(rafId); rafId = 0; }
+    onAllLanded();
+    return true;
+  },
+  lock: function(i){ if (S.phase === "keep"){ S.locked[i] = false; toggleLock(i); } },
+  unlock: function(i){ if (S.phase === "keep" && S.locked[i]) toggleLock(i); },
+  next: function(){ if (S.phase === "keep") nextRound(); },
+  setValues: function(vals){
+    for (var i = 0; i < 6; i++){
+      S.values[i] = vals[i];
+      setStrip(i, vals[i]);
+      placeStrip(i, TARGET_IDX);
+      renderCard(i, true);
+    }
+  },
+  finish: function(){ if (S.phase === "spin"){ this.forceLand(); } if (S.phase === "keep"){ S.round = ROUNDS; finishGame(); } },
+  rankOf: function(t){ return rankFor(t); },
+  result: function(){ return S.result; },
+  card: function(){
+    var c = buildCard();
+    var url = c.toDataURL("image/png");
+    return { w: c.width, h: c.height, len: url.length, url: url };
+  },
+  view: function(){
+    var r = $("#reels").getBoundingClientRect();
+    var g = $("#game").getBoundingClientRect();
+    return { reels: { x: r.x, y: r.y, w: r.width, h: r.height }, game: { x: g.x, y: g.y, w: g.width, h: g.height },
+      vw: window.innerWidth, vh: window.innerHeight, dpr: window.devicePixelRatio };
+  }
+};
+
+})();
+</script>
+<script src="../ads.js" defer></script>
+<script src="../count.js" defer></script>
+</body>
+</html>

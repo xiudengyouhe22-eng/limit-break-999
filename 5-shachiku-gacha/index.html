@@ -40,7 +40,8 @@
   @keyframes hue{from{filter:hue-rotate(0)}to{filter:hue-rotate(360deg)}}
 
   #machine{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-start;
-           padding:calc(12px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));}
+           /* 下端は忍者AdMaxのオーバーレイ広告枠(約61px)を避ける。ボタンが広告iframeに隠れて押せなくなるのを防ぐ */
+           padding:calc(12px + env(safe-area-inset-top)) 16px calc(72px + env(safe-area-inset-bottom));}
   #machine::after{content:"社畜";position:absolute;left:50%;top:66%;transform:translate(-50%,-50%);
     font-size:clamp(90px,32vw,150px);font-weight:900;letter-spacing:.08em;color:rgba(190,130,255,.055);
     pointer-events:none;z-index:-1;white-space:nowrap;}
@@ -203,7 +204,7 @@
     </div>
     <button class="btn" id="startBtn">人生を回す ▶</button>
     <div class="best" id="bestTxt"></div>
-      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全15本）</a>
+      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全11本）</a>
   </div>
 
   <div id="scrResult" class="screen hide">
@@ -218,7 +219,7 @@
       <button class="btn x" id="shareBtn"><span>𝕏</span> 結果をシェア</button>
       <button class="btn ghost" id="retryBtn">もう一度、人生を回す</button>
     </div>
-      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全15本）</a>
+      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全11本）</a>
   </div>
 </div>
 
@@ -318,7 +319,7 @@ var TIER_W={1:40,2:26,3:14,4:6,5:1.6,6:0.35};
 var TIER_NAME={1:"",2:"",3:"レア",4:"激レア",5:"超激レア",6:"虹確定"};
 
 /* ---------------- state ---------------- */
-var S={mode:"title",slot:0,results:[],denom:1,spinning:false,t:0,rareCount:0,rainbow:false};
+var S={mode:"title",slot:0,results:[],denom:1,spinning:false,t:0,rareCount:0,rainbow:false,pendingStop:null};
 var elLamps=Array.prototype.slice.call(document.querySelectorAll(".lamp"));
 var elSlotLabel=$("#slotLabel"), elReelText=$("#reelText"), elReelSub=$("#reelSub");
 var elHistory=$("#history"), elMainBtn=$("#mainBtn"), elCallout=$("#callout"), elFlash=$("#flash");
@@ -407,35 +408,42 @@ function spin(){
   var dur=520+Math.random()*260;
   var cycle=55;
   var last=0;
+  var done=false, watchdog=null;
   var stopTick=function(){
-    elReelText.className="";
-    elReelText.textContent=final.text;
-    elReelSub.textContent=TIER_NAME[final.tier]?TIER_NAME[final.tier]+"当選":"";
-    // record
+    if(done) return; done=true;                 // 二重決着を防ぐ（rAFと保険タイマーの競合）
+    if(watchdog){ clearTimeout(watchdog); watchdog=null; }
+    if(S.pendingStop===stopTick) S.pendingStop=null;
+    // 抽選結果と進行状態は演出より先に確定させる（演出側で例外が出ても止まらないように）
+    var idx=S.slot;
     S.results.push({key:slot.key,text:final.text,tier:final.tier});
     S.denom*=TIER_N[final.tier];
-    addHistory(slot.key,final);
-    elLamps[S.slot].className="lamp on";
-    if(final.tier>=5){
-      S.rareCount++;
-      S.rainbow=true;
-      elReelText.className="rainbow";
-      elLamps[S.slot].className="lamp rainbow";
-      sfxSuper();
-      showCallout(final.tier===6?"虹確定":"超激アツ",TIER_NAME[final.tier]);
-      elFlash.classList.remove("on"); void elFlash.offsetWidth; elFlash.classList.add("on");
-      spark(W/2,H*0.34,50,"#ffd84a",1.3);
-      rain(40);
-    } else if(final.tier>=4){
-      elReelText.className="gold";
-      sfxRare();
-      showCallout("激アツ","RARE");
-      spark(W/2,H*0.34,26,"#ffe066",1);
-    } else {
-      sfxStop();
-    }
-    S.slot++;
     S.spinning=false;
+    S.slot++;
+    try{
+      elReelText.className="";
+      elReelText.textContent=final.text;
+      elReelSub.textContent=TIER_NAME[final.tier]?TIER_NAME[final.tier]+"当選":"";
+      addHistory(slot.key,final);
+      elLamps[idx].className="lamp on";
+      if(final.tier>=5){
+        S.rareCount++;
+        S.rainbow=true;
+        elReelText.className="rainbow";
+        elLamps[idx].className="lamp rainbow";
+        sfxSuper();
+        showCallout(final.tier===6?"虹確定":"超激アツ",TIER_NAME[final.tier]);
+        elFlash.classList.remove("on"); void elFlash.offsetWidth; elFlash.classList.add("on");
+        spark(W/2,H*0.34,50,"#ffd84a",1.3);
+        rain(40);
+      } else if(final.tier>=4){
+        elReelText.className="gold";
+        sfxRare();
+        showCallout("激アツ","RARE");
+        spark(W/2,H*0.34,26,"#ffe066",1);
+      } else {
+        sfxStop();
+      }
+    }catch(err){ /* 音・演出の失敗でゲームを止めない */ }
     $("#liveRare").textContent=fmtDenom(Math.min(S.denom,1e9));
     $("#liveCount").textContent=S.slot+" / 6 抽選済み";
     if(S.slot>=SLOTS.length){
@@ -448,8 +456,11 @@ function spin(){
       elMainBtn.classList.remove("off");
     }
   };
+  S.pendingStop=stopTick;
+  /* rAFが止まっても（タブ非アクティブ・省電力・フレーム欠落など）必ず抽選を終わらせる保険 */
+  watchdog=setTimeout(stopTick,dur+700);
   var anim=function(ts){
-    if(!S.spinning) return;
+    if(!S.spinning||done) return;
     if(ts-t0>=dur){ stopTick(); return; }
     if(ts-last>cycle){
       last=ts;
@@ -483,12 +494,19 @@ function showCallout(a,b){
 
 /* ---------------- result ---------------- */
 function finishRun(){
-  if(S.mode!=="play") return;
-  S.mode="result";
+  if(S.mode!=="play"||S.spinning) return;
   var res=computeLife();
   S.final=res;
+  S.mode="result";
   elMainBtn.classList.add("off");
-  showResult(res);
+  try{
+    showResult(res);
+  }catch(err){
+    /* 結果画面の生成に失敗しても必ずリザルトを出す（無反応で止まらないように） */
+    scrResult.style.pointerEvents="";
+    $("#machine").style.visibility="hidden";
+    scrResult.classList.remove("hide");
+  }
 }
 function computeLife(){
   var o={}; S.results.forEach(function(r){o[r.key]=r;});
@@ -589,12 +607,12 @@ function showResult(res){
 var holdTimer=null, holdInterval=null;
 function pressStart(e){
   e.preventDefault(); e.stopPropagation();
+  clearTimeout(holdTimer); clearInterval(holdInterval); holdTimer=null; holdInterval=null;
   audioResume();
   if(S.mode==="title") return;
   if(S.mode==="result") return;
   if(S.slot>=SLOTS.length&&!S.spinning){ finishRun(); return; }
   spin();
-  clearTimeout(holdTimer); clearInterval(holdInterval);
   holdTimer=setTimeout(function(){
     holdInterval=setInterval(function(){
       if(S.mode!=="play"){ clearInterval(holdInterval); return; }
@@ -605,6 +623,18 @@ function pressStart(e){
 function pressEnd(){
   clearTimeout(holdTimer); clearInterval(holdInterval); holdTimer=null; holdInterval=null;
 }
+/* 指を離したイベントを取りこぼしても長押し連鎖が残り続けないように、離す系は全体で拾う */
+window.addEventListener("pointerup",pressEnd,true);
+window.addEventListener("pointercancel",pressEnd,true);
+window.addEventListener("blur",pressEnd);
+/* バックグラウンドから戻った時、回転中のまま止まっていたら必ず決着させる */
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){ pressEnd(); return; }
+  if(S.mode==="play"&&S.spinning&&S.pendingStop){ try{ S.pendingStop(); }catch(err){} }
+});
+window.addEventListener("pageshow",function(){
+  if(S.mode==="play"&&S.spinning&&S.pendingStop){ try{ S.pendingStop(); }catch(err){} }
+});
 elMainBtn.addEventListener("pointerdown",pressStart);
 elMainBtn.addEventListener("touchstart",function(e){ e.stopPropagation(); },{passive:true});
 elMainBtn.addEventListener("pointerup",pressEnd);
@@ -657,7 +687,7 @@ var lastT=0;
 function loop(ts){
   if(!lastT) lastT=ts;
   var dt=Math.min(0.05,(ts-lastT)/1000); lastT=ts;
-  drawFx(dt);
+  try{ drawFx(dt); }catch(err){}   /* 描画の例外でrAF連鎖を止めない */
   requestAnimationFrame(loop);
 }
 resize();
