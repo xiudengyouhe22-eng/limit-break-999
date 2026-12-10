@@ -53,7 +53,7 @@
 
   #game{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;
     display:flex;flex-direction:column;
-    padding:calc(6px + env(safe-area-inset-top)) 12px calc(64px + env(safe-area-inset-bottom));
+    padding:calc(6px + env(safe-area-inset-top)) 12px calc(72px + env(safe-area-inset-bottom));
     z-index:2;}
 
   /* ---------- top bar ---------- */
@@ -480,7 +480,7 @@
 
   /* small heights */
   @media (max-height:740px){
-    #game{padding-bottom:calc(58px + env(safe-area-inset-bottom));}
+    #game{padding-bottom:calc(64px + env(safe-area-inset-bottom));}
     #reelRow .reelWin,.reelWin{height:80px;}
     #originDetail{min-height:76px;}
     #resGraph{height:74px;}
