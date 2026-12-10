@@ -82,6 +82,7 @@
   .pill:hover{background:var(--accent-soft);}
   .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent);}
   .pill .num{font-variant-numeric:tabular-nums;font-weight:800;color:var(--ink);}
+  .online-txt{display:inline-flex;align-items:baseline;gap:0;white-space:nowrap;}
 
   /* ---------------- screens ---------------- */
   .screen{display:none;}
@@ -351,7 +352,7 @@
         <span>テーマ</span>
       </button>
       <div class="pill" title="いまこのサイトを開いている人数">
-        <span class="dot"></span><span class="num" id="onlineNum">1</span><span>人 利用中</span>
+        <span class="dot"></span><span class="online-txt"><span class="num" id="onlineNum">1</span>人 利用中</span>
       </div>
     </div>
   </div>
@@ -470,7 +471,7 @@
       <div class="radar" aria-hidden="true">
         <span class="ring"></span><span class="ring"></span><span class="ring"></span>
         <div class="core">
-          <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+          <svg width="62" height="62" viewBox="0 0 64 64" aria-hidden="true">
             <rect x="8" y="16" width="34" height="22" rx="11" fill="#8f76ff"/>
             <circle cx="17" cy="27" r="2.6" fill="#fff"/><circle cx="25" cy="27" r="2.6" fill="#fff"/><circle cx="33" cy="27" r="2.6" fill="#fff"/>
             <rect x="30" y="31" width="26" height="17" rx="8.5" fill="#ffb473"/>
@@ -1102,31 +1103,36 @@
     if (m.type === 'image' && m.img) {
       var box = document.createElement('div');
       box.className = 'imgwrap';
-      var ph = document.createElement('button');
-      ph.className = 'imgph';
-      ph.type = 'button';
-      ph.innerHTML = '画像が届きました<small>タップで表示</small>';
       var im = document.createElement('img');
       im.alt = '送られた画像';
-      im.style.display = 'none';
-      var close = document.createElement('button');
-      close.className = 'imgclose';
-      close.type = 'button';
-      close.textContent = '画像を隠す';
-      close.style.display = 'none';
-      ph.addEventListener('click', function(){
+      if (mine) {
         im.src = m.img;
-        im.style.display = 'block';
-        ph.style.display = 'none';
-        close.style.display = 'inline';
-        scrollBottom();
-      });
-      close.addEventListener('click', function(){
+        box.appendChild(im);
+      } else {
+        var ph = document.createElement('button');
+        ph.className = 'imgph';
+        ph.type = 'button';
+        ph.innerHTML = '画像が届きました<small>タップで表示</small>';
         im.style.display = 'none';
+        var close = document.createElement('button');
+        close.className = 'imgclose';
+        close.type = 'button';
+        close.textContent = '画像を隠す';
         close.style.display = 'none';
-        ph.style.display = 'flex';
-      });
-      box.appendChild(ph); box.appendChild(im); box.appendChild(close);
+        ph.addEventListener('click', function(){
+          im.src = m.img;
+          im.style.display = 'block';
+          ph.style.display = 'none';
+          close.style.display = 'inline';
+          scrollBottom();
+        });
+        close.addEventListener('click', function(){
+          im.style.display = 'none';
+          close.style.display = 'none';
+          ph.style.display = 'flex';
+        });
+        box.appendChild(ph); box.appendChild(im); box.appendChild(close);
+      }
       wrap.appendChild(box);
     } else {
       var b = document.createElement('div');
