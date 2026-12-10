@@ -797,11 +797,13 @@
       d.style.setProperty('--c', sec.color);
       dots.appendChild(d);
     }
-    var cur = STEPS[Math.min(state.step, STEPS.length - 1)];
+    var curIdx = state.step === 0 ? 0 : Math.min(state.step - 1, STEPS.length - 1);
+    var nxt = STEPS[Math.min(state.step, STEPS.length - 1)];
+    var cur = STEPS[curIdx];
     $('#mapTitle').textContent = state.finished ? '内定' : (state.step === 0 ? 'スタート地点' : cur.date + ' ' + cur.title);
     $('#mapCount').textContent = state.step + '/27';
     if (state.finished) $('#mapNext').textContent = '全27マス完走 ── 内定おめでとう';
-    else $('#mapNext').textContent = '次: ' + cur.date + ' ' + cur.title;
+    else $('#mapNext').textContent = '次: ' + nxt.date + ' ' + nxt.title;
   }
 
   function setButton(mode) {
