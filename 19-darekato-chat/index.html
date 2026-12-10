@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>だれかとチャット｜匿名で、ふたりだけの雑談</title>
+<meta name="description" content="登録なし・ログインなしで、いま開いている知らない誰かと1対1で話せる匿名チャット。会話はふたりのあいだだけ、終われば消えます。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="だれかとチャット">
+<meta property="og:title" content="だれかとチャット｜匿名で、ふたりだけの雑談">
+<meta property="og:description" content="登録なしで、知らない誰かと1対1。会話はふたりのあいだだけ、終われば消えます。">
+<meta property="og:url" content="https://xiudengyouhe22-eng.github.io/limit-break-999/19-darekato-chat/">
+<meta property="og:image" content="https://xiudengyouhe22-eng.github.io/limit-break-999/19-darekato-chat/ogp.png">
+<meta property="og:image:secure_url" content="https://xiudengyouhe22-eng.github.io/limit-break-999/19-darekato-chat/ogp.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="だれかとチャット｜匿名で、ふたりだけの雑談">
+<meta name="twitter:description" content="登録なしで、知らない誰かと1対1。会話はふたりのあいだだけ、終われば消えます。">
+<meta name="twitter:image" content="https://xiudengyouhe22-eng.github.io/limit-break-999/19-darekato-chat/ogp.png">
+<meta name="theme-color" content="#fbfafc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="だれかとチャット">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237b62f2'/%3E%3Crect x='13' y='18' width='27' height='18' rx='9' fill='%23fff' opacity='.95'/%3E%3Crect x='30' y='30' width='22' height='15' rx='7.5' fill='%23ffb473'/%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box;}
+  :root{
+    --bg:#fbfafc; --bg2:#f3effc; --card:#ffffff; --ink:#1b1926; --ink2:#474255; --muted:#807a90;
+    --line:rgba(27,25,38,.10); --line2:rgba(27,25,38,.06);
+    --accent:#7b62f2; --accent-2:#6a4ceb; --accent-ink:#4d34c9; --accent-soft:#efeaff;
+    --peach:#ffb473; --peach-soft:#fff1e4; --ok:#1fbf7a;
+    --shadow:0 20px 46px -24px rgba(43,32,90,.45); --shadow-sm:0 8px 20px -12px rgba(43,32,90,.35);
+  }
+  html[data-theme="dark"]{
+    --bg:#0b0a11; --bg2:#151122; --card:#15131f; --ink:#f3f0fa; --ink2:#cbc6da; --muted:#948daa;
+    --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.06);
+    --accent:#9a86ff; --accent-2:#8b73ff; --accent-ink:#cfc5ff; --accent-soft:#221c3d;
+    --peach:#ffb473; --peach-soft:#2b2119; --ok:#35d295;
+    --shadow:0 20px 50px -26px rgba(0,0,0,.8); --shadow-sm:0 8px 22px -14px rgba(0,0,0,.8);
+  }
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+    min-height:100%; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(60% 44% at 8% -6%, rgba(123,98,242,.16), transparent 62%),
+      radial-gradient(52% 40% at 96% 4%, rgba(255,180,115,.15), transparent 60%),
+      var(--bg);
+  }
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;}
+  a{color:var(--accent-ink);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  input,textarea,select{font:inherit;color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px;}
+
+  /* ---------------- header ---------------- */
+  .site-head{
+    position:sticky; top:0; z-index:30;
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    -webkit-backdrop-filter:saturate(140%) blur(14px); backdrop-filter:saturate(140%) blur(14px);
+    border-bottom:1px solid var(--line2);
+  }
+  .head-in{display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px;}
+  .brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;min-width:0;}
+  .brand:hover{text-decoration:none;}
+  .brand svg{display:block;flex:0 0 auto;}
+  .brand b{font-size:15.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap;}
+  .head-right{display:flex;align-items:center;gap:8px;}
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:99px;
+    border:1px solid var(--line); background:var(--card); font-size:12px;font-weight:700;color:var(--ink2);
+    box-shadow:var(--shadow-sm); white-space:nowrap;
+  }
+  .pill.ghost{box-shadow:none;background:transparent;}
+  .pill:hover{background:var(--accent-soft);}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent);}
+  .pill .num{font-variant-numeric:tabular-nums;font-weight:800;color:var(--ink);}
+
+  /* ---------------- screens ---------------- */
+  .screen{display:none;}
+  body[data-screen="chat"] .site-head{display:none;}
+  body[data-screen="home"] #home{display:block;}
+  body[data-screen="search"] #search{display:block;}
+  body[data-screen="chat"] #chat{display:flex;}
+
+  /* ---------------- home ---------------- */
+  #home{padding:26px 0 52px;}
+  .hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:54px;align-items:center;}
+  @media (min-width:881px){ .hero{min-height:calc(100vh - 210px);} }
+  .art{
+    position:relative;border-radius:30px;overflow:hidden;aspect-ratio:10/8.2;
+    background:linear-gradient(155deg,#f1ebff 0%,#e7dcff 46%,#ffe7d3 100%);
+    box-shadow:var(--shadow); border:1px solid rgba(123,98,242,.14);
+  }
+  html[data-theme="dark"] .art{background:linear-gradient(155deg,#1d1735 0%,#241a44 48%,#2f2118 100%);border-color:rgba(154,134,255,.22);}
+  .art svg{position:absolute;inset:0;width:100%;height:100%;}
+  .bub-a{animation:float1 7s ease-in-out infinite;}
+  .bub-b{animation:float2 8.6s ease-in-out infinite;}
+  .bub-c{animation:float1 9.4s ease-in-out infinite reverse;}
+  @keyframes float1{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(11px)}}
+  .tw{animation:twinkle 4.2s ease-in-out infinite;}
+  .tw2{animation:twinkle 5.6s ease-in-out infinite .8s;}
+  @keyframes twinkle{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+
+  h1{
+    margin:0 0 14px; font-size:clamp(28px,4.4vw,46px); line-height:1.24; letter-spacing:-.02em; font-weight:800;
+    color:var(--ink);
+  }
+  h1 .ac{color:var(--accent-ink);}
+  .lead{margin:0 0 22px;font-size:14.5px;color:var(--ink2);max-width:30em;}
+  .lead small{display:block;margin-top:6px;color:var(--muted);font-size:12.5px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-sm);}
+  .fields{display:grid;gap:12px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .field label{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);margin:0 0 5px 2px;}
+  .field input,.field select{
+    width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);
+    padding:0 12px;font-size:15px;outline:none;transition:border-color .15s, box-shadow .15s;
+  }
+  .field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 20px,calc(100% - 12px) 20px;background-size:5px 5px;background-repeat:no-repeat;}
+  .field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent);}
+  .hint{margin:9px 2px 0;font-size:11.5px;color:var(--muted);}
+  .agree{margin:12px 2px 12px;font-size:11.5px;color:var(--muted);}
+  .agree a{font-weight:700;}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border-radius:14px;
+    font-size:15.5px;font-weight:800;letter-spacing:.01em;transition:transform .12s, box-shadow .18s, filter .18s;
+  }
+  .btn:active{transform:translateY(1px) scale(.995);}
+  .btn.primary{
+    color:#fff;background:linear-gradient(180deg,#8a70f8,#6a4ceb);
+    box-shadow:0 12px 24px -12px rgba(106,76,235,.85), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .btn.primary:hover{filter:brightness(1.05);}
+  .btn.x{
+    margin-top:10px;height:46px;border-radius:13px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:800;
+  }
+  html[data-theme="dark"] .btn.x{background:#f3f0fa;color:#14121d;}
+  .btn.ghost{border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;height:46px;}
+  .btn.small{height:40px;font-size:13px;border-radius:11px;width:auto;padding:0 16px;}
+  .btn .xmark{font-size:16px;line-height:1;}
+
+  .foot{border-top:1px solid var(--line2);margin-top:44px;}
+  .foot-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 calc(18px + env(safe-area-inset-bottom));font-size:11.5px;color:var(--muted);}
+  .foot-in button{font-size:11.5px;font-weight:800;color:var(--ink2);text-decoration:underline;}
+
+  /* ---------------- searching ---------------- */
+  #search{padding:18px 0 40px;}
+  .search-box{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 16px 8px;}
+  .radar{position:relative;width:170px;height:170px;margin:6px 0 18px;}
+  .radar .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--accent) 40%,transparent);animation:pulse 2.8s ease-out infinite;}
+  .radar .ring:nth-child(2){animation-delay:.9s;}
+  .radar .ring:nth-child(3){animation-delay:1.8s;}
+  @keyframes pulse{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.05);opacity:0}}
+  .radar .core{
+    position:absolute;inset:44px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(155deg,#f1ebff,#ffe7d3);border:1px solid rgba(123,98,242,.25);
+    box-shadow:0 12px 30px -14px rgba(106,76,235,.6);
+  }
+  html[data-theme="dark"] .radar .core{background:linear-gradient(155deg,#241a44,#2f2118);}
+  .search-box h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em;}
+  .search-box p{margin:6px 0 0;font-size:13px;color:var(--muted);}
+  .search-meta{margin-top:16px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .search-tips{margin:26px auto 0;max-width:420px;text-align:left;font-size:12.5px;color:var(--ink2);
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;}
+  .search-tips b{display:block;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-bottom:6px;}
+  .search-tips ul{margin:0;padding-left:18px;}
+  .search-tips li{margin:3px 0;}
+  .search-actions{margin-top:22px;width:100%;max-width:320px;}
+
+  /* ---------------- chat ---------------- */
+  #chat{
+    position:fixed; inset:0; z-index:20; background:var(--bg);
+    flex-direction:column; padding-bottom:env(safe-area-inset-bottom);
+  }
+  .chat-head{
+    flex:0 0 auto; display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:calc(8px + env(safe-area-inset-top)) 12px 8px; border-bottom:1px solid var(--line2);
+    background:color-mix(in srgb,var(--bg) 88%,transparent); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  }
+  .partner{display:flex;align-items:center;gap:10px;min-width:0;}
+  .avatar{
+    flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    font-size:15px;font-weight:800;color:#fff;background:linear-gradient(150deg,#9a86ff,#6a4ceb);
+    box-shadow:0 6px 14px -8px rgba(106,76,235,.9);
+  }
+  .partner .who{min-width:0;}
+  .partner b{display:block;font-size:14.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw;}
+  .partner small{display:block;font-size:11px;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw;}
+  .chat-actions{display:flex;gap:6px;flex:0 0 auto;}
+  .chat-actions button{
+    height:34px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+    font-size:12px;font-weight:800;color:var(--ink2);
+  }
+  .chat-actions button:active{transform:translateY(1px);}
+  .chat-actions .end{border-color:color-mix(in srgb,var(--accent) 30%,transparent);color:var(--accent-ink);}
+
+  .msgs{
+    flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+    padding:14px 12px 10px; display:flex; flex-direction:column; gap:9px;
+  }
+  .sys{
+    align-self:center;max-width:86%;text-align:center;font-size:11.5px;color:var(--muted);
+    background:var(--accent-soft);border-radius:99px;padding:6px 13px;line-height:1.5;
+  }
+  .msg{display:flex;flex-direction:column;max-width:82%;gap:2px;}
+  .msg.me{align-self:flex-end;align-items:flex-end;}
+  .msg.you{align-self:flex-start;align-items:flex-start;}
+  .bubble{
+    padding:9px 13px;border-radius:17px;font-size:15px;line-height:1.55;white-space:pre-wrap;word-break:break-word;
+    overflow-wrap:anywhere;
+  }
+  .msg.me .bubble{background:linear-gradient(180deg,#8a70f8,#6a4ceb);color:#fff;border-bottom-right-radius:6px;box-shadow:0 8px 18px -12px rgba(106,76,235,.9);}
+  .msg.you .bubble{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px;color:var(--ink);}
+  .msg .time{font-size:10px;color:var(--muted);padding:0 4px;font-variant-numeric:tabular-nums;}
+  .imgwrap{margin-top:2px;}
+  .imgph{
+    display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 16px;border-radius:14px;
+    border:1px dashed color-mix(in srgb,var(--accent) 45%,transparent);background:var(--accent-soft);
+    font-size:13px;font-weight:800;color:var(--accent-ink);
+  }
+  .imgph small{font-weight:600;font-size:10.5px;color:var(--muted);}
+  .imgwrap img{display:block;max-width:100%;border-radius:14px;border:1px solid var(--line);}
+  .imgclose{margin-top:4px;font-size:10.5px;color:var(--muted);text-decoration:underline;}
+
+  .typing{flex:0 0 auto;height:20px;padding:0 16px;font-size:11.5px;color:var(--muted);opacity:0;transition:opacity .2s;}
+  .typing.on{opacity:1;}
+  .typing .d{display:inline-flex;gap:3px;margin-left:2px;vertical-align:middle;}
+  .typing .d i{width:4px;height:4px;border-radius:50%;background:var(--muted);animation:bob 1s infinite;}
+  .typing .d i:nth-child(2){animation-delay:.15s;}
+  .typing .d i:nth-child(3){animation-delay:.3s;}
+  @keyframes bob{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-3px);opacity:1}}
+
+  .composer{
+    flex:0 0 auto; display:flex;align-items:flex-end;gap:7px;padding:8px 10px;
+    border-top:1px solid var(--line2);background:var(--card);
+    margin-bottom:72px;
+  }
+  .iconbtn{
+    flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg);
+    display:grid;place-items:center;color:var(--ink2);
+  }
+  .iconbtn:active{transform:translateY(1px);}
+  .composer textarea{
+    flex:1 1 auto;min-height:42px;max-height:110px;resize:none;border-radius:12px;border:1px solid var(--line);
+    background:var(--bg);padding:10px 12px;font-size:15px;line-height:1.4;outline:none;
+  }
+  .composer textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent);}
+  .send{
+    flex:0 0 auto;height:42px;padding:0 16px;border-radius:12px;color:#fff;font-weight:800;font-size:14px;
+    background:linear-gradient(180deg,#8a70f8,#6a4ceb);box-shadow:0 8px 18px -10px rgba(106,76,235,.9);
+  }
+  .send:disabled{opacity:.45;box-shadow:none;}
+
+  .ended{
+    position:absolute;inset:0;z-index:5;display:none;place-items:center;padding:24px;
+    background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .ended.on{display:grid;}
+  .ended .box{max-width:340px;width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;box-shadow:var(--shadow);}
+  .ended h3{margin:0 0 6px;font-size:17px;}
+  .ended p{margin:0 0 16px;font-size:13px;color:var(--muted);}
+  .ended .btns{display:grid;gap:8px;}
+
+  /* ---------------- modal ---------------- */
+  .modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;}
+  .modal.on{display:flex;}
+  .modal .back{position:absolute;inset:0;background:rgba(10,8,20,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
+  .modal .sheet{
+    position:relative;max-width:620px;width:100%;max-height:82vh;display:flex;flex-direction:column;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;
+  }
+  .modal .mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line2);}
+  .modal .mhead b{font-size:15px;}
+  .modal .mbody{padding:16px 18px 22px;overflow-y:auto;font-size:13px;color:var(--ink2);}
+  .modal .mbody h4{margin:16px 0 6px;font-size:13.5px;color:var(--ink);}
+  .modal .mbody h4:first-child{margin-top:0;}
+  .modal .mbody ul{margin:6px 0;padding-left:19px;}
+  .modal .mbody li{margin:4px 0;}
+  .modal .mbody p{margin:6px 0;}
+  .modal .mbody .note{margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);color:var(--ink2);font-size:12px;}
+  .closebtn{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--muted);border:1px solid var(--line);}
+
+  #netbar{
+    position:fixed;left:50%;top:10px;transform:translate(-50%,-150%);z-index:70;
+    background:#2a2438;color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:99px;
+    transition:transform .25s;box-shadow:0 10px 24px -12px rgba(0,0,0,.7);
+  }
+  #netbar.on{transform:translate(-50%,0);}
+  .toast{
+    position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+    background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:99px;
+    opacity:0;pointer-events:none;transition:.22s;z-index:80;max-width:88vw;text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0);}
+
+  @media (max-width:520px){
+    .head-in{height:56px;}
+    .brand{gap:7px;}
+    .brand svg{width:26px;height:26px;}
+    .brand b{font-size:14px;}
+    .head-right{gap:6px;}
+    .pill{height:31px;padding:0 9px;font-size:11px;gap:5px;}
+    .pill .num{font-size:11.5px;}
+  }
+  @media (max-width:390px){
+    #themeBtn span{display:none;}
+  }
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr;gap:22px;}
+    .art{aspect-ratio:16/9;max-height:250px;order:2;border-radius:22px;}
+    .side{order:1;}
+    #home{padding:16px 0 30px;}
+    h1{font-size:clamp(26px,7.4vw,34px);}
+    .lead{font-size:13.5px;margin-bottom:16px;}
+    .card{padding:15px;border-radius:18px;}
+    .foot{margin-top:26px;}
+  }
+  @media (min-width:900px){
+    #chat{left:50%;transform:translateX(-50%);width:100%;max-width:760px;border-left:1px solid var(--line2);border-right:1px solid var(--line2);}
+    .composer{margin-bottom:74px;}
+  }
+</style>
+</head>
+<body data-screen="home">
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="./" aria-label="だれかとチャット">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#7b62f2"/>
+        <rect x="12" y="17" width="28" height="19" rx="9.5" fill="#fff" opacity=".96"/>
+        <circle cx="21" cy="26.5" r="2.3" fill="#7b62f2"/><circle cx="27" cy="26.5" r="2.3" fill="#7b62f2"/><circle cx="33" cy="26.5" r="2.3" fill="#7b62f2"/>
+        <rect x="29" y="31" width="24" height="16" rx="8" fill="#ffb473"/>
+        <circle cx="37" cy="39" r="2.1" fill="#7b3a00"/><circle cx="43" cy="39" r="2.1" fill="#7b3a00"/><circle cx="49" cy="39" r="2.1" fill="#7b3a00"/>
+      </svg>
+      <b>だれかとチャット</b>
+    </a>
+    <div class="head-right">
+      <button class="pill ghost" id="themeBtn" aria-label="テーマを切り替える">
+        <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
+        <span>テーマ</span>
+      </button>
+      <div class="pill" title="いまこのサイトを開いている人数">
+        <span class="dot"></span><span class="num" id="onlineNum">1</span><span>人 利用中</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="netbar">接続が切れました。再接続しています…</div>
+<div class="toast" id="toast"></div>
+
+<!-- ================= HOME ================= -->
+<section id="home" class="screen">
+  <div class="wrap">
+    <div class="hero">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="95 104 425 340" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#b6a4ff"/><stop offset="1" stop-color="#8f76ff"/>
+            </linearGradient>
+            <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffca98"/><stop offset="1" stop-color="#ffab5e"/>
+            </linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#efe8ff"/>
+            </linearGradient>
+            <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#4b2f9c" flood-opacity=".18"/>
+            </filter>
+          </defs>
+          <g stroke="#8f76ff" stroke-opacity=".22" stroke-width="1.4">
+            <circle cx="285" cy="228" r="86" stroke-dasharray="3 7"/>
+            <circle cx="285" cy="228" r="140" stroke-dasharray="3 9"/>
+            <circle cx="285" cy="228" r="196" stroke-dasharray="3 11"/>
+          </g>
+          <g class="tw" fill="#8f76ff" opacity=".7">
+            <path d="M120 118l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+          </g>
+          <g class="tw2" fill="#ff9d4d" opacity=".8">
+            <path d="M448 300l3.4 9.4 9.4 3.4-9.4 3.4-3.4 9.4-3.4-9.4-9.4-3.4 9.4-3.4z"/>
+          </g>
+          <g class="tw2" fill="#8f76ff" opacity=".5">
+            <circle cx="160" cy="352" r="4"/><circle cx="430" cy="140" r="3"/>
+          </g>
+          <g class="bub-a" filter="url(#soft)">
+            <path d="M168 150h150c17 0 30 12 30 28v42c0 16-13 28-30 28h-52l-30 26 4-26h-72c-17 0-30-12-30-28v-42c0-16 13-28 30-28z" fill="url(#gA)"/>
+            <circle cx="206" cy="198" r="6.5" fill="#3b256e"/><circle cx="240" cy="198" r="6.5" fill="#3b256e"/><circle cx="274" cy="198" r="6.5" fill="#3b256e"/>
+          </g>
+          <g class="bub-b" filter="url(#soft)">
+            <path d="M310 236h132c17 0 30 12 30 28v38c0 16-13 28-30 28h-36l-26 24 3-24h-73c-17 0-30-12-30-28v-38c0-16 13-28 30-28z" fill="url(#gB)"/>
+            <circle cx="344" cy="283" r="6" fill="#7a3b00"/><circle cx="376" cy="283" r="6" fill="#7a3b00"/><circle cx="408" cy="283" r="6" fill="#7a3b00"/>
+          </g>
+          <g class="bub-c" filter="url(#soft)" opacity=".95">
+            <circle cx="176" cy="308" r="26" fill="url(#gC)"/>
+            <path d="M164 296c3-4 9-6 13-4" stroke="#8f76ff" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="169" cy="305" r="2.4" fill="#4b2f9c"/><circle cx="180" cy="305" r="2.4" fill="#4b2f9c"/>
+            <path d="M168 313c3 3 8 3 11 0" stroke="#4b2f9c" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <g opacity=".9">
+            <circle cx="392" cy="404" r="15" fill="#fff"/><text x="392" y="410" font-size="14" text-anchor="middle" fill="#8f76ff">?</text>
+            <circle cx="430" cy="404" r="15" fill="#fff"/><text x="430" y="410" font-size="14" text-anchor="middle" fill="#8f76ff">?</text>
+            <circle cx="468" cy="404" r="15" fill="#ffb473"/><text x="468" y="410" font-size="14" text-anchor="middle" fill="#7a3b00">!</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="side">
+        <h1>知らない誰かと、<br class="br"><span class="ac">少し話そう。</span></h1>
+        <p class="lead">
+          いまこのサイトを開いている人の中から、ひとりとつながります。アカウントも、ログインもいりません。
+          <small>つながる相手は、あなたと同じように「だれかと話したい」と思って開いた人です。</small>
+        </p>
+
+        <div class="card">
+          <div class="fields">
+            <div class="field">
+              <label for="nick">ニックネーム</label>
+              <input id="nick" type="text" maxlength="12" placeholder="例：よるのねこ" autocomplete="off" inputmode="text">
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="age">年齢・年代</label>
+                <input id="age" type="text" maxlength="8" placeholder="例：20代" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="sex">性別</label>
+                <select id="sex">
+                  <option value="">選ばない</option>
+                  <option value="女性">女性</option>
+                  <option value="男性">男性</option>
+                  <option value="その他">その他</option>
+                  <option value="答えたくない">答えたくない</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <p class="hint">すべて任意です。入力した内容だけが相手に伝わります。</p>
+          <p class="agree">はじめると <a href="#" data-modal="terms">利用規約</a> と <a href="#" data-modal="privacy">プライバシーポリシー</a> に同意したものとみなします。</p>
+          <button class="btn primary" id="startBtn">チャットをはじめる</button>
+          <button class="btn x" id="xShare"><span class="xmark">𝕏</span> でシェアする</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div class="foot-in">
+        <span>会話は、ふたりのあいだだけ。終われば消えます。</span>
+        <button data-modal="howto">使い方・ルール</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEARCH ================= -->
+<section id="search" class="screen">
+  <div class="wrap">
+    <div class="search-box">
+      <div class="radar" aria-hidden="true">
+        <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+        <div class="core">
+          <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="8" y="16" width="34" height="22" rx="11" fill="#8f76ff"/>
+            <circle cx="17" cy="27" r="2.6" fill="#fff"/><circle cx="25" cy="27" r="2.6" fill="#fff"/><circle cx="33" cy="27" r="2.6" fill="#fff"/>
+            <rect x="30" y="31" width="26" height="17" rx="8.5" fill="#ffb473"/>
+            <circle cx="38" cy="39.5" r="2.3" fill="#7a3b00"/><circle cx="44" cy="39.5" r="2.3" fill="#7a3b00"/><circle cx="50" cy="39.5" r="2.3" fill="#7a3b00"/>
+          </svg>
+        </div>
+      </div>
+      <h2 id="searchTitle">相手をさがしています…</h2>
+      <p id="searchSub">だれかが来るまで、このまま少し待っていてください。</p>
+      <div class="search-meta"><span id="searchTime">0:00</span> ・ 待機中の人 <span id="waitingNum">1</span>人</div>
+
+      <div class="search-tips">
+        <b>待っているあいだに</b>
+        <ul>
+          <li>本名・住所・学校名・連絡先は書かない</li>
+          <li>会話は終了すると消えます</li>
+          <li>つながらないときは、少し時間をおいてもう一度</li>
+        </ul>
+      </div>
+
+      <div class="search-actions">
+        <button class="btn ghost" id="cancelBtn">やめる</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHAT ================= -->
+<section id="chat" class="screen">
+  <div class="chat-head">
+    <div class="partner">
+      <span class="avatar" id="pAvatar">?</span>
+      <div class="who">
+        <b id="pName">相手</b>
+        <small id="pMeta">つながりました</small>
+      </div>
+    </div>
+    <div class="chat-actions">
+      <button id="nextBtn">次の相手</button>
+      <button id="endBtn" class="end">終了</button>
+    </div>
+  </div>
+
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="typing" id="typing"><span id="typingWho">相手</span>が入力中<span class="d"><i></i><i></i><i></i></span></div>
+
+  <div class="composer">
+    <button class="iconbtn" id="imgBtn" aria-label="画像を送る">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.6" cy="10" r="1.6"/><path d="M4 17l4.6-4.4L13 17l3-3 4 4"/></svg>
+    </button>
+    <input type="file" id="file" accept="image/*" hidden>
+    <textarea id="msg" rows="1" placeholder="メッセージを入力" enterkeyhint="send"></textarea>
+    <button class="send" id="sendBtn" disabled>送信</button>
+  </div>
+
+  <div class="ended" id="ended">
+    <div class="box">
+      <h3 id="endedTitle">会話が終了しました</h3>
+      <p id="endedText">相手が退出しました。次の相手をさがすか、ホームに戻れます。</p>
+      <div class="btns">
+        <button class="btn primary" id="endedNext">次の相手をさがす</button>
+        <button class="btn ghost" id="endedHome">ホームに戻る</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal">
+  <div class="back" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="mhead">
+      <b id="mTitle">利用規約</b>
+      <button class="closebtn" data-close aria-label="閉じる">✕</button>
+    </div>
+    <div class="mbody" id="mBody"></div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     0. 設定
+     ============================================================ */
+  var FIREBASE_CONFIG = {
+    apiKey: "AIzaSyAURdIGb-KMDSR7pyhBOWw7wquqn-uTb7U",
+    authDomain: "darekato-chat.firebaseapp.com",
+    databaseURL: "https://darekato-chat-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "darekato-chat",
+    storageBucket: "darekato-chat.firebasestorage.app",
+    messagingSenderId: "870425655144",
+    appId: "1:870425655144:web:83c4cb6c2c4adb9207c8dd"
+  };
+  var QUEUE_TTL = 70000;        // これ以上古い待機列の項目は掃除する
+  var PARTNER_GRACE = 4500;     // 相手の接続が切れてから終了とみなすまで
+  var SHARE_URL = 'https://xiudengyouhe22-eng.github.io/limit-break-999/19-darekato-chat/';
+  var SHARE_TEXT = '登録なしで、知らない誰かと1対1。だれかとチャット';
+
+  var $ = function(s){ return document.querySelector(s); };
+  var db = null;
+
+  try {
+    firebase.initializeApp(FIREBASE_CONFIG);
+    db = firebase.database();
+  } catch (e) {
+    db = null;
+  }
+
+  /* ============================================================
+     1. 小道具
+     ============================================================ */
+  function rnd(n){
+    var s = 'abcdefghijkmnpqrstuvwxyz23456789', o = '';
+    for (var i = 0; i < n; i++) o += s.charAt(Math.floor(Math.random() * s.length));
+    return o;
+  }
+  function uid(){
+    try {
+      var v = sessionStorage.getItem('dk.uid');
+      if (!v) { v = 'u' + rnd(14); sessionStorage.setItem('dk.uid', v); }
+      return v;
+    } catch (e) { return 'u' + rnd(14); }
+  }
+  function roomId(){ return 'r' + Date.now().toString(36) + rnd(10); }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function hhmm(t){
+    var d = new Date(t || Date.now());
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 3200);
+  }
+  function setScreen(name){
+    document.body.setAttribute('data-screen', name);
+    window.scrollTo(0, 0);
+  }
+  function lsGet(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+  function ssGet(k, d){ try { var v = sessionStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+  function ssSet(k, v){ try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function ssDel(k){ try { sessionStorage.removeItem(k); } catch (e) {} }
+
+  /* ============================================================
+     2. テーマ
+     ============================================================ */
+  (function theme(){
+    var saved = lsGet('dk.theme', '');
+    var dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    updateThemeIcon();
+    $('#themeBtn').addEventListener('click', function(){
+      var now = document.documentElement.getAttribute('data-theme') === 'dark';
+      var next = now ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      lsSet('dk.theme', next);
+      updateThemeIcon();
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', next === 'dark' ? '#0b0a11' : '#fbfafc');
+    });
+    function updateThemeIcon(){
+      var dark2 = document.documentElement.getAttribute('data-theme') === 'dark';
+      var icon = $('#themeIcon');
+      if (!icon) return;
+      icon.innerHTML = dark2
+        ? '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'
+        : '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/>';
+    }
+  })();
+
+  /* ============================================================
+     3. 規約・使い方モーダル
+     ============================================================ */
+  var DOCS = {
+    terms: {
+      title: '利用規約',
+      html:
+        '<p>このページ（だれかとチャット）は、匿名の1対1チャットを楽しむための場所です。使った時点で、この内容に同意したものとみなします。</p>' +
+        '<h4>1. サービスについて</h4>' +
+        '<p>登録もログインも不要です。開いている人の中から相手を1人だけ選んでつなぎ、ふたりだけの会話を作ります。相手がどんな人かは、こちらでは確かめられません。</p>' +
+        '<h4>2. 書いてはいけないこと</h4>' +
+        '<ul>' +
+        '<li>本名・住所・電話番号・学校名・勤務先・SNSのIDなど、あなたや相手を特定できる情報</li>' +
+        '<li>他人への脅し、ひどい悪口、差別的な発言</li>' +
+        '<li>わいせつな画像や文章、18歳未満を対象にした性的な話題</li>' +
+        '<li>営業・勧誘・スパム、外部サイトや別のアプリへの誘導</li>' +
+        '<li>金銭の要求、投資や副業などのもうけ話</li>' +
+        '<li>違法な行為、ウイルスなど危険なものの送信</li>' +
+        '</ul>' +
+        '<h4>3. 画像について</h4>' +
+        '<p>画像は送れますが、受け取った側では「画像を表示」を押すまで見えません。人を傷つける画像や、同意なく撮られた写真は送らないでください。</p>' +
+        '<h4>4. 会話の責任</h4>' +
+        '<p>相手の発言について、こちらは責任を負いません。不快になったら、理由を言わずに「終了」してかまいません。だまそうとする相手には、個人情報もお金も渡さないでください。</p>' +
+        '<h4>5. 変更・停止</h4>' +
+        '<p>内容は予告なく変わることがあります。運営が不適切と判断した場合、予告なく公開を止めることがあります。</p>' +
+        '<h4>6. 準拠法</h4>' +
+        '<p>日本法に基づきます。</p>' +
+        '<div class="note">個人情報保護の考え方は<a href="#" data-modal="privacy">プライバシーポリシー</a>に書いています。</div>'
+    },
+    privacy: {
+      title: 'プライバシーポリシー',
+      html:
+        '<p>このページで扱う情報と、その扱い方について書きます。</p>' +
+        '<h4>入力する情報</h4>' +
+        '<p>ニックネーム・年齢や年代・性別は、すべて任意です。入力しなくても始められます。入力内容はあなたの端末（ブラウザの保存領域）に残り、次に開いたときに呼び出されます。</p>' +
+        '<h4>会話の扱い</h4>' +
+        '<p>メッセージは、ふたりのブラウザのあいだをつなぐためにだけ使われます。会話を終えたとき、またはどちらかが退出したときに削除され、そのまま残ることはありません。タブやページを閉じた場合も、相手側では終了として扱われ、会話は削除されます。</p>' +
+        '<p>画像は送信前に端末内で縮小・圧縮され、同じように会話の終了とともに削除されます。</p>' +
+        '<h4>接続している人数</h4>' +
+        '<p>「利用中」の人数は、いまページを開いている接続の数だけを数えています。個人がわかる形では保存しません。</p>' +
+        '<h4>外部のサービス</h4>' +
+        '<ul>' +
+        '<li>会話の中継に Google Firebase Realtime Database（Google LLC、シンガポールのリージョン）を使っています。</li>' +
+        '<li>ページが開かれた回数の計測に、匿名のカウンタ（abacus.jasoncameron.dev）を使っています。送るのはページの名前だけで、名前・IPアドレス・閲覧履歴は送りません。</li>' +
+        '<li>広告は忍者AdMax（株式会社しのび）から配信されます。広告の配信にCookieなどが使われることがあります。</li>' +
+        '</ul>' +
+        '<h4>Cookie などの保存</h4>' +
+        '<p>テーマの設定やプロフィールの呼び出しのために、ブラウザの保存領域を使います。消したいときはブラウザの設定から削除してください。</p>' +
+        '<h4>お問い合わせ</h4>' +
+        '<p>X（旧Twitter）の <a href="https://x.com/noujiru_game" target="_blank" rel="noopener">@noujiru_game</a> までご連絡ください。</p>'
+    },
+    howto: {
+      title: '使い方・ルール',
+      html:
+        '<h4>はじめ方</h4>' +
+        '<p>ニックネームなどを入れて「チャットをはじめる」を押すと、待っている人と自動でつながります。だれか来るまで、そのまま待っていてください。</p>' +
+        '<h4>会話のあいだ</h4>' +
+        '<ul>' +
+        '<li>「次の相手」で、いまの会話を終えてすぐ次の人をさがせます</li>' +
+        '<li>「終了」でホームに戻ります。会話はその場で消えます</li>' +
+        '<li>画像は「画像を表示」を押すまで見えません。見たくないときは開かなければ大丈夫です</li>' +
+        '<li>相手が入力中かどうかは、下に表示されます</li>' +
+        '</ul>' +
+        '<h4>気をつけること</h4>' +
+        '<ul>' +
+        '<li>本名・住所・学校・職場・連絡先は書かない</li>' +
+        '<li>お金の話、外部サイトへの誘導、投資や副業の話は断る</li>' +
+        '<li>相手が不快なことを言ってきたら、何も言わずに「終了」でOK</li>' +
+        '<li>会話は保存されません。残しておきたい話は、終わる前に自分でメモを</li>' +
+        '</ul>' +
+        '<h4>つながらないとき</h4>' +
+        '<p>いま開いている人が少ないと、相手が見つからないことがあります。少し待つか、時間をおいてもう一度ためしてください。</p>'
+    }
+  };
+
+  function openModal(key){
+    var doc = DOCS[key];
+    if (!doc) return;
+    $('#mTitle').textContent = doc.title;
+    $('#mBody').innerHTML = doc.html;
+    $('#modal').classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    $('#modal').classList.remove('on');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-modal]');
+    if (t) { e.preventDefault(); openModal(t.getAttribute('data-modal')); return; }
+    if (e.target.closest('[data-close]')) { e.preventDefault(); closeModal(); }
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+
+  /* ============================================================
+     4. 状態
+     ============================================================ */
+  var S = {
+    me: uid(),
+    profile: { n: '', a: '', g: '' },
+    screen: 'home',
+    wanting: false,
+    inRoom: false,
+    room: null,
+    partner: null,
+    msgListener: null,
+    typingListener: null,
+    queueListener: null,
+    joinedListener: null,
+    roomListener: null,
+    onlineRef: null,
+    partnerGraceTimer: null,
+    typingTimer: null,
+    typingSent: false,
+    lastSend: 0,
+    startedAt: 0,
+    waitTimer: null
+  };
+
+  /* ============================================================
+     5. プロフィール
+     ============================================================ */
+  (function initProfile(){
+    S.profile.n = lsGet('dk.n', '');
+    S.profile.a = lsGet('dk.a', '');
+    S.profile.g = lsGet('dk.g', '');
+    $('#nick').value = S.profile.n;
+    $('#age').value = S.profile.a;
+    $('#sex').value = S.profile.g;
+    ['nick','age','sex'].forEach(function(id){
+      var el = $('#' + id);
+      el.addEventListener('change', save);
+      el.addEventListener('input', save);
+      function save(){
+        S.profile[id === 'nick' ? 'n' : id === 'age' ? 'a' : 'g'] = el.value;
+        lsSet('dk.' + (id === 'nick' ? 'n' : id === 'age' ? 'a' : 'g'), el.value);
+      }
+    });
+  })();
+
+  function displayName(profile){
+    var n = (profile && profile.n) ? String(profile.n).trim() : '';
+    if (!n) return '名無しさん';
+    return n.slice(0, 16);
+  }
+  function metaLine(profile){
+    var bits = [];
+    if (profile && profile.a) bits.push(String(profile.a).slice(0, 8));
+    if (profile && profile.g) bits.push(String(profile.g).slice(0, 8));
+    return bits.join(' ・ ');
+  }
+
+  /* ============================================================
+     6. オンライン人数
+     ============================================================ */
+  var presenceRef = null;
+  function initPresence(){
+    if (!db) return;
+    presenceRef = db.ref('presence/' + S.me);
+    presenceRef.onDisconnect().remove();
+    presenceRef.set(true);
+    db.ref('presence').on('value', function(s){
+      var n = s.numChildren();
+      if (n < 1) n = 1;
+      $('#onlineNum').textContent = n;
+    }, function(){ /* permission 等は無視 */ });
+
+    db.ref('.info/connected').on('value', function(s){
+      var on = s.val() === true;
+      $('#netbar').classList.toggle('on', !on);
+      if (!on) return;
+      presenceRef.onDisconnect().remove();
+      presenceRef.set(true);
+      if (S.wanting) queueSelf();
+      if (S.inRoom && S.room) {
+        var o = roomOnlineRef();
+        if (o) { o.onDisconnect().remove(); o.set(true); }
+      }
+    });
+  }
+
+  /* ============================================================
+     7. マッチング
+     ============================================================ */
+  var queueRef = null;
+
+  function queueSelf(){
+    if (!db) return;
+    queueRef = db.ref('queue');
+    var mine = queueRef.child(S.me);
+    var entry = { n: displayName(S.profile), t: Date.now() };
+    if (S.profile.a) entry.a = String(S.profile.a).slice(0, 8);
+    if (S.profile.g) entry.g = String(S.profile.g).slice(0, 8);
+    mine.onDisconnect().remove();
+    mine.set(entry);
+    watchQueue();
+    if (S.joinedListener) mine.child('joined').off('value', S.joinedListener);
+    S.joinedListener = mine.child('joined').on('value', function(snap){
+      var rid = snap.val();
+      if (rid && S.wanting && !S.inRoom) openRoom(rid);
+    });
+  }
+
+  function watchQueue(){
+    if (!queueRef) queueRef = db.ref('queue');
+    if (S.queueListener) queueRef.off('value', S.queueListener);
+    S.queueListener = queueRef.on('value', function(snap){
+      tryMatch(snap.val() || {});
+    });
+  }
+
+  function tryMatch(q){
+    if (!S.wanting || S.inRoom) return;
+    var me = q[S.me];
+    if (!me) { queueSelf(); return; }
+    var now = Date.now();
+    var bestKey = null, best = null;
+    for (var k in q) {
+      if (k === S.me) continue;
+      var e = q[k];
+      if (!e || typeof e !== 'object') continue;
+      if (e.joined) continue;
+      if (now - (e.t || 0) > QUEUE_TTL) {
+        queueRef.child(k).remove();
+        continue;
+      }
+      if (!best || (e.t || 0) < (best.t || 0)) { best = e; bestKey = k; }
+    }
+    updateWaiting(q);
+    if (!best) return;
+
+    // どちらも迎えに行こうとするが、ペアごとのロックで1人しか部屋を作れない
+    claim(bestKey, best);
+  }
+
+  function updateWaiting(q){
+    var n = 0;
+    for (var k in q) if (q[k] && !q[k].joined) n++;
+    $('#waitingNum').textContent = Math.max(1, n);
+  }
+
+  var claiming = false;
+  function claim(theirKey, theirProfile){
+    if (claiming || S.inRoom) return;
+    claiming = true;
+    var rid = roomId();
+    var pairKey = (S.me < theirKey ? S.me + '_' + theirKey : theirKey + '_' + S.me).replace(/[^a-zA-Z0-9_]/g, '');
+    var lockRef = db.ref('locks/' + pairKey);
+
+    // ペアごとのロック: 先に取った1人だけが部屋を作る（二重マッチ防止）
+    lockRef.transaction(function(cur){
+      if (cur && cur.rid && Date.now() - (cur.t || 0) < 20000) return; // 他の人が進行中
+      return { rid: rid, t: Date.now() };
+    }).then(function(lockRes){
+      var held = lockRes && lockRes.committed && lockRes.snapshot.val() && lockRes.snapshot.val().rid === rid;
+      if (!held) { claiming = false; return null; }
+
+      var newRoom = {
+        created: Date.now(),
+        a: { u: S.me, n: displayName(S.profile), a: S.profile.a || '', g: S.profile.g || '' },
+        b: { u: theirKey, n: displayName(theirProfile), a: theirProfile.a || '', g: theirProfile.g || '' },
+        online: {}
+      };
+      newRoom.online[S.me] = true;
+
+      var rRef = db.ref('rooms/' + rid);
+      return rRef.set(newRoom).then(function(){
+        return queueRef.child(theirKey).transaction(function(cur){
+          if (!cur) return null;              // 相手はもういない
+          if (cur.joined) return;             // 先に別の人が迎えに来た
+          return {
+            n: cur.n, t: cur.t,
+            a: cur.a || '', g: cur.g || '',
+            joined: rid, by: S.me
+          };
+        });
+      }).then(function(res){
+        claiming = false;
+        if (!res || !res.committed) {
+          rRef.remove();
+          lockRef.remove();
+          return;
+        }
+        queueRef.child(S.me).remove();
+        openRoom(rid);
+      });
+    }).catch(function(){
+      claiming = false;
+    });
+  }
+
+  /* ============================================================
+     8. ルーム
+     ============================================================ */
+  function roomOnlineRef(){
+    if (!S.room) return null;
+    return db.ref('rooms/' + S.room + '/online/' + S.me);
+  }
+
+  function openRoom(rid){
+    if (!db) return;
+    if (S.joinedListener) { db.ref('queue/' + S.me + '/joined').off('value', S.joinedListener); S.joinedListener = null; }
+    db.ref('queue/' + S.me).remove();
+    S.wanting = false;
+    clearWaitTimer();
+    S.inRoom = true;
+    S.room = rid;
+    S.partner = null;
+    ssSet('dk.room', rid);
+    setScreen('chat');
+    $('#ended').classList.remove('on');
+    $('#msgs').innerHTML = '';
+    $('#pName').textContent = '相手';
+    $('#pMeta').textContent = 'つながりました';
+    $('#pAvatar').textContent = '?';
+    $('#msg').value = '';
+    $('#sendBtn').disabled = true;
+
+    var rRef = db.ref('rooms/' + rid);
+
+    var o = rRef.child('online/' + S.me);
+    o.onDisconnect().remove();
+    o.set(true);
+
+    if (S.roomListener) rRef.off('value', S.roomListener);
+    S.roomListener = rRef.on('value', function(snap){
+      var v = snap.val();
+      if (!v) { partnerLeft('相手が退出しました'); return; }
+      applyRoomInfo(v);
+    }, function(){ /* 権限エラー等 */ });
+
+    if (S.msgListener) rRef.child('messages').off('child_added', S.msgListener);
+    S.msgListener = rRef.child('messages').on('child_added', function(snap){
+      renderMessage(snap.val());
+    });
+
+    if (S.typingListener) rRef.child('typing').off('value', S.typingListener);
+    S.typingListener = rRef.child('typing').on('value', function(snap){
+      var v = snap.val() || {};
+      var other = null;
+      for (var k in v) if (k !== S.me && v[k]) other = k;
+      $('#typing').classList.toggle('on', !!other);
+      if (other) $('#typingWho').textContent = S.partner ? displayName(S.partner) : '相手';
+    });
+
+    var tRef = rRef.child('typing/' + S.me);
+    tRef.onDisconnect().remove();
+
+    // 入室のあいさつ
+    addSystem('ここは、あなたと相手だけの会話です。終了すると消えます。');
+  }
+
+  function applyRoomInfo(v){
+    var other = null;
+    var online = v.online || {};
+    if (v.a && v.a.u !== S.me) other = v.a;
+    if (v.b && v.b.u !== S.me) other = v.b;
+    if (other) {
+      S.partner = other;
+      $('#pName').textContent = displayName(other);
+      $('#pMeta').textContent = metaLine(other) || 'つながりました';
+      $('#pAvatar').textContent = (displayName(other) || '?').slice(0, 1);
+    }
+    if (other) {
+      var theirKey = other.u;
+      if (online[theirKey]) {
+        clearPartnerGrace();
+        hideEnded();
+      } else if (!S.partnerGraceTimer) {
+        // 相手の接続が切れた → 少し待って、戻らなければ終了
+        S.partnerGraceTimer = setTimeout(function(){
+          S.partnerGraceTimer = null;
+          partnerLeft('相手の接続が切れました');
+        }, PARTNER_GRACE);
+      }
+    }
+  }
+  function clearPartnerGrace(){
+    if (S.partnerGraceTimer) { clearTimeout(S.partnerGraceTimer); S.partnerGraceTimer = null; }
+  }
+
+  function partnerLeft(msg){
+    if (!S.inRoom) return;
+    var rid = S.room;
+    detachRoom();
+    S.inRoom = false;
+    S.room = null;
+    ssDel('dk.room');
+    if (rid && db) {
+      var rRef = db.ref('rooms/' + rid);
+      rRef.onDisconnect().cancel();
+      rRef.remove();
+    }
+    showEnded(msg || '相手が退出しました');
+  }
+
+  function showEnded(msg){
+    $('#endedTitle').textContent = '会話が終了しました';
+    $('#endedText').textContent = msg;
+    $('#ended').classList.add('on');
+  }
+  function hideEnded(){ $('#ended').classList.remove('on'); }
+
+  function detachRoom(){
+    clearPartnerGrace();
+    if (!S.room || !db) return;
+    var rRef = db.ref('rooms/' + S.room);
+    if (S.roomListener) { rRef.off('value', S.roomListener); S.roomListener = null; }
+    if (S.msgListener) { rRef.child('messages').off('child_added', S.msgListener); S.msgListener = null; }
+    if (S.typingListener) { rRef.child('typing').off('value', S.typingListener); S.typingListener = null; }
+    rRef.child('online/' + S.me).onDisconnect().cancel();
+    rRef.child('typing/' + S.me).onDisconnect().cancel();
+  }
+
+  function leaveRoom(){
+    if (!S.inRoom) { setScreen('home'); return; }
+    var rid = S.room;
+    detachRoom();
+    S.inRoom = false;
+    S.room = null;
+    ssDel('dk.room');
+    if (rid && db) {
+      var rRef = db.ref('rooms/' + rid);
+      rRef.onDisconnect().cancel();
+      rRef.remove();
+    }
+    $('#typing').classList.remove('on');
+  }
+
+  /* ============================================================
+     9. メッセージ
+     ============================================================ */
+  function addSystem(text){
+    var el = document.createElement('div');
+    el.className = 'sys';
+    el.textContent = text;
+    $('#msgs').appendChild(el);
+    scrollBottom();
+  }
+
+  function renderMessage(m){
+    if (!m) return;
+    var mine = m.u === S.me;
+    var wrap = document.createElement('div');
+    wrap.className = 'msg ' + (mine ? 'me' : 'you');
+
+    if (m.type === 'image' && m.img) {
+      var box = document.createElement('div');
+      box.className = 'imgwrap';
+      var ph = document.createElement('button');
+      ph.className = 'imgph';
+      ph.type = 'button';
+      ph.innerHTML = '画像が届きました<small>タップで表示</small>';
+      var im = document.createElement('img');
+      im.alt = '送られた画像';
+      im.style.display = 'none';
+      var close = document.createElement('button');
+      close.className = 'imgclose';
+      close.type = 'button';
+      close.textContent = '画像を隠す';
+      close.style.display = 'none';
+      ph.addEventListener('click', function(){
+        im.src = m.img;
+        im.style.display = 'block';
+        ph.style.display = 'none';
+        close.style.display = 'inline';
+        scrollBottom();
+      });
+      close.addEventListener('click', function(){
+        im.style.display = 'none';
+        close.style.display = 'none';
+        ph.style.display = 'flex';
+      });
+      box.appendChild(ph); box.appendChild(im); box.appendChild(close);
+      wrap.appendChild(box);
+    } else {
+      var b = document.createElement('div');
+      b.className = 'bubble';
+      b.textContent = String(m.m || '');
+      wrap.appendChild(b);
+    }
+    var tm = document.createElement('div');
+    tm.className = 'time';
+    tm.textContent = hhmm(m.t);
+    wrap.appendChild(tm);
+    $('#msgs').appendChild(wrap);
+    scrollBottom();
+  }
+
+  function scrollBottom(){
+    var el = $('#msgs');
+    if (!el) return;
+    var near = el.scrollHeight - el.scrollTop - el.clientHeight < 220;
+    if (near) el.scrollTop = el.scrollHeight;
+  }
+
+  function send(text){
+    if (!S.inRoom || !S.room || !db) return;
+    var body = String(text || '').replace(/\s+$/, '');
+    if (!body) return;
+    if (body.length > 2000) body = body.slice(0, 2000);
+    var now = Date.now();
+    if (now - S.lastSend < 250) return;
+    S.lastSend = now;
+    db.ref('rooms/' + S.room + '/messages').push({ u: S.me, m: body, t: now });
+    setTyping(false);
+  }
+
+  function sendImage(dataUrl){
+    if (!S.inRoom || !S.room || !db) return;
+    db.ref('rooms/' + S.room + '/messages').push({ u: S.me, type: 'image', img: dataUrl, t: Date.now() });
+  }
+
+  function setTyping(on){
+    if (!S.room || !db) return;
+    if (on === S.typingSent) return;
+    S.typingSent = on;
+    var t = db.ref('rooms/' + S.room + '/typing/' + S.me);
+    if (on) t.set(true); else t.remove();
+  }
+
+  /* ============================================================
+     10. 画像の縮小
+     ============================================================ */
+  function compress(file, cb){
+    var url = null;
+    try { url = URL.createObjectURL(file); } catch (e) { cb(null); return; }
+    var img = new Image();
+    img.onload = function(){
+      try {
+        var max = 820;
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        var s = Math.min(1, max / Math.max(w, h));
+        w = Math.max(1, Math.round(w * s)); h = Math.max(1, Math.round(h * s));
+        var c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        var g = c.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+        g.drawImage(img, 0, 0, w, h);
+        var q = 0.72, data = c.toDataURL('image/jpeg', q);
+        while (data.length > 150000 && q > 0.42) { q -= 0.08; data = c.toDataURL('image/jpeg', q); }
+        cb(data);
+      } catch (e) { cb(null); }
+      finally { try { URL.revokeObjectURL(url); } catch (e) {} }
+    };
+    img.onerror = function(){ try { URL.revokeObjectURL(url); } catch (e) {} cb(null); };
+    img.src = url;
+  }
+
+  /* ============================================================
+     11. 画面まわり
+     ============================================================ */
+  function clearWaitTimer(){
+    if (S.waitTimer) { clearInterval(S.waitTimer); S.waitTimer = null; }
+  }
+
+  function startMatching(){
+    if (!db) { toast('いま接続できません。少し待ってからもう一度お試しください。'); return; }
+    if (S.inRoom) leaveRoom();
+    S.wanting = true;
+    S.startedAt = Date.now();
+    setScreen('search');
+    $('#searchTitle').textContent = '相手をさがしています…';
+    $('#searchSub').textContent = 'だれかが来るまで、このまま少し待っていてください。';
+    clearWaitTimer();
+    S.waitTimer = setInterval(function(){
+      var sec = Math.floor((Date.now() - S.startedAt) / 1000);
+      $('#searchTime').textContent = Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2);
+      if (sec === 45) $('#searchSub').textContent = 'まだ探しています。もう少しだけ待ってみてください。';
+      if (sec === 90) $('#searchSub').textContent = 'いまは人が少ないようです。このまま待つか、「やめる」で戻れます。';
+    }, 1000);
+    $('#searchTime').textContent = '0:00';
+    queueSelf();
+  }
+
+  function stopMatching(){
+    S.wanting = false;
+    clearWaitTimer();
+    if (db) {
+      var mine = db.ref('queue/' + S.me);
+      mine.onDisconnect().cancel();
+      mine.remove();
+    }
+    if (S.queueListener && db) { db.ref('queue').off('value', S.queueListener); S.queueListener = null; }
+  }
+
+  function goHome(){
+    stopMatching();
+    if (S.inRoom) leaveRoom();
+    setScreen('home');
+  }
+
+  /* ============================================================
+     12. イベント
+     ============================================================ */
+  $('#startBtn').addEventListener('click', function(){
+    S.profile.n = $('#nick').value.trim();
+    S.profile.a = $('#age').value.trim();
+    S.profile.g = $('#sex').value;
+    lsSet('dk.n', S.profile.n); lsSet('dk.a', S.profile.a); lsSet('dk.g', S.profile.g);
+    startMatching();
+  });
+
+  $('#cancelBtn').addEventListener('click', function(){ goHome(); });
+
+  $('#nextBtn').addEventListener('click', function(){
+    stopMatching();
+    if (S.inRoom) leaveRoom();
+    startMatching();
+  });
+
+  $('#endBtn').addEventListener('click', function(){
+    stopMatching();
+    if (S.inRoom) leaveRoom();
+    setScreen('home');
+  });
+
+  $('#endedNext').addEventListener('click', function(){
+    hideEnded();
+    startMatching();
+  });
+  $('#endedHome').addEventListener('click', function(){
+    hideEnded();
+    setScreen('home');
+  });
+
+  var msgEl = $('#msg');
+  function syncSendBtn(){
+    $('#sendBtn').disabled = !(S.inRoom && msgEl.value.trim().length > 0);
+  }
+  msgEl.addEventListener('input', function(){
+    syncSendBtn();
+    msgEl.style.height = 'auto';
+    msgEl.style.height = Math.min(110, msgEl.scrollHeight) + 'px';
+    if (msgEl.value.trim()) {
+      setTyping(true);
+      clearTimeout(S.typingTimer);
+      S.typingTimer = setTimeout(function(){ setTyping(false); }, 1800);
+    } else {
+      setTyping(false);
+    }
+  });
+  msgEl.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && window.innerWidth >= 900) {
+      e.preventDefault();
+      doSend();
+    }
+  });
+  $('#sendBtn').addEventListener('click', doSend);
+  function doSend(){
+    var v = msgEl.value;
+    if (!v.trim()) return;
+    send(v);
+    msgEl.value = '';
+    msgEl.style.height = 'auto';
+    syncSendBtn();
+    setTyping(false);
+  }
+
+  $('#imgBtn').addEventListener('click', function(){ $('#file').click(); });
+  $('#file').addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { toast('画像ファイルを選んでください'); return; }
+    if (f.size > 12 * 1024 * 1024) { toast('大きすぎる画像です（12MBまで）'); return; }
+    toast('画像を準備しています…');
+    compress(f, function(data){
+      if (!data) { toast('この画像は送れませんでした'); return; }
+      sendImage(data);
+    });
+  });
+
+  $('#xShare').addEventListener('click', function(){
+    var u = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(SHARE_TEXT) + '&url=' + encodeURIComponent(SHARE_URL);
+    window.open(u, '_blank', 'noopener');
+  });
+
+  window.addEventListener('pagehide', function(){
+    // 通信が切れる前に、自分の「退出」を先に知らせる（相手側で会話を終了させる）
+    if (!S.room) return;
+    var url = FIREBASE_CONFIG.databaseURL + '/rooms/' + S.room + '/online/' + S.me + '.json';
+    try { fetch(url, { method: 'DELETE', keepalive: true, mode: 'cors' }); } catch (e) {}
+  });
+
+  /* ============================================================
+     13. 起動
+     ============================================================ */
+  (function boot(){
+    if (!db) {
+      $('#onlineNum').textContent = '—';
+      return;
+    }
+    initPresence();
+
+    // リロード時の直前会話の復元
+    var saved = ssGet('dk.room', '');
+    if (saved) {
+      db.ref('rooms/' + saved).once('value').then(function(snap){
+        if (snap.exists()) {
+          var v = snap.val();
+          var mineIn = (v.a && v.a.u === S.me) || (v.b && v.b.u === S.me);
+          if (mineIn) { openRoom(saved); return; }
+        }
+        ssDel('dk.room');
+        setScreen('home');
+      }).catch(function(){ ssDel('dk.room'); setScreen('home'); });
+    } else {
+      setScreen('home');
+    }
+  })();
+
+  // テスト用の小さな入口（本番の動作には影響しない）
+  window.DK = {
+    state: function(){
+      return { screen: S.screen, inRoom: S.inRoom, room: S.room, me: S.me, partner: S.partner, wanting: S.wanting };
+    },
+    screen: function(){ return document.body.getAttribute('data-screen'); }
+  };
+  var _setScreen = setScreen;
+  setScreen = function(n){ S.screen = n; _setScreen(n); };
+})();
+</script>
+<script src="../count.js" defer></script>
+<script src="../ads.js" defer></script>
+</body>
+</html>
