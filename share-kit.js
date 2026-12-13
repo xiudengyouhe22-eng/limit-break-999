@@ -165,8 +165,50 @@ window.ShareKit = (function () {
     while (g.measureText(name).width > 900 && nfs > 22) { nfs -= 2; g.font = '900 ' + nfs + 'px ' + FONT; }
     g.fillText(name, W / 2, 184);
 
+    /* --- 先に寸法を測って、余白が偏らないように配置する --- */
+    var titleTxt = '「' + (o.title || '') + '」';
+    var tfs = 64;
+    g.font = '900 ' + tfs + 'px ' + FONT;
+    while (g.measureText(titleTxt).width > 920 && tfs > 28) { tfs -= 2; g.font = '900 ' + tfs + 'px ' + FONT; }
+
+    var bigTxt = o.big ? String(o.big) : '';
+    var bfs = 0;
+    if (bigTxt) {
+      bfs = bigTxt.length >= 12 ? 78 : bigTxt.length >= 9 ? 96 : 128;
+      g.font = '900 ' + bfs + 'px ' + MONO;
+      while (g.measureText(bigTxt).width > 900 && bfs > 40) { bfs -= 4; g.font = '900 ' + bfs + 'px ' + MONO; }
+    }
+
+    var rows = o.rows || [];
+    var rh = 58;
+    var rfs = 0;
+    if (o.rank) {
+      rfs = 34;
+      g.font = '900 ' + rfs + 'px ' + FONT;
+      while (g.measureText(o.rank).width > 880 && rfs > 20) { rfs -= 2; g.font = '900 ' + rfs + 'px ' + FONT; }
+    }
+
+    g.font = '800 26px ' + FONT;
+    var cl = o.comment ? wrap(g, o.comment, 880).slice(0, 2) : [];
+
+    function contentH(rhh) {
+      return (o.tier ? 82 : 0) + tfs + 34
+        + (bigTxt ? (32 + bfs + 32) : 0)
+        + (rfs ? (rfs + 26) : 0)
+        + (rows.length ? (rows.length * rhh + 20 + 34) : 0)
+        + (cl.length ? (cl.length * 34 + 18) : 0);
+    }
+    var top = 236, bottom = 1176;
+    var ch = contentH(rh);
+    var spare = bottom - top - ch;
+    if (rows.length && spare > 130) {
+      rh += Math.min(16, Math.floor((spare - 90) / rows.length));
+      ch = contentH(rh);
+      spare = bottom - top - ch;
+    }
+    var y = top + Math.max(0, Math.min(64, Math.floor(spare / 3)));
+
     /* ティア pill */
-    var y = 236;
     if (o.tier) {
       g.font = '900 30px ' + FONT;
       var tw = g.measureText(o.tier).width + 64;
@@ -180,27 +222,21 @@ window.ShareKit = (function () {
     }
 
     /* 称号 */
-    var titleTxt = '「' + (o.title || '') + '」';
-    var tfs = 64;
     g.font = '900 ' + tfs + 'px ' + FONT;
-    while (g.measureText(titleTxt).width > 920 && tfs > 28) { tfs -= 2; g.font = '900 ' + tfs + 'px ' + FONT; }
     var tGrad = g.createLinearGradient(0, y + 10, 0, y + tfs);
     tGrad.addColorStop(0, '#fff'); tGrad.addColorStop(1, '#ffd76a');
     g.fillStyle = tGrad;
     g.fillText(titleTxt, W / 2, y + tfs);
-    y += tfs + 26;
+    y += tfs + 34;
 
     /* 大数字 */
-    if (o.big) {
+    if (bigTxt) {
       if (o.bigLabel) {
         g.fillStyle = 'rgba(160,148,210,.9)'; g.font = '800 22px ' + FONT;
-        spaced(g, o.bigLabel, W / 2, y, 6);
-        y += 14;
+        spaced(g, o.bigLabel, W / 2, y + 22, 6);
+        y += 32;
       }
-      var bigTxt = String(o.big);
-      var bfs = o.big.length >= 12 ? 78 : o.big.length >= 9 ? 96 : 128;
       g.font = '900 ' + bfs + 'px ' + MONO;
-      while (g.measureText(bigTxt).width > 900 && bfs > 40) { bfs -= 4; g.font = '900 ' + bfs + 'px ' + MONO; }
       var bGrad = g.createLinearGradient(0, y, 0, y + bfs);
       bGrad.addColorStop(0, '#ffffff'); bGrad.addColorStop(1, acc[0]);
       g.fillStyle = bGrad;
@@ -211,30 +247,27 @@ window.ShareKit = (function () {
         g.fillStyle = 'rgba(255,255,255,.85)';
         g.fillText(o.unit, W / 2 + bw / 2 + g.measureText(o.unit).width / 2 + 12, y + bfs - 6);
       }
-      y += bfs + 30;
+      y += bfs + 32;
     }
 
     /* 順位 */
     if (o.rank) {
-      g.font = '900 34px ' + FONT;
+      g.font = '900 ' + rfs + 'px ' + FONT;
       g.fillStyle = '#ffffff';
-      var rfs = 34;
-      while (g.measureText(o.rank).width > 880 && rfs > 20) { rfs -= 2; g.font = '900 ' + rfs + 'px ' + FONT; }
       g.fillText(o.rank, W / 2, y + rfs * .8);
       y += rfs + 26;
     }
 
     /* 行（表） */
-    var rows = o.rows || [];
     if (rows.length) {
       y += 6;
-      var rh = 58, boxH = rows.length * rh + 20, bx = 96, bw2 = W - 192;
+      var boxH = rows.length * rh + 20, bx = 96, bw2 = W - 192;
       g.fillStyle = 'rgba(255,255,255,.05)';
       roundRect(g, bx, y, bw2, boxH, 18); g.fill();
       g.strokeStyle = 'rgba(255,255,255,.1)'; g.lineWidth = 1.5;
       roundRect(g, bx, y, bw2, boxH, 18); g.stroke();
       rows.forEach(function (r, i) {
-        var ry = y + 10 + i * rh + 40;
+        var ry = y + 10 + i * rh + Math.round(rh * 0.62);
         if (i) {
           g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 1;
           g.beginPath(); g.moveTo(bx + 26, y + 10 + i * rh); g.lineTo(bx + bw2 - 26, y + 10 + i * rh); g.stroke();
@@ -255,32 +288,33 @@ window.ShareKit = (function () {
     }
 
     /* コメント */
-    if (o.comment) {
+    if (cl.length) {
       g.font = '800 26px ' + FONT;
       g.fillStyle = 'rgba(226,216,255,.9)';
-      var cl = wrap(g, o.comment, 880).slice(0, 2);
       cl.forEach(function (ln, i) { g.fillText(ln, W / 2, y + 26 + i * 34); });
-      y += cl.length * 34 + 20;
+      y += cl.length * 34 + 18;
     }
 
     /* 下端：ゲーム名・URL・タグを焼く（スクショが一人歩きしても出典が残る） */
     g.strokeStyle = 'rgba(255,255,255,.1)'; g.lineWidth = 1;
-    g.beginPath(); g.moveTo(96, 1216); g.lineTo(W - 96, 1216); g.stroke();
+    g.beginPath(); g.moveTo(96, 1200); g.lineTo(W - 96, 1200); g.stroke();
     g.font = '900 24px ' + FONT; g.fillStyle = 'rgba(255,255,255,.9)';
-    g.fillText(o.game || '', W / 2, 1254);
+    g.fillText(o.game || '', W / 2, 1238);
     g.font = '700 18px ' + MONO; g.fillStyle = 'rgba(160,180,220,.85)';
     var host = (o.url || '').replace(/^https?:\/\//, '');
     var hfs = 18;
     while (g.measureText(host).width > 900 && hfs > 10) { hfs -= 1; g.font = '700 ' + hfs + 'px ' + MONO; }
-    g.fillText(host, W / 2, 1284);
+    g.fillText(host, W / 2, 1268);
     var tags = [];
     if (o.tag) tags.push(o.tag.charAt(0) === '#' ? o.tag : '#' + o.tag);
     tags.push('#' + COMMON_TAG);
     g.font = '800 18px ' + FONT; g.fillStyle = 'rgba(255,214,102,.8)';
-    g.fillText(tags.join('  '), W / 2, 1312);
+    g.fillText(tags.join('  '), W / 2, 1296);
     if (o.note) {
-      g.font = '700 14px ' + FONT; g.fillStyle = 'rgba(150,160,190,.7)';
-      g.fillText(o.note, W / 2, 1336);
+      g.font = '700 13px ' + FONT; g.fillStyle = 'rgba(150,160,190,.75)';
+      var nfs2 = 13;
+      while (g.measureText(o.note).width > 940 && nfs2 > 9) { nfs2 -= 1; g.font = '700 ' + nfs2 + 'px ' + FONT; }
+      g.fillText(o.note, W / 2, 1318);
     }
     return c;
   }
