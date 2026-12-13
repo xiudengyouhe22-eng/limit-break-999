@@ -56,7 +56,7 @@
   }
 
   function firstInSession(key) {
-    var k = PREFIX + key + '-' + slug;
+    var k = PREFIX + key;
     try {
       if (store.getItem(k)) return false;
       store.setItem(k, '1');
@@ -66,11 +66,12 @@
     }
   }
 
+  /* key は完成形（<種別>-<slug>[-p<post_id>]）で渡す */
   function ping(key) {
     if (!firstInSession(key)) return;
     if (typeof window.fetch !== 'function') return;
     try {
-      var req = window.fetch(ENDPOINT + encodeURIComponent(key + '-' + slug), {
+      var req = window.fetch(ENDPOINT + encodeURIComponent(key), {
         mode: 'cors',
         credentials: 'omit',
         cache: 'no-store',
@@ -84,11 +85,12 @@
     }
   }
 
-  /* 既存の view / play はそのまま（ダッシュボード継続用） */
+  /* 既存の view / play はそのまま（ダッシュボード継続用）
+   * キー: view-<slug> / play-<slug> / res-<slug> / share-<slug>
+   *       view-<slug>-p<post_id>（流入元。合算時は view-<slug> 側だけを見る） */
   function send(name) {
-    ping(name);
-    /* 流入元つきは追加のキー。合算時は view-<slug> 側だけを見る。 */
-    if (src) ping(name + '-p' + src);
+    ping(name + '-' + slug);
+    if (src) ping(name + '-' + slug + '-p' + src);
   }
 
   send('view');

@@ -227,7 +227,7 @@ window.ShareKit = (function () {
     tGrad.addColorStop(0, '#fff'); tGrad.addColorStop(1, '#ffd76a');
     g.fillStyle = tGrad;
     g.fillText(titleTxt, W / 2, y + tfs);
-    y += tfs + 34;
+    y += tfs + 44;
 
     /* 大数字 */
     if (bigTxt) {
