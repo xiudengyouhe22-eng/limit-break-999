@@ -1196,7 +1196,7 @@ bindTap(document.getElementById("shareBtn"), function(){
       big:fmtKm(km), unit:"km", bigLabel:"飛距離",
       tier:"Mach "+fmtNum(Math.round(maxSpeed/26)),
       subs:["ぶち抜き " + hits + "個／最高 Mach " + fmtNum(Math.round(maxSpeed/26)),
-            "長押しでゲージをMAXまで溜めてから離す"],
+            "自己ベスト " + fmtKm(best) + "km／長押しでゲージをMAXまで溜めてから離す"],
       tag:"一撃どこまで吹っ飛ぶか", url:url
     });
   } else {

@@ -559,6 +559,12 @@ function rankOf(wins, lives, avg){
   if (avg <= 210) return "一人前の侍";
   return "修行中の身";
 }
+function speedTier(avg, wins){
+  if (avg && avg <= 115) return "神速";
+  if (avg && avg <= 165) return "達人";
+  if (wins >= 5) return "全勝";
+  return "修行中";
+}
 /* 一般人の単純反応時間（平均0.25秒・SD45ms）を目安にした上位% */
 function normCdf(z){
   var t = 1/(1+0.2316419*Math.abs(z));
@@ -959,8 +965,9 @@ bindTap(document.getElementById("shareBtn"), function(){
   if (window.ShareKit){
     text = ShareKit.text({
       game:"0.01秒の脳汁居合斬り", title:rank,
-      big:(avg/1000).toFixed(3)+"秒", bigLabel:"平均反応",
-      tier:wins+"人斬り",
+      big:avg ? (avg/1000).toFixed(3)+"秒" : "—", bigLabel:"平均反応",
+      tier:speedTier(avg, wins),
+      comment:wins+"人斬り",
       rank:pctTxt,
       subs:["全5戦／最速 " + (reacts.length ? (Math.min.apply(null,reacts)/1000).toFixed(3) : "—") + "秒・ジャスト " + perfect + "回",
             "反応速度の目安（一般平均0.25秒）との比較"],
