@@ -697,6 +697,7 @@ function showResult(){
   document.getElementById("dlBtn").href = resultDataUrl;
   whiteout.classList.remove("on");
   scrResult.classList.add("show");
+  try{ if(window.NC&&NC.res) NC.res(); }catch(e){}
   vibrate([0,50,40,80]);
 }
 
@@ -1598,6 +1599,7 @@ bindTap(document.getElementById("saveBtn"), function(){
 bindTap(document.getElementById("closeImg"), function(){ imgModal.classList.remove("show"); });
 bindTap(document.getElementById("shareBtn"), function(){
   sfxUI();
+  try{ if(window.NC&&NC.share) NC.share(); }catch(e){}
   var tier = tierOf(foundCount);
   var avg = "—";
   if (times.length){
@@ -1611,13 +1613,22 @@ bindTap(document.getElementById("shareBtn"), function(){
     for (var j=0;j<missed.length;j++) names.push(missed[j].name);
     missTxt = names.join("、");
   }
-  var text = "この中に、人間じゃないのが1人います。\n"
-    + "観察眼：" + tier.name + "（" + foundCount + "/5）／ 平均発見 " + avg + "\n"
-    + "見逃した異常：" + missTxt + "\n\n"
-    + "あなたは何秒で見つけられる？";
+  var text;
+  if (window.ShareKit){
+    text = ShareKit.text({
+      game:"この中に、人間じゃないのが1人います", quoteGame:true,
+      title:tier.name,
+      big:foundCount+"/5", bigLabel:"9人の中から見つけた異常",
+      tier:"観察眼",
+      subs:["平均発見 " + avg + "／見逃した異常：" + missTxt,
+            "5秒で見つけられるか"],
+      tag:"人間じゃないのが1人います", url:SHARE_URL
+    });
+  } else {
+    text = "この中に、人間じゃないのが1人います。で「" + tier.name + "」になった。" + foundCount + "/5発見・平均" + avg + "\n#人間じゃないのが1人います #脳汁ゲー案内所\n" + SHARE_URL + "\n\n";
+  }
   var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text)
-    + "&url=" + encodeURIComponent(SHARE_URL)
-    + "&hashtags=" + encodeURIComponent(HASHTAG);
+    + "&url=" + encodeURIComponent(SHARE_URL);
   window.open(u, "_blank");
 });
 muteBtn.addEventListener("click", function(){
@@ -1740,5 +1751,6 @@ window.GAME = {
 </script>
 <script src="../ads.js" defer></script>
 <script src="../count.js" defer></script>
+<script src="../share-kit.js" defer></script>
 </body>
 </html>

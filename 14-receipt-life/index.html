@@ -287,7 +287,7 @@
   </div>
 
   <div id="qPanel" class="hide">
-    <div id="qMeta"><span id="qCount">1 / 8</span><span id="qClock">のこり 1.5s</span></div>
+    <div id="qMeta"><span id="qCount">1 / 8</span><span id="qClock">のこり 2.5s</span></div>
     <div id="qTimer"><i id="qTimerFill"></i></div>
     <div id="qText">残業、引き受ける？</div>
     <div class="choices">
@@ -302,14 +302,14 @@
       <div class="k">NOUJIRU MART 24h</div>
       <div class="m">本日のお買い上げ</div>
       <div class="t">あなたの1日、<b>レシートにします</b></div>
-      <div class="s">8つの二択を、12秒で。<br>選んだぶんだけ、紙に残ります。</div>
+      <div class="s">8つの二択を、20秒で。<br>選んだぶんだけ、紙に残ります。</div>
       <div class="rule"></div>
       <div class="row"><span>合計</span><b>￥? ? ? ?</b></div>
       <div class="row"><span>睡眠</span><b>?.?h</b></div>
       <div class="row"><span>幸福度</span><b>??%</b></div>
     </div>
     <button id="startBtn">レジを打つ</button>
-    <div class="tsNote">左右スワイプ／タップ　·　1問1.5秒<br>音が出ます（右上でミュート）</div>
+    <div class="tsNote">左右スワイプ／タップ　·　1問2.5秒<br>音が出ます（右上でミュート）</div>
     <div class="tsFoot">無料・登録不要｜脳汁ゲー案内所</div>
   </div>
 
@@ -465,7 +465,7 @@ var POOL = [
 var S = {
   phase:"attract",       // attract | title | play | cut | result
   qs:[], qi:0, lines:[], money:0, sleep:7.0, happy:60, ot:0,
-  picks:[], qStart:0, qDur:1500, locked:false, qActive:false,
+  picks:[], qStart:0, qDur:2500, locked:false, qActive:false,
   total:0, bag:5, sub:0, deposit:10000, title:"", titleSub:"", barcode:"",
   dateStr:"", dateLong:"", started:0, muted:muted
 };
@@ -591,6 +591,8 @@ function startGame(){
   ensureAudio(); uiSound();
   S.phase = "play"; S.qi = 0; S.picks = []; S.lines = [];
   S.money = 0; S.sleep = 7.0; S.happy = 60; S.ot = 0; S.started = Date.now(); S.qActive = false;
+  S.resCounted = false;
+  lastCard = null;
   var np = nowParts(); S.dateStr = np.short; S.dateLong = np.long;
   S.qs = shufflePick();
   S.total = 0;
@@ -799,9 +801,16 @@ function showResult(){
       printSound(0.18, 3400, 0.35);
       setTimeout(function(){
         $("#resBar").classList.add("on");
+        markRes();
       }, 220);
     }, 160);
   }
+}
+/* 結果到達の計測（count.js） */
+function markRes(){
+  if(S.resCounted) return;
+  S.resCounted = true;
+  try{ if(window.NC && NC.res) NC.res(); }catch(e){}
 }
 
 /* =========================================================
@@ -1000,6 +1009,8 @@ function buildCard(){
   /* ---- footer ---- */
   g.fillStyle = "#6f6757"; g.font = jpFont(16,"400");
   g.fillText("お買い上げありがとうございました", cx, pbot - 40);
+  g.fillStyle = "#8a8069"; g.font = jpFont(13,"700");
+  g.fillText("#あなたの1日レシート  #脳汁ゲー案内所", cx, pbot - 60);
   g.fillStyle = "#9a9281"; g.font = monoFont(12,"400");
   g.fillText("xiudengyouhe22-eng.github.io/limit-break-999/14-receipt-life/", cx, pbot - 17);
 
@@ -1036,12 +1047,25 @@ function drawSpacedIn(g, text, x, y, sp){
 /* =========================================================
    share / save
    ========================================================= */
+/* 結果文は share-kit.js のテンプレに合わせる（ゲーム名を1行目先頭に置く） */
 function shareText(){
-  return "今日のあなた、いくらでした？\n"
-    + "8つの二択で、1日がレシートになって出てきます。\n\n"
-    + "合計 " + yen(S.total) + " ／ 睡眠 " + S.sleep.toFixed(1) + "h ／ 幸福度 " + Math.round(S.happy) + "%\n"
-    + "称号：「" + S.title + "」\n\n"
-    + "あなたの1日は、いくら？";
+  var url = gameUrl();
+  var subs = [
+    "合計 " + yen(S.total) + "／睡眠 " + S.sleep.toFixed(1) + "h／幸福度 " + Math.round(S.happy) + "%",
+    "朝 " + (S.dateStr||"") + " ／ 8つの二択"
+  ];
+  if(window.ShareKit){
+    return ShareKit.text({
+      game:"あなたの1日、レシートにします", quoteGame:true,
+      title:S.title,
+      big:yen(S.total), bigLabel:"合計",
+      tier:"", comment:S.titleSub,
+      subs:subs, tag:"あなたの1日レシート", url:url
+    });
+  }
+  return "あなたの1日、レシートにします。で「" + S.title + "」になった。合計 " + yen(S.total)
+    + "・睡眠 " + S.sleep.toFixed(1) + "h・幸福度 " + Math.round(S.happy) + "%"
+    + "\n#あなたの1日レシート #脳汁ゲー案内所\n" + url + "\n\n";
 }
 function gameUrl(){
   if(/^https?:/.test(location.protocol)) return location.href.split("#")[0];
@@ -1059,19 +1083,6 @@ function openImage(){
     var url = lastCard.toDataURL("image/png");
     $("#shot").src = url;
     $("#imgModal").classList.add("on");
-    // try a direct share sheet (best on iOS) - only if the user came from 保存
-    if(navigator.canShare){
-      lastCard.toBlob(function(b){
-        try{
-          var f = new File([b], "receipt.png", {type:"image/png"});
-          if(navigator.canShare({files:[f]})){
-            navigator.share({files:[f], text:shareText()}).catch(function(){});
-          } else { autoDownload(b); }
-        }catch(e){ autoDownload(b); }
-      }, "image/png");
-    } else {
-      lastCard.toBlob(function(b){ autoDownload(b); }, "image/png");
-    }
   }catch(e){ toast("画像の生成に失敗しました"); }
 }
 function autoDownload(blob){
@@ -1085,9 +1096,22 @@ function autoDownload(blob){
 }
 function shareX(){
   ensureAudio(); uiSound();
-  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText())
-    + "&url=" + encodeURIComponent(gameUrl())
-    + "&hashtags=" + encodeURIComponent("あなたの1日レシート,バカゲー");
+  try{ markRes(); }catch(e){}
+  var url = gameUrl();
+  var txt = shareText();
+  if(window.ShareKit){
+    ShareKit.share({
+      text: txt, url: url, file: "receipt-life",
+      card: function(){
+        if(!lastCard) lastCard = buildCard();
+        return lastCard;
+      }
+    });
+    return;
+  }
+  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt)
+    + "&url=" + encodeURIComponent(url)
+    + "&hashtags=" + encodeURIComponent("あなたの1日レシート,脳汁ゲー案内所");
   window.open(u, "_blank");
 }
 
@@ -1156,6 +1180,14 @@ $("#againBtn").addEventListener("click", function(e){
 });
 $("#modalClose").addEventListener("click", function(){ $("#imgModal").classList.remove("on"); });
 $("#modalShare").addEventListener("click", function(){
+  var url = gameUrl();
+  if(window.ShareKit){
+    ShareKit.share({
+      text: shareText(), url: url, file: "receipt-life",
+      card: function(){ if(!lastCard) lastCard = buildCard(); return lastCard; }
+    });
+    return;
+  }
   try{
     lastCard.toBlob(function(b){
       var f = new File([b], "receipt.png", {type:"image/png"});
@@ -1205,5 +1237,6 @@ window.GAME = {
 </script>
 <script src="../ads.js" defer></script>
 <script src="../count.js" defer></script>
+<script src="../share-kit.js" defer></script>
 </body>
 </html>

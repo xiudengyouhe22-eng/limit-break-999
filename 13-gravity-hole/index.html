@@ -1514,6 +1514,7 @@ function showResult(){
     ? "<b style='color:#7ef2ff'>全回収</b> ／ 取り残し 0個"
     : "取り残し <b>" + (N-got) + "個</b> ／ いちばん多いのは <b>" + spotText + "</b>";
   scrResult.classList.add("show");
+  try{ if(window.NC&&NC.res) NC.res(); }catch(e){}
 }
 
 function downloadCard(){
@@ -1538,10 +1539,21 @@ function gameUrl(){
 }
 
 function shareX(){
-  var text = "1,000個の玉を、1つの穴へ。\n"
-           + got + "/1,000個（" + pctVal.toFixed(1) + "%）／称号：" + rankName + "\n"
-           + (got >= N ? "全回収。取り残しゼロ。" : "取り残し " + (N-got) + "個。")
-           + "\n15秒、全部落とせる？";
+  try{ if(window.NC&&NC.share) NC.share(); }catch(e){}
+  var text;
+  if (window.ShareKit){
+    text = ShareKit.text({
+      game:"1,000個の玉を、1つの穴へ", quoteGame:true,
+      title:rankName,
+      big:pctVal.toFixed(1)+"%", bigLabel:"回収率",
+      tier:got>=N?"全回収":("取り残し"+(N-got)),
+      subs:[got + "/1,000個 ／ 15秒",
+            got>=N?"全回収。取り残しゼロ。":("いちばん多いのは " + spotText)],
+      tag:"1000個の玉を1つの穴へ", url:gameUrl()
+    });
+  } else {
+    text = "1,000個の玉を、1つの穴へ。で「" + rankName + "」になった。" + got + "/1,000個（" + pctVal.toFixed(1) + "%）\n#1000個の玉を1つの穴へ #脳汁ゲー案内所\n";
+  }
   // 画像つき共有（対応端末）
   if (resultCard && navigator.canShare){
     try{
@@ -1561,8 +1573,7 @@ function shareX(){
 }
 function openIntent(text){
   var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text)
-        + (gameUrl() ? "&url=" + encodeURIComponent(gameUrl()) : "")
-        + "&hashtags=" + encodeURIComponent(HASHTAG);
+        + (gameUrl() ? "&url=" + encodeURIComponent(gameUrl()) : "");
   window.open(u, "_blank");
 }
 
@@ -1693,5 +1704,6 @@ requestAnimationFrame(function(t){ lastT = t; loop(t); });
 </script>
 <script src="../ads.js" defer></script>
 <script src="../count.js" defer></script>
+<script src="../share-kit.js" defer></script>
 </body>
 </html>

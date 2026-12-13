@@ -2,9 +2,15 @@
  *
  * ページ表示時に1回「view-<slug>」、最初のユーザー操作（pointerdown / keydown /
  * touchstart のいずれか）で1回だけ「play-<slug>」を数える。
+ * 結果画面に到達したら「res-<slug>」、共有ボタンが押されたら「share-<slug>」。
+ * URLに ?p=<post_id> が付いていれば、その流入元も「view-<slug>-p<post_id>」で数える
+ * （どのX投稿から何人遊ばれたかが分かる）。
+ *
  * 同じブラウザセッションでは各キー1回だけ。sessionStorage が使えない環境では送らない。
- * 送るのはスラッグのみ（個人情報・リファラ・UAなし）。失敗しても何も起きず、
- * ゲームの動作・表示には一切影響しない。
+ * 送るのはスラッグ・結果種別・投稿タグのみ（個人情報・リファラ・UAなし）。
+ * 失敗しても何も起きず、ゲームの動作・表示には一切影響しない。
+ *
+ * ゲーム側からは window.NC.res() / NC.share() を呼ぶ。
  */
 (function () {
   'use strict';
@@ -21,8 +27,23 @@
     return last.toLowerCase().replace(/[^a-z0-9_.-]+/g, '');
   }
 
+  function postId() {
+    var p = '';
+    try {
+      p = (new URLSearchParams(location.search)).get('p') || '';
+    } catch (e) {
+      var m = /[?&]p=([^&#]*)/.exec(location.search || '');
+      p = m ? m[1] : '';
+    }
+    /* キーは英数とハイフンだけ（abacusの制約）。投稿IDの想定は数字や短い英数。 */
+    p = String(p).toLowerCase().replace(/[^a-z0-9]+/g, '');
+    return p.slice(0, 16);
+  }
+
   var slug = currentSlug();
   if (!slug) return;
+
+  var src = postId();
 
   var store;
   try {
@@ -34,8 +55,8 @@
     return; // セッション保存が使えない環境ではカウントしない
   }
 
-  function firstInSession(name) {
-    var k = PREFIX + name + '-' + slug;
+  function firstInSession(key) {
+    var k = PREFIX + key + '-' + slug;
     try {
       if (store.getItem(k)) return false;
       store.setItem(k, '1');
@@ -45,11 +66,11 @@
     }
   }
 
-  function send(name) {
-    if (!firstInSession(name)) return;
+  function ping(key) {
+    if (!firstInSession(key)) return;
     if (typeof window.fetch !== 'function') return;
     try {
-      var req = window.fetch(ENDPOINT + encodeURIComponent(name + '-' + slug), {
+      var req = window.fetch(ENDPOINT + encodeURIComponent(key + '-' + slug), {
         mode: 'cors',
         credentials: 'omit',
         cache: 'no-store',
@@ -61,6 +82,13 @@
     } catch (e) {
       /* 広告ブロッカー等で失敗しても無視 */
     }
+  }
+
+  /* 既存の view / play はそのまま（ダッシュボード継続用） */
+  function send(name) {
+    ping(name);
+    /* 流入元つきは追加のキー。合算時は view-<slug> 側だけを見る。 */
+    if (src) ping(name + '-p' + src);
   }
 
   send('view');
@@ -82,4 +110,13 @@
   } catch (e) {
     /* 古い環境では操作カウントをあきらめる */
   }
+
+  window.NC = {
+    slug: slug,
+    src: src,
+    res: function () { send('res'); },
+    share: function () { send('share'); },
+    view: function () { send('view'); },
+    play: function () { send('play'); }
+  };
 })();

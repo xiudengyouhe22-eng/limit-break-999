@@ -976,6 +976,7 @@
     $('#btnSub').textContent = 'RESULT';
     renderResult();
     $('#resultModal').classList.add('on');
+    try { if (window.NC && NC.res) NC.res(); } catch (e) {}
     Snd.final();
   }
 
@@ -1132,12 +1133,40 @@
 
   function shareX() {
     var r = state.lastResult; if (!r) return;
-    var text = '就活偏差値' + fmt(r.dev) + 'で「' + r.company + '」（' + r.ind + '）から内定！\n' +
-      '6つの力で行き先が決まる就活6連スロット・全27マス。';
+    try { if (window.NC && NC.share) NC.share(); } catch (e) {}
     var url = SITE + '?v=1';
-    var intent = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) +
-      '&hashtags=' + encodeURIComponent('就活フィーバー6,脳汁ゲー案内所') + '&url=' + encodeURIComponent(url);
+    var popTxt = popRankText(r.dev);
+    var text;
+    if (window.ShareKit) {
+      text = ShareKit.text({
+        game: '就活フィーバー6',
+        title: r.company + '内定',
+        big: fmt(r.dev), bigLabel: '就活偏差値',
+        tier: '企業ランク ' + r.rank,
+        rank: popTxt,
+        comment: r.ind,
+        subs: ['6つの力（論理・EQ・IQ・企業理解・自己分析・運）で全27マス',
+               '就活偏差値50.0スタート、96社から内定先が決まる'],
+        tag: '就活フィーバー6', url: url
+      });
+    } else {
+      text = '就活フィーバー6で「' + r.company + '」から内定。就活偏差値' + fmt(r.dev) + '・企業ランク' + r.rank + '\n#就活フィーバー6 #脳汁ゲー案内所\n' + url + '\n\n';
+    }
+    var intent = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
     try { window.open(intent, '_blank', 'noopener'); } catch (e) { location.href = intent; }
+  }
+
+  /* 偏差値は平均50・SD10の正規分布として扱う（同学年100万人中の順位） */
+  function normCdf(z) {
+    var t = 1 / (1 + 0.2316419 * Math.abs(z));
+    var d = 0.3989423 * Math.exp(-z * z / 2);
+    var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+    return z > 0 ? 1 - p : p;
+  }
+  function popRankText(dev) {
+    var p = 1 - normCdf((dev - 50) / 10);
+    var rank = Math.max(1, Math.round(p * 1000000));
+    return '同学年100万人中 ' + rank.toLocaleString('ja-JP') + '位';
   }
 
   function restart() {

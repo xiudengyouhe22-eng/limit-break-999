@@ -572,7 +572,9 @@
   var QUEUE_TTL = 70000;        // これ以上古い待機列の項目は掃除する
   var PARTNER_GRACE = 4500;     // 相手の接続が切れてから終了とみなすまで
   var SHARE_URL = 'https://xiudengyouhe22-eng.github.io/limit-break-999/19-darekato-chat/';
-  var SHARE_TEXT = '登録なしで、知らない誰かと1対1。だれかとチャット';
+  var SHARE_TEXT = 'だれかとチャット｜登録なしで、いま開いている知らない誰かと1対1。'
+    + '会話はふたりのあいだだけ、終われば消えます。\n'
+    + '#だれかとチャット #脳汁ゲー案内所';
 
   var $ = function(s){ return document.querySelector(s); };
   var db = null;
@@ -1333,6 +1335,7 @@
   });
 
   $('#xShare').addEventListener('click', function(){
+    try{ if(window.NC && NC.share) NC.share(); }catch(e){}
     var u = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(SHARE_TEXT) + '&url=' + encodeURIComponent(SHARE_URL);
     window.open(u, '_blank', 'noopener');
   });

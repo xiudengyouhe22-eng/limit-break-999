@@ -1753,6 +1753,7 @@ function finishGame(){
 
   renderResult();
   $("#scrResult").classList.add("show");
+  try{ if(window.NC&&NC.res) NC.res(); }catch(e){}
   countUp(total);
   sfxFanfare();
   if (maxCount > 0){ setTimeout(function(){ flash("max"); fxRain(); fxKick(); }, 400); }
@@ -2184,6 +2185,23 @@ function spacedText2(g, text, x, y, sp, align){
    ========================================================= */
 function shareText(){
   var R = S.result;
+  if (!R) return "六連スロット";
+  if (window.ShareKit){
+    var chTxt = (R.summary || []).filter(function(c){ return c.choice; })
+      .map(function(c){ return c.n + "「" + c.choice + "」"; }).join(" / ");
+    return ShareKit.text({
+      game:"六連スロット",
+      title:R.title,
+      big:String(R.total), unit:"点", bigLabel:"5章・全10回の合計",
+      tier:R.rank,
+      comment:"結末「" + R.ending.t + "」",
+      subs:[
+        "体力" + R.values[0] + " 知力" + R.values[1] + " 運" + R.values[2] + " 魅力" + R.values[3] + " 技術" + R.values[4] + " 胆力" + R.values[5],
+        chTxt || "6リール×上限20／同じランクをそろえて役ボーナス"
+      ],
+      tag:"六連スロット", url:gameUrl()
+    });
+  }
   var lines = [];
   lines.push("六連スロット、5つの章・全10回を越えて合計 " + R.total + "（" + R.rank + "）");
   if (R.bonus > 0) lines.push("素点 " + R.base + "/120 ＋ 役ボーナス " + R.bonus + (R.topCombo ? "（" + R.topCombo + "）" : ""));
@@ -2191,12 +2209,9 @@ function shareText(){
   lines.push("称号：「" + R.title + "」");
   lines.push("結末：「" + R.ending.t + "」");
   lines.push("");
-  lines.push((R.summary || R.chapters).map(function(c){ return c.n + " " + (c.text || c.short); }).join(" / "));
-  var chTxt = (R.summary || []).filter(function(c){ return c.choice; })
-    .map(function(c){ return c.n + "「" + c.choice + "」"; });
-  if (chTxt.length) lines.push("選択：" + chTxt.join(" / "));
+  lines.push("#六連スロット #脳汁ゲー案内所");
+  lines.push(gameUrl());
   lines.push("");
-  lines.push("6つのリールで能力が決まる。上限20、同じランクをそろえて役ボーナス。");
   return lines.join("\n");
 }
 function gameUrl(){
@@ -2227,9 +2242,9 @@ function downloadCard(){
 }
 function shareX(){
   ensureAudio(); sfxUI();
+  try{ if(window.NC&&NC.share) NC.share(); }catch(e){}
   var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText())
-        + "&url=" + encodeURIComponent(gameUrl())
-        + "&hashtags=" + encodeURIComponent(HASHTAG);
+        + "&url=" + encodeURIComponent(gameUrl());
   window.open(u, "_blank");
 }
 
@@ -2408,5 +2423,6 @@ window.GAME = {
 </script>
 <script src="../ads.js" defer></script>
 <script src="../count.js" defer></script>
+<script src="../share-kit.js" defer></script>
 </body>
 </html>

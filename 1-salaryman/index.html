@@ -203,7 +203,7 @@
     <button class="btn" id="startBtn">加速を開始する ▶</button>
     <div class="best" id="bestTxt"></div>
     <div class="note">音が出ます／イヤホン推奨</div>
-      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全11本）</a>
+      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全13本＋チャット）</a>
   </div>
 
   <div id="scrResult" class="screen hide">
@@ -222,7 +222,7 @@
       <button class="btn ghost" id="retryBtn">もう一度、出社する（リトライ）</button>
     </div>
     <div class="best" id="bestTxt2"></div>
-      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全11本）</a>
+      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全13本＋チャット）</a>
   </div>
 </div>
 
@@ -1113,6 +1113,7 @@ function finish(){
   elHud.classList.add("off"); elRailWrap.classList.add("off"); elHint.style.opacity="0";
   $("#telop").style.opacity="0";
   scrResult.classList.remove("hide");
+  try{ if(window.NC&&NC.res) NC.res(); }catch(e){}
   pushHeadline("【速報】宇宙、崩壊。男性は明日も出社予定。");
   setTimeout(function(){
     if (S.mode==="result"){ elErrs.innerHTML=""; S.errBoxes.length=0; }
@@ -1140,16 +1141,28 @@ onTap($("#startBtn"), startGame);
 onTap($("#retryBtn"), retry);
 onTap($("#shareBtn"), function(){
   audioResume();
+  try{ if(window.NC&&NC.share) NC.share(); }catch(e){}
   var rank=rankFor(S.dmgPct);
-  var speedTxt = S.maxSpeed>=LS*1.02 ? "光速の"+(S.maxSpeed/LS).toFixed(2)+"倍（時速"+Math.round(S.maxSpeed).toLocaleString("ja-JP")+"km）" : "時速"+Math.round(S.maxSpeed).toLocaleString("ja-JP")+"km";
-  var txt = "サラリーマン、"+speedTxt+"に到達して宇宙を壊しました。\n"
-          + "壊した宇宙ランク：【"+rank.name+"】\n"
-          + "称号：「"+rank.title+"」／スワイプ"+S.swipeN+"回\n"
-          + "お前の通勤、どこまで行く？";
+  var speedTxt = S.maxSpeed>=LS*1.02 ? "光速の"+(S.maxSpeed/LS).toFixed(2)+"倍" : "時速"+Math.round(S.maxSpeed).toLocaleString("ja-JP")+"km";
   var url = gameUrl();
+  var txt;
+  if(window.ShareKit){
+    txt = ShareKit.text({
+      game:"宇宙を壊すサラリーマン",
+      title:rank.title,
+      big:speedTxt, bigLabel:"到達速度",
+      tier:rank.name,
+      subs:[
+        "壊した宇宙 "+Math.round(S.dmgPct)+"%／スワイプ"+S.swipeN+"回・タップ"+S.tapN+"回",
+        "飛距離 "+fmt(S.dist)+" km"
+      ],
+      tag:"サラリーマン宇宙壊す", url:url
+    });
+  } else {
+    txt = "宇宙を壊すサラリーマンで「"+rank.title+"」になった。"+speedTxt+"【"+rank.name+"】\n#サラリーマン宇宙壊す #脳汁ゲー案内所\n"+url+"\n\n";
+  }
   var u = "https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)
-        + (url?"&url="+encodeURIComponent(url):"")
-        + "&hashtags="+encodeURIComponent("サラリーマン宇宙壊す,バカゲー");
+        + (url?"&url="+encodeURIComponent(url):"");
   window.open(u,"_blank");
 });
 function gameUrl(){
@@ -1218,5 +1231,6 @@ window.__dbg = function(){
 </script>
 <script src="../ads.js" defer></script>
 <script src="../count.js" defer></script>
+<script src="../share-kit.js" defer></script>
 </body>
 </html>

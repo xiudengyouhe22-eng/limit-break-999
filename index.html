@@ -428,7 +428,7 @@
     <button id="startBtn" class="btn primary">長押しスタート</button>
     <div class="bestline" id="bestLine"></div>
     <div class="recZone">全5ラウンド／1プレイ約20秒</div>
-      <a class="pkl-arcade-link" href="./arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全11本）</a>
+      <a class="pkl-arcade-link" href="./arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全13本＋チャット）</a>
   </section>
 
   <!-- GAME -->
@@ -458,11 +458,11 @@
     </div>
     <div id="roundList"></div>
     <div id="resActions">
-      <button id="shareBtn" class="btn share">𝕏 で結果をシェア</button>
+      <div id="shareKit"></div>
       <button id="replayBeamBtn" class="btn beamreplay">⟳ はかいこうせんを見返す</button>
       <button id="retryBtn" class="btn retry">もう1回 <small>0.5秒リトライ</small></button>
     </div>
-      <a class="pkl-arcade-link" href="./arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全11本）</a>
+      <a class="pkl-arcade-link" href="./arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全13本＋チャット）</a>
   </section>
 
   <div id="cutin"></div>
@@ -840,6 +840,8 @@ var reachFlags = null;
 var vibAcc = 0, ultraFlashAcc = 0;
 var beam = null, lastBeam = null, beamHoldFlag = false, beamHoldAt = 1.8;
 var runCounted = false;
+var lastView = null;   /* 直近の結果（結果画面表示用と共有用で共通） */
+var lastSk = false;
 var lampState = -1;
 var autoTargets = null;
 var pauseFlag = false, autoPauseAt = null;
@@ -2735,6 +2737,9 @@ function showResult(){
   $("#stBust").textContent = busts + "回";
   $("#stBest").textContent = fmt(store.best);
 
+  lastView = { title:title, total:totalScore, maxPrec:maxPrec, busts:busts,
+               precs:roundPrecs.slice(), labels:roundLabels.slice(), beam:lastBeam, isNew:isNew };
+
   // はかいこうせんバッジ
   var bb = $("#beamBadge");
   if (lastBeam == null){
@@ -2760,20 +2765,9 @@ function showResult(){
     list.appendChild(row);
   }
 
-  $("#shareBtn").onclick = function(){
-    ensureAudio(); sfxUIClick();
-    var url = gameUrl();
-    var beamTxt = lastBeam==null ? "" : "／はかいこうせん:" + BEAM_RANKS[lastBeam].power;
-    var text = "LIMIT BREAK 99.9% で " + fmt(totalScore) + "点！\n"
-             + "称号「" + title + "」／最高ギリギリ " + maxPrec.toFixed(1) + "%"
-             + (busts ? "（自爆" + busts + "回）" : "")
-             + beamTxt
-             + "\nお前は99.9%で止められるか？";
-    var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text)
-          + (url ? "&url=" + encodeURIComponent(url) : "")
-          + "&hashtags=" + encodeURIComponent("LIMITBREAK999");
-    window.open(u, "_blank");
-  };
+  $("#shareBtn") && ($("#shareBtn").onclick = null);
+  try{ mountShareKit(); }catch(err){}
+  try{ if(window.NC && NC.res) NC.res(); }catch(err){}
 
   $("#replayBeamBtn").onclick = function(){
     ensureAudio(); sfxUIClick();
@@ -2792,6 +2786,62 @@ function showResult(){
 function gameUrl(){
   if (/^https?:/.test(location.protocol)) return location.href.split("#")[0];
   return CONFIG_GAME_URL;
+}
+
+/* =====================================================================
+   SHARE (share-kit.js)
+   ===================================================================== */
+function sharePayload(){
+  var v = lastView;
+  if (!v || !window.ShareKit) return null;
+  var url = ShareKit.gameUrl("https://xiudengyouhe22-eng.github.io/limit-break-999/");
+  var beamName = v.beam == null ? "未発動" : BEAM_RANKS[v.beam].name.replace(/！/g,"");
+  var beamPower = v.beam == null ? "NO BEAM" : BEAM_RANKS[v.beam].power;
+  var subs = [
+    "最高ギリギリ " + v.maxPrec.toFixed(1) + "%／" + (v.busts ? ("自爆 " + v.busts + "回") : "ノーバースト"),
+    "はかいこうせん " + beamPower + "（" + beamName + "）"
+  ];
+  var comment = v.busts >= 3 ? (v.busts + "回爆発。99.9%は遠い。")
+    : v.maxPrec >= 99.5 ? "99.9%まで、あと " + (99.9 - v.maxPrec).toFixed(1) + "%。"
+    : "95〜99.9%のCRITICALゾーンだけで5ラウンド。";
+  var text = ShareKit.text({
+    game:"LIMIT BREAK 99.9%", title:v.title,
+    big:fmt(v.total) + "点", bigLabel:"総合",
+    tier:beamPower, comment:comment,
+    subs:subs, tag:"LIMITBREAK999", url:url
+  });
+  return { url:url, text:text, view:v, beamPower:beamPower, card:function(){
+    return ShareKit.card({
+      game:"LIMIT BREAK 99.9%", kicker:"FINAL RESULT / 5 ROUNDS",
+      tier:beamPower, title:v.title,
+      big:fmt(v.total), unit:"点", bigLabel:"総合スコア",
+      rows:[
+        ["最高ギリギリ", v.maxPrec.toFixed(1) + "%"],
+        ["バースト", v.busts + "回"],
+        ["はかいこうせん", beamPower],
+        ["5ラウンド", v.precs.map(function(p){ return p == null ? "—" : p.toFixed(0) + "%"; }).join(" / ")],
+        ["自己ベスト", fmt(store.best)]
+      ],
+      comment:comment,
+      tag:"LIMITBREAK999", url:url,
+      accent:["#8be9ff","#ff2fd0"]
+    });
+  }};
+}
+function mountShareKit(){
+  if (lastSk || !window.ShareKit) return;
+  var host = document.querySelector("#shareKit");
+  if (!host) return;
+  lastSk = true;
+  ShareKit.mount({
+    target: host,
+    text: function(){ var p = sharePayload(); return p ? p.text : "LIMIT BREAK 99.9%"; },
+    card: function(){ var p = sharePayload(); return p ? p.card() : null; },
+    url: ShareKit.gameUrl("https://xiudengyouhe22-eng.github.io/limit-break-999/"),
+    file: "limit-break-999",
+    saveLabel: "🖼 リザルト画像を保存",
+    shareLabel: "𝕏 画像ごとシェア"
+  });
 }
 
 /* =====================================================================
@@ -3175,8 +3225,12 @@ window.LB99 = {
     if (phase === "beam" && beam) beam.t = beam.cfg.dur - 0.05;
     return this.state();
   },
-  beamDemo: function(rank, score){
-    rank = (rank == null) ? 0 : rank;
+  share: function(){ var p = sharePayload(); return p ? { text:p.text, len:p.text.length } : null; },
+  card: function(){ var p = sharePayload(); if (!p) return null;
+    var c = p.card(); var u = c.toDataURL("image/png");
+    return { w:c.width, h:c.height, len:u.length, url:u }; },
+  result: function(){ return lastView; },
+  beamDemo: function(rank, score){    rank = (rank == null) ? 0 : rank;
     roundScores = [106000, 88000, 118000, 69000, 132000];
     roundPrecs = [96.2, 95.1, 97.4, 94.6, 98.2];
     roundLabels = ["GREAT","GOOD","GREAT","GOOD","CRITICAL"];
@@ -3214,5 +3268,6 @@ requestAnimationFrame(frame);
 </script>
 <script src="./ads.js" defer></script>
 <script src="./count.js" defer></script>
+<script src="./share-kit.js" defer></script>
 </body>
 </html>

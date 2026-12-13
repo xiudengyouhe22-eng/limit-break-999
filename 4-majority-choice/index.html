@@ -144,7 +144,7 @@
     </div>
     <button class="btn" id="startBtn">群衆に混ざる ▶</button>
     <div class="best" id="bestTxt"></div>
-      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全11本）</a>
+      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全13本＋チャット）</a>
   </div>
 
   <div id="scrResult" class="screen hide">
@@ -161,7 +161,7 @@
       <button class="btn x" id="shareBtn"><span>𝕏</span> 結果をシェア</button>
       <button class="btn ghost" id="retryBtn">もう一度、群衆に混ざる</button>
     </div>
-      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全11本）</a>
+      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全13本＋チャット）</a>
   </div>
 </div>
 
@@ -463,6 +463,7 @@ function finish(){
   $("#rsBest").textContent=Math.max(best,S.bestFollowers)+" 人";
   elHud.classList.add("off"); elPrompt.style.opacity="0";
   scrResult.classList.remove("hide");
+  try{ if(window.NC&&NC.res) NC.res(); }catch(e){}
   if(S.blastCount===0&&S.followers>=100) sfxWin();
 }
 function titleFor(people,major,blast){
@@ -774,13 +775,25 @@ onTap($("#startBtn"),startRun);
 onTap($("#retryBtn"),startRun);
 onTap($("#shareBtn"),function(){
   audioResume();
-  var txt=S.blastCount===0
-    ? "2択10問、一度も少数派にならずに生還。\n生存 "+S.followers+"人／「"+titleFor(S.followers,S.majorCount,S.blastCount)+"」\n空気を読むのが得意すぎる。"
-    : "2択10問、"+(S.blastCount)+"回爆散して生き残ったのは"+S.followers+"人。\n「"+titleFor(S.followers,S.majorCount,S.blastCount)+"」\nお前は何回爆散する？";
+  try{ if(window.NC&&NC.share) NC.share(); }catch(e){}
   var url=gameUrl();
+  var t=titleFor(S.followers,S.majorCount,S.blastCount);
+  var txt;
+  if(window.ShareKit){
+    txt = ShareKit.text({
+      game:"多数派にならないと爆散する2択",
+      title:t,
+      big:S.followers+"人", bigLabel:"100人のうち生き残ったのは",
+      tier:S.blastCount===0?"無傷":("爆散"+S.blastCount), 
+      subs:["全10問／少数派で爆散 "+S.blastCount+"回",
+            "最大の差 "+Math.round(S.worstGap)+"人"],
+      tag:"多数派2択", url:url
+    });
+  } else {
+    txt = "多数派にならないと爆散する2択で「"+t+"」になった。100人中"+S.followers+"人生存・爆散"+S.blastCount+"回\n#多数派2択 #脳汁ゲー案内所\n"+url+"\n\n";
+  }
   var u="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)
-      +(url?"&url="+encodeURIComponent(url):"")
-      +"&hashtags="+encodeURIComponent("多数派にならないと爆散する2択,バカゲー");
+      +(url?"&url="+encodeURIComponent(url):"");
   window.open(u,"_blank");
 });
 function gameUrl(){
@@ -813,5 +826,6 @@ window.__dbg=function(){
 </script>
 <script src="../ads.js" defer></script>
 <script src="../count.js" defer></script>
+<script src="../share-kit.js" defer></script>
 </body>
 </html>
