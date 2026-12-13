@@ -1188,7 +1188,7 @@ bindTap(document.getElementById("shareBtn"), function(){
   try{ if(window.NC&&NC.share) NC.share(); }catch(e){}
   var km = shot ? shot.x/PX_PER_KM : 0;
   var rank = rankOfKm(km);
-  var url = /^https?:/.test(location.protocol) ? location.href.split("#")[0] : "";
+  var url = /^https?:/.test(location.protocol) ? location.href.split("?")[0].split("#")[0] : "";
   var text;
   if (window.ShareKit){
     text = ShareKit.text({
@@ -1202,8 +1202,7 @@ bindTap(document.getElementById("shareBtn"), function(){
   } else {
     text = "一撃どこまで吹っ飛ぶか、で「"+rank+"」。" + fmtKm(km) + "km・ぶち抜き " + hits + "個\n#一撃どこまで吹っ飛ぶか #脳汁ゲー案内所\n" + url + "\n\n";
   }
-  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text)
-        + (url ? "&url=" + encodeURIComponent(url) : "");
+  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
   window.open(u, "_blank");
 });
 document.getElementById("muteBtn").addEventListener("click", function(){

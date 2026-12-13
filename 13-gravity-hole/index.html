@@ -1534,7 +1534,7 @@ function downloadCard(){
 }
 
 function gameUrl(){
-  if (/^https?:/.test(location.protocol)) return location.href.split("#")[0];
+  if (/^https?:/.test(location.protocol)) return location.href.split("?")[0].split("#")[0];
   return "";
 }
 
@@ -1572,8 +1572,7 @@ function shareX(){
   openIntent(text);
 }
 function openIntent(text){
-  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text)
-        + (gameUrl() ? "&url=" + encodeURIComponent(gameUrl()) : "");
+  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
   window.open(u, "_blank");
 }
 

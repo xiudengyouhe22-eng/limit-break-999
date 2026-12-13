@@ -1068,7 +1068,7 @@ function shareText(){
     + "\n#あなたの1日レシート #脳汁ゲー案内所\n" + url + "\n\n";
 }
 function gameUrl(){
-  if(/^https?:/.test(location.protocol)) return location.href.split("#")[0];
+  if(/^https?:/.test(location.protocol)) return location.href.split("?")[0].split("#")[0];
   return "https://xiudengyouhe22-eng.github.io/limit-break-999/14-receipt-life/";
 }
 function toast(msg){
@@ -1109,9 +1109,7 @@ function shareX(){
     });
     return;
   }
-  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt)
-    + "&url=" + encodeURIComponent(url)
-    + "&hashtags=" + encodeURIComponent("あなたの1日レシート,脳汁ゲー案内所");
+  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt);
   window.open(u, "_blank");
 }
 

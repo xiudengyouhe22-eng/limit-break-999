@@ -1152,7 +1152,7 @@
     } else {
       text = '就活フィーバー6で「' + r.company + '」から内定。就活偏差値' + fmt(r.dev) + '・企業ランク' + r.rank + '\n#就活フィーバー6 #脳汁ゲー案内所\n' + url + '\n\n';
     }
-    var intent = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+    var intent = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
     try { window.open(intent, '_blank', 'noopener'); } catch (e) { location.href = intent; }
   }
 

@@ -1627,8 +1627,7 @@ bindTap(document.getElementById("shareBtn"), function(){
   } else {
     text = "この中に、人間じゃないのが1人います。で「" + tier.name + "」になった。" + foundCount + "/5発見・平均" + avg + "\n#人間じゃないのが1人います #脳汁ゲー案内所\n" + SHARE_URL + "\n\n";
   }
-  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text)
-    + "&url=" + encodeURIComponent(SHARE_URL);
+  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
   window.open(u, "_blank");
 });
 muteBtn.addEventListener("click", function(){
