@@ -149,7 +149,7 @@
       <b>ライフ3</b>、2敗までは全5戦を戦える。
     </div>
     <button class="btn" id="startBtn">勝負</button>
-      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全11本）</a>
+      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全13本＋チャット）</a>
   </div>
 
   <div id="scrResult" class="screen">
@@ -165,7 +165,7 @@
     <div id="rComment"></div>
     <button class="btn share" id="shareBtn">𝕏 で反応速度をシェア</button>
     <button class="btn ghost" id="retryBtn">もう一度勝負</button>
-      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全11本）</a>
+      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全13本＋チャット）</a>
   </div>
 
   <div id="flash"></div>
@@ -549,6 +549,28 @@ function setCalli(ch){
 }
 
 /* ---------- result ---------- */
+function rankOf(wins, lives, avg){
+  if (lives <= 0) return "散り際の剣士";
+  if (wins === 0) return "斬られる前の男";
+  if (wins < 5) return "道半ばの侍";
+  if (avg <= 115) return "剣聖・神域";
+  if (avg <= 135) return "剣豪";
+  if (avg <= 165) return "居合の達人";
+  if (avg <= 210) return "一人前の侍";
+  return "修行中の身";
+}
+/* 一般人の単純反応時間（平均0.25秒・SD45ms）を目安にした上位% */
+function normCdf(z){
+  var t = 1/(1+0.2316419*Math.abs(z));
+  var d = 0.3989423*Math.exp(-z*z/2);
+  var p = d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));
+  return z > 0 ? 1-p : p;
+}
+function speedPercentile(avgMs){
+  if (!avgMs) return null;
+  var p = 1 - normCdf((avgMs-250)/45);
+  return Math.max(0.01, Math.min(99.9, p*100));
+}
 function showResult(){
   phase = "result";
   stopDrone();
@@ -556,15 +578,16 @@ function showResult(){
   hint.style.opacity = 0;
   var avg = reacts.length ? reacts.reduce(function(a,b){return a+b;},0)/reacts.length : 0;
   var best = reacts.length ? Math.min.apply(null, reacts) : 0;
-  var rank, comment;
-  if (lives <= 0){ rank = "散り際の剣士"; comment = (LOSS_TEXT[lastLoss] || "") + " ライフが尽きた。"; }
-  else if (wins === 0){ rank = "斬られる前の男"; comment = LOSS_TEXT[lastLoss] || "合図が出るまで待つこと。"; }
-  else if (wins < 5){ rank = "道半ばの侍"; comment = "あと少し。呼吸を整えて、赤い光だけを見ろ。"; }
-  else if (avg <= 115){ rank = "剣聖・神域"; comment = "0.1秒の壁を越えました。もはや人間の反応速度ではありません。"; }
-  else if (avg <= 135){ rank = "剣豪"; comment = "超高速。相手からは光しか見えていないはず。"; }
-  else if (avg <= 165){ rank = "居合の達人"; comment = "見事な太刀筋。実戦でも通用する速さです。"; }
-  else if (avg <= 210){ rank = "一人前の侍"; comment = "しっかり斬れています。あと数十msで達人の域。"; }
-  else { rank = "修行中の身"; comment = "まだ刀が重い。画面の赤を見た瞬間に指を動かせ。"; }
+  var rank = rankOf(wins, lives, avg);
+  var comment;
+  if (lives <= 0){ comment = (LOSS_TEXT[lastLoss] || "") + " ライフが尽きた。"; }
+  else if (wins === 0){ comment = LOSS_TEXT[lastLoss] || "合図が出るまで待つこと。"; }
+  else if (wins < 5){ comment = "あと少し。呼吸を整えて、赤い光だけを見ろ。"; }
+  else if (avg <= 115){ comment = "0.1秒の壁を越えました。もはや人間の反応速度ではありません。"; }
+  else if (avg <= 135){ comment = "超高速。相手からは光しか見えていないはず。"; }
+  else if (avg <= 165){ comment = "見事な太刀筋。実戦でも通用する速さです。"; }
+  else if (avg <= 210){ comment = "しっかり斬れています。あと数十msで達人の域。"; }
+  else { comment = "まだ刀が重い。画面の赤を見た瞬間に指を動かせ。"; }
   document.getElementById("rAvg").innerHTML = (avg/1000).toFixed(3) + "<small>s</small>";
   document.getElementById("rRank").textContent = rank;
   document.getElementById("rBest").textContent = best ? (best/1000).toFixed(3)+"s" : "—";
@@ -574,6 +597,7 @@ function showResult(){
   var rl = document.getElementById("rLives");
   if (rl) rl.textContent = lives + " / " + MAX_LIVES;
   document.getElementById("scrResult").classList.add("show");
+  try{ if(window.NC&&NC.res) NC.res(); }catch(e){}
   sfxWin();
   vibrate([0,50,50,80]);
 }
@@ -925,14 +949,28 @@ bindTap(document.getElementById("startBtn"), function(){ sfxUI(); startGame(); }
 bindTap(document.getElementById("retryBtn"), function(){ sfxUI(); startGame(); });
 bindTap(document.getElementById("shareBtn"), function(){
   sfxUI();
+  try{ if(window.NC&&NC.share) NC.share(); }catch(e){}
   var avg = reacts.length ? reacts.reduce(function(a,b){return a+b;},0)/reacts.length : 0;
-  var text = "0.01秒の脳汁居合斬り、全5戦 " + wins + "人斬り！\n"
-           + "平均反応 " + (avg/1000).toFixed(3) + "秒／最速 " + (reacts.length? (Math.min.apply(null,reacts)/1000).toFixed(3):"—") + "秒\n"
-           + "お前は何秒で斬れる？";
+  var rank = rankOf(wins, lives, avg);
+  var pct = speedPercentile(avg);
   var url = /^https?:/.test(location.protocol) ? location.href.split("#")[0] : "";
+  var pctTxt = pct==null ? "" : ("一般人平均0.25秒で上位" + (pct < 1 ? pct.toFixed(2) : pct.toFixed(1)) + "%");
+  var text;
+  if (window.ShareKit){
+    text = ShareKit.text({
+      game:"0.01秒の脳汁居合斬り", title:rank,
+      big:(avg/1000).toFixed(3)+"秒", bigLabel:"平均反応",
+      tier:wins+"人斬り",
+      rank:pctTxt,
+      subs:["全5戦／最速 " + (reacts.length ? (Math.min.apply(null,reacts)/1000).toFixed(3) : "—") + "秒・ジャスト " + perfect + "回",
+            "反応速度の目安（一般平均0.25秒）との比較"],
+      tag:"0.01秒の居合斬り", url:url
+    });
+  } else {
+    text = "0.01秒の脳汁居合斬りで「"+rank+"」になった。全5戦 " + wins + "人斬り・平均反応 " + (avg/1000).toFixed(3) + "秒" + (pctTxt ? ("・"+pctTxt) : "") + "\n#0.01秒の居合斬り #脳汁ゲー案内所\n" + url + "\n\n";
+  }
   var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text)
-        + (url ? "&url=" + encodeURIComponent(url) : "")
-        + "&hashtags=" + encodeURIComponent(HASHTAG);
+        + (url ? "&url=" + encodeURIComponent(url) : "");
   window.open(u, "_blank");
 });
 document.getElementById("muteBtn").addEventListener("click", function(){
@@ -968,5 +1006,6 @@ requestAnimationFrame(function(t){ lastFrame=t; loop(t); });
 </script>
 <script src="../ads.js" defer></script>
 <script src="../count.js" defer></script>
+<script src="../share-kit.js" defer></script>
 </body>
 </html>

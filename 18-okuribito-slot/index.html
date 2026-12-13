@@ -1807,6 +1807,7 @@ function finish(){
   $("#cutin").className = "";
   $("#spinBtn").classList.remove("ready");
   renderResult();
+  try{ if(window.NC && NC.res) NC.res(); }catch(e){}
   saveRecord();
   if (v >= 1e8){ sfxBillion(); coins(34); flash(); }
   else if (v >= 3e7){ sfxUp(); }
@@ -2061,14 +2062,28 @@ function downloadResult(){
 function shareText(){
   var R = S.result;
   if (!R) return "億万長者スロット";
+  var gap = 1e8 - R.total;
+  var comment = R.total >= 1e8 ? "20年で1億円を突破"
+    : (gap > 0 ? ("1億円まで あと" + fmtTotal(gap) + "円") : "");
+  if (window.ShareKit){
+    return ShareKit.text({
+      game:"億万長者スロット",
+      title:R.title,
+      big:fmtTotal(R.total) + "円", bigLabel:"20年の最終資産",
+      rank:"同期100,000人中 " + fnum(R.rank) + "位",
+      tier:R.grade + "・" + R.gradeTitle,
+      comment:comment,
+      subs:["開始：" + (R.cond || "—") + "／架空5銘柄で20年",
+            "20年で1億円に届くのは、同期10万人中5%"],
+      tag:"億万長者スロット", url:gameUrl()
+    });
+  }
   var lines = [];
-  lines.push("20年の投資人生、最終資産 " + fmtTotal(R.total) + "円。");
-  lines.push("同期100,000人中 " + fnum(R.rank) + "位（ランク" + R.grade + "・" + R.gradeTitle + "）");
-  lines.push("開始：" + R.cond);
-  lines.push("称号：「" + R.title + "」");
+  lines.push("億万長者スロットで「" + R.gradeTitle + "」になった。最終資産 " + fmtTotal(R.total) + "円・同期100,000人中 " + fnum(R.rank) + "位【" + R.grade + "】");
+  lines.push("開始：" + R.cond + "／称号：「" + R.title + "」");
+  lines.push("#億万長者スロット #脳汁ゲー案内所");
+  lines.push(gameUrl());
   lines.push("");
-  lines.push("元手と本業と特性をスロットで決めて、架空5銘柄で20年を回す。");
-  lines.push("20年で1億円に届くのは、同期10万人中5%。");
   return lines.join("\n");
 }
 function gameUrl(){
@@ -2076,9 +2091,9 @@ function gameUrl(){
   return "https://xiudengyouhe22-eng.github.io/limit-break-999/18-okuribito-slot/";
 }
 function shareX(){
+  try{ if(window.NC && NC.share) NC.share(); }catch(e){}
   var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText())
-        + "&url=" + encodeURIComponent(gameUrl())
-        + "&hashtags=" + encodeURIComponent("億万長者スロット,投資人生ゲーム");
+        + "&url=" + encodeURIComponent(gameUrl());
   window.open(u, "_blank");
 }
 
@@ -2273,5 +2288,6 @@ else init();
 </script>
 <script src="../ads.js" defer></script>
 <script src="../count.js" defer></script>
+<script src="../share-kit.js" defer></script>
 </body>
 </html>

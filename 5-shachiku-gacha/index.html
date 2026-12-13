@@ -147,7 +147,14 @@
     background:linear-gradient(90deg,#ff5ecb,#ffe95e,#5ee6ff,#b06bff);
     -webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 0 22px rgba(255,120,220,.55));}
+  #rsRare.lv-gold{background:linear-gradient(90deg,#fff5c2,#ffd84a 45%,#ff8a1f);}
+  #rsRare.lv-purple{background:linear-gradient(90deg,#fff,#c9a6ff 45%,#8a5cff);}
+  #rsRare.lv-blue{background:linear-gradient(90deg,#fff,#8ee7ff 45%,#4a8cff);}
+  #rsRare.lv-green{background:linear-gradient(90deg,#fff,#a9ffd0 45%,#2ec27e);}
+  #rsRare.lv-gray{background:linear-gradient(90deg,#fff,#cfd8e3 45%,#8b98a8);}
   #rsRareSub{font-size:11px;font-weight:800;color:#c9a6ff;letter-spacing:.16em;margin-top:5px;}
+  #rsRareNum{margin-top:9px;font-size:12.5px;font-weight:900;color:#ffd84a;letter-spacing:.06em;}
+  #rsRareNote{margin-top:3px;font-size:9px;font-weight:700;color:#7f6aa6;letter-spacing:.02em;}
   #rsTitle{font-size:18px;font-weight:900;color:#fff;margin-top:12px;text-shadow:0 0 18px rgba(255,120,220,.6);}
   #rsLife{font-size:13px;font-weight:900;color:#ffd84a;margin-top:6px;letter-spacing:.04em;}
   #rsLifeBasis{font-size:10px;font-weight:700;color:#a98cff;letter-spacing:.02em;margin-top:5px;line-height:1.65;}
@@ -204,22 +211,24 @@
     </div>
     <button class="btn" id="startBtn">人生を回す ▶</button>
     <div class="best" id="bestTxt"></div>
-      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全11本）</a>
+      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全13本＋チャット）</a>
   </div>
 
   <div id="scrResult" class="screen hide">
-    <div class="rs-k">YOUR RARITY</div>
-    <div id="rsRare">約0万分の1</div>
-    <div id="rsRareSub">社畜レア度</div>
+    <div class="rs-k">YOUR SHACHIKU LEVEL</div>
+    <div id="rsRare">社畜レベル F</div>
+    <div id="rsRareSub">まだ人間</div>
+    <div id="rsRareNum">この組み合わせは 約0分の1</div>
+    <div id="rsRareNote">※希少性は6項目の組み合わせ確率から計算（実プレイヤー統計ではありません）</div>
     <div id="rsTitle">—</div>
     <div id="rsLife">生涯年収：—</div>
     <div id="rsLifeBasis"></div>
     <div class="rs-card" id="rsCard"></div>
     <div class="rs-btns">
-      <button class="btn x" id="shareBtn"><span>𝕏</span> 結果をシェア</button>
-      <button class="btn ghost" id="retryBtn">もう一度、人生を回す</button>
+      <div id="shareKit"></div>
+      <button class="btn ghost" id="retryBtn">もう一度、人生を回す（すぐ回せる）</button>
     </div>
-      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全11本）</a>
+      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全13本＋チャット）</a>
   </div>
 </div>
 
@@ -319,7 +328,8 @@ var TIER_W={1:40,2:26,3:14,4:6,5:1.6,6:0.35};
 var TIER_NAME={1:"",2:"",3:"レア",4:"激レア",5:"超激レア",6:"虹確定"};
 
 /* ---------------- state ---------------- */
-var S={mode:"title",slot:0,results:[],denom:1,spinning:false,t:0,rareCount:0,rainbow:false,pendingStop:null};
+var S={mode:"title",slot:0,results:[],denom:1,spinning:false,t:0,rareCount:0,rainbow:false,pendingStop:null,
+       level:null,rare:"",skMounted:false};
 var elLamps=Array.prototype.slice.call(document.querySelectorAll(".lamp"));
 var elSlotLabel=$("#slotLabel"), elReelText=$("#reelText"), elReelSub=$("#reelSub");
 var elHistory=$("#history"), elMainBtn=$("#mainBtn"), elCallout=$("#callout"), elFlash=$("#flash");
@@ -571,10 +581,49 @@ function titleFor(res){
   if(ot<=10) return "社畜になりきれない男";
   return "ふつうの社畜";
 }
+/* 社畜レベル（SSS〜F）
+ * 「約◯万分の1」は組み合わせの希少性で、社畜の極端さとは別物だった。
+ * そこで残業・初任給・賞与・退職理由・配属先/上司の6項目から「社畜度」を出し、
+ * レベルと希少性を2段で見せる。 */
+var SHACHIKU_LEVELS=[
+  {min:78,g:"SSS",label:"人間をやめた",cls:"rainbow"},
+  {min:66,g:"SS", label:"社畜の最終形態",cls:"gold"},
+  {min:54,g:"S",  label:"令和の社畜",cls:"gold"},
+  {min:42,g:"A",  label:"社畜の上位種",cls:"purple"},
+  {min:30,g:"B",  label:"社畜見習い",cls:"blue"},
+  {min:20,g:"C",  label:"半社畜",cls:"green"},
+  {min:12,g:"D",  label:"ぬるま湯",cls:"green"},
+  {min:6, g:"E",  label:"まだ人間",cls:"gray"},
+  {min:0, g:"F",  label:"完全に人間",cls:"gray"}
+];
+function shachikuLevel(res){
+  var o={}; S.results.forEach(function(r){ o[r.key]=r; });
+  var pts=0;
+  pts += Math.min(30,(res.ot/100)*20);                                  /* 残業 100hで20点・上限30 */
+  pts += clamp((40-res.salary)/32*24,0,24);                             /* 初任給 40万→0、8万→24 */
+  pts += clamp((12-res.bonus)/12*12,0,12);                              /* 賞与 12ヶ月→0、なし→12 */
+  var reason=(o["退職理由"]||{}).text||"";
+  var RP=[["死亡",20],["逮捕",15],["過労",13],["失踪",13],["消滅",10],["売却",9],
+          ["燃え尽",9],["パワハラ",7],["未払い",6],["人間関係",3],["寿退社",1],["家庭",1]];
+  var rp=0;
+  RP.forEach(function(x){ if(reason.indexOf(x[0])>=0) rp=Math.max(rp,x[1]); });
+  pts += rp;
+  pts += Math.min(12,((o["上司"]?o["上司"].tier:1)-1)*2+((o["配属先"]?o["配属先"].tier:1)-1)*2);
+  pts=clamp(Math.round(pts),0,100);
+  var lv=SHACHIKU_LEVELS[SHACHIKU_LEVELS.length-1];
+  for(var i=0;i<SHACHIKU_LEVELS.length;i++){ if(pts>=SHACHIKU_LEVELS[i].min){ lv=SHACHIKU_LEVELS[i]; break; } }
+  return {g:lv.g,label:lv.label,cls:lv.cls,pts:pts};
+}
 function showResult(res){
   var d=S.denom;
-  $("#rsRare").textContent=res.onlyOne?"約20億分の1":fmtDenom(d>1e9?1e9:d);
-  $("#rsRareSub").textContent=res.onlyOne?"社畜レア度・測定不能":"社畜レア度";
+  var lv=shachikuLevel(res);
+  var rare=res.onlyOne?"約20億分の1":fmtDenom(d>1e9?1e9:d);
+  var rr=$("#rsRare");
+  rr.textContent="社畜レベル "+lv.g;
+  rr.className=lv.cls==="rainbow"?"":"lv-"+lv.cls;
+  $("#rsRareSub").textContent=lv.label+"／社畜度 "+lv.pts+"%";
+  $("#rsRareNum").textContent="この組み合わせは "+rare;
+  S.level=lv; S.rare=rare;
   $("#rsTitle").textContent="「"+titleFor(res)+"」";
   $("#rsLife").textContent="生涯年収："+(res.lifetime>0?fmtMan(res.lifetime):"0円（夢）")+"（40年勤務換算）";
   $("#rsLifeBasis").innerHTML=
@@ -593,6 +642,7 @@ function showResult(res){
   scrResult.classList.remove("hide");
   scrResult.style.pointerEvents="none";
   setTimeout(function(){ scrResult.style.pointerEvents=""; },700);
+  try{ mountShareKit(); }catch(err){}
   sfxWin();
   rain(70);
   spark(W/2,H*0.22,60,"#ffd84a",1.2);
@@ -601,6 +651,7 @@ function showResult(res){
     var best=parseInt(localStorage.getItem(LS_BEST)||"0",10)||0;
     if(d>best){ best=d; localStorage.setItem(LS_BEST,String(best)); }
   }catch(e){}
+  try{ if(window.NC&&NC.res) NC.res(); }catch(e){}
 }
 
 /* ---------------- input ---------------- */
@@ -664,22 +715,67 @@ function onTap(el,fn){
 }
 onTap($("#startBtn"),startRun);
 onTap($("#retryBtn"),startRun);
-onTap($("#shareBtn"),function(){
-  audioResume();
-  var res=S.final; if(!res) return;
-  var txt="令和の社畜ガチャを回したら、社畜レア度「"+(res.onlyOne?"約20億分の1・測定不能":fmtDenom(Math.min(S.denom,1e9)))+"」でした。\n"
-    +"称号：「"+titleFor(res)+"」\n"
-    +"残業 月"+res.ot+"時間／賞与 年"+res.bonus+"ヶ月／生涯年収 "+fmtMan(res.lifetime)+"\n"
-    +"お前の社畜レア度は？";
-  var url=gameUrl();
-  var u="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)
-      +(url?"&url="+encodeURIComponent(url):"")
-      +"&hashtags="+encodeURIComponent("社畜ガチャ,令和の社畜,バカゲー");
-  window.open(u,"_blank");
-});
+
+/* ---------------- share ---------------- */
+function sharePayload(){
+  var res=S.final; if(!res||!window.ShareKit) return null;
+  var lv=S.level||shachikuLevel(res);
+  var o={}; S.results.forEach(function(r){ o[r.key]=r; });
+  var rare=S.rare||(res.onlyOne?"約20億分の1":fmtDenom(Math.min(S.denom,1e9)));
+  var url=ShareKit.gameUrl("https://xiudengyouhe22-eng.github.io/limit-break-999/5-shachiku-gacha/");
+  var title=titleFor(res);
+  var subs=[
+    "社畜レベル "+lv.g+"（"+lv.label+"）／残業 月"+res.ot+"時間・賞与 年"+res.bonus+"ヶ月",
+    "生涯年収 "+fmtMan(res.lifetime)+"／"+(o["配属先"]?o["配属先"].text:"—")+"・"+(o["上司"]?o["上司"].text:"—")
+  ];
+  var txt=ShareKit.text({
+    game:"令和の社畜ガチャ", title:title,
+    big:rare, bigLabel:"この組み合わせは",
+    tier:lv.g, comment:lv.label,
+    subs:subs, tag:"社畜ガチャ", url:url
+  });
+  return {
+    url:url, text:txt, lv:lv, rare:rare, title:title,
+    card:function(){
+      return ShareKit.card({
+        game:"令和の社畜ガチャ", kicker:"30-SECOND LIFE GACHA / RESULT",
+        tier:"社畜レベル "+lv.g,
+        title:title,
+        big:rare.replace(/^約/,"").replace(/分の1$/,""), unit:"分の1", bigLabel:"この組み合わせは",
+        rows:[
+          ["社畜レベル",lv.g+"（"+lv.label+"）"],
+          ["配属先",o["配属先"]?o["配属先"].text:"—"],
+          ["上司",o["上司"]?o["上司"].text:"—"],
+          ["残業／賞与","月"+res.ot+"時間／年"+res.bonus+"ヶ月"],
+          ["生涯年収",fmtMan(res.lifetime)]
+        ],
+        comment:lv.label+"。40年で"+fmtMan(res.lifetime)+"の人生。",
+        tag:"社畜ガチャ", url:url,
+        accent:["#ffe98a","#ff8a1f"],
+        note:"※希少性は6項目の組み合わせ確率から計算（実プレイヤー統計ではありません）"
+      });
+    }
+  };
+}
+/* 読み込み順に依存しないよう、結果画面を出すときに一度だけ差し込む */
+function mountShareKit(){
+  if(S.skMounted||!window.ShareKit) return;
+  var host=document.querySelector("#shareKit");
+  if(!host) return;
+  S.skMounted=true;
+  ShareKit.mount({
+    target:host,
+    text:function(){ var p=sharePayload(); return p?p.text:"令和の社畜ガチャ"; },
+    card:function(){ var p=sharePayload(); return p?p.card():null; },
+    url:ShareKit.gameUrl("https://xiudengyouhe22-eng.github.io/limit-break-999/5-shachiku-gacha/"),
+    file:"shachiku-gacha",
+    saveLabel:"🖼 リザルト画像を保存",
+    shareLabel:"𝕏 画像ごとシェア"
+  });
+}
 function gameUrl(){
   if(/^https?:/.test(location.protocol)) return location.href.split("#")[0];
-  return "https://xiudengyouhe22-eng.github.io/shachiku-gacha/";
+  return "https://xiudengyouhe22-eng.github.io/limit-break-999/5-shachiku-gacha/";
 }
 
 /* ---------------- loop ---------------- */
@@ -698,12 +794,18 @@ window.__dbg=function(){
     last:S.results.length?S.results[S.results.length-1].text:null,
     denom:S.denom,btn:elMainBtn.textContent,
     resultVisible:!document.querySelector("#scrResult").classList.contains("hide"),
-    rare:S.results.filter(function(r){return r.tier>=4}).length};
+    rare:S.results.filter(function(r){return r.tier>=4}).length,
+    level:S.level?S.level.g:null, levelPts:S.level?S.level.pts:null,
+    levelLabel:S.level?S.level.label:null, rarityTxt:S.rare||null,
+    shareKit:!!document.querySelector("#shareKit .sharekit")};
 };
+window.__share=function(){ var p=sharePayload(); return p?{text:p.text,len:p.text.length,rare:p.rare,lv:p.lv.g}:null; };
+window.__card=function(){ var p=sharePayload(); if(!p) return null; var c=p.card(); var u=c.toDataURL("image/png"); return {w:c.width,h:c.height,len:u.length,url:u}; };
 window.__callout=function(a,b){ showCallout(a,b); };
 })();
 </script>
 <script src="../ads.js" defer></script>
 <script src="../count.js" defer></script>
+<script src="../share-kit.js" defer></script>
 </body>
 </html>

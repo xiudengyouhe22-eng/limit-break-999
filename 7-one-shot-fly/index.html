@@ -168,7 +168,7 @@
       ぶち抜いて何km飛ぶかを競え。
     </div>
     <button class="btn" id="startBtn">溜めてぶっ飛ばす</button>
-      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全11本）</a>
+      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全13本＋チャット）</a>
   </div>
 
   <div id="scrResult" class="screen">
@@ -183,7 +183,7 @@
     <div id="rComment"></div>
     <button class="btn share" id="shareBtn">𝕏 で飛距離をシェア</button>
     <button class="btn ghost" id="retryBtn">もう一発ぶっ放す</button>
-      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全11本）</a>
+      <a class="pkl-arcade-link" href="../arcade/" style="display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;border:1px solid rgba(140,210,255,.38);background:rgba(8,16,32,.55);color:#9fd8ff;font-size:11px;font-weight:700;letter-spacing:.04em;text-decoration:none;opacity:.8;pointer-events:auto;line-height:1.3;-webkit-tap-highlight-color:transparent;">🎮 他の脳汁ゲームも遊ぶ（全13本＋チャット）</a>
   </div>
 
   <div id="flash"></div>
@@ -608,19 +608,29 @@ function land(){
 }
 
 /* ---------------- result ---------------- */
+function rankOfKm(km){
+  if (km >= 180) return "銀河一撃マッチョ";
+  if (km >= 130) return "月を越えた男";
+  if (km >= 80) return "成層圏の主";
+  if (km >= 40) return "雲の上の人";
+  if (km >= 12) return "近所の飛び職人";
+  if (km >= 3) return "ちょい飛びマッチョ";
+  return "置物";
+}
 function showResult(){
   hud.classList.add("off");
   var km = shot.x / PX_PER_KM;
   var isBest = km > best;
   if (isBest){ best = km; saveBest(best); }
   var rank, comment;
-  if (km >= 180){ rank = "銀河一撃マッチョ"; comment = "火星の向こうまで一直線。宇宙があなたを恐れています。"; }
-  else if (km >= 130){ rank = "月を越えた男"; comment = "月面にあなたの型がつきました。もはや兵器。"; }
-  else if (km >= 80){ rank = "成層圏の主"; comment = "飛行機がすれ違う高さ。航空会社から連絡が来そう。"; }
-  else if (km >= 40){ rank = "雲の上の人"; comment = "ビルも山も軽々突破。ロケットマッチョの本気。"; }
-  else if (km >= 12){ rank = "近所の飛び職人"; comment = "町の上空をひとっ飛び。十分すぎる飛距離です。"; }
-  else if (km >= 3){ rank = "ちょい飛びマッチョ"; comment = "惜しい！長押しでゲージをMAXまで溜めるのがコツ。"; }
-  else { rank = "置物"; comment = "ほぼ垂直に落ちました。次はしっかり溜めよう。"; }
+  rank = rankOfKm(km);
+  if (km >= 180){ comment = "火星の向こうまで一直線。宇宙があなたを恐れています。"; }
+  else if (km >= 130){ comment = "月面にあなたの型がつきました。もはや兵器。"; }
+  else if (km >= 80){ comment = "飛行機がすれ違う高さ。航空会社から連絡が来そう。"; }
+  else if (km >= 40){ comment = "ビルも山も軽々突破。ロケットマッチョの本気。"; }
+  else if (km >= 12){ comment = "町の上空をひとっ飛び。十分すぎる飛距離です。"; }
+  else if (km >= 3){ comment = "惜しい！長押しでゲージをMAXまで溜めるのがコツ。"; }
+  else { comment = "ほぼ垂直に落ちました。次はしっかり溜めよう。"; }
   document.getElementById("rDist").innerHTML = fmtKm(km) + "<small>km</small>";
   document.getElementById("rRank").textContent = rank;
   document.getElementById("rHits").textContent = hits;
@@ -628,6 +638,7 @@ function showResult(){
   document.getElementById("rBest").textContent = fmtKm(best) + "km";
   document.getElementById("rComment").textContent = comment + (isBest ? "　🎉自己ベスト更新！" : "");
   document.getElementById("scrResult").classList.add("show");
+  try{ if(window.NC&&NC.res) NC.res(); }catch(e){}
   vibrate([0,60,50,90]);
 }
 
@@ -1174,14 +1185,25 @@ bindTap(document.getElementById("startBtn"), startFromTitle);
 bindTap(document.getElementById("retryBtn"), startFromTitle);
 bindTap(document.getElementById("shareBtn"), function(){
   sfxUI();
+  try{ if(window.NC&&NC.share) NC.share(); }catch(e){}
   var km = shot ? shot.x/PX_PER_KM : 0;
-  var text = "一撃どこまで吹っ飛ぶか、で " + fmtKm(km) + "km！\n"
-           + "ぶち抜き " + hits + "個／最高 Mach " + fmtNum(Math.round(maxSpeed/26)) + "\n"
-           + "ロケットマッチョはどこまで飛ぶ？";
+  var rank = rankOfKm(km);
   var url = /^https?:/.test(location.protocol) ? location.href.split("#")[0] : "";
+  var text;
+  if (window.ShareKit){
+    text = ShareKit.text({
+      game:"一撃どこまで吹っ飛ぶか", title:rank,
+      big:fmtKm(km), unit:"km", bigLabel:"飛距離",
+      tier:"Mach "+fmtNum(Math.round(maxSpeed/26)),
+      subs:["ぶち抜き " + hits + "個／最高 Mach " + fmtNum(Math.round(maxSpeed/26)),
+            "長押しでゲージをMAXまで溜めてから離す"],
+      tag:"一撃どこまで吹っ飛ぶか", url:url
+    });
+  } else {
+    text = "一撃どこまで吹っ飛ぶか、で「"+rank+"」。" + fmtKm(km) + "km・ぶち抜き " + hits + "個\n#一撃どこまで吹っ飛ぶか #脳汁ゲー案内所\n" + url + "\n\n";
+  }
   var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text)
-        + (url ? "&url=" + encodeURIComponent(url) : "")
-        + "&hashtags=" + encodeURIComponent(HASHTAG);
+        + (url ? "&url=" + encodeURIComponent(url) : "");
   window.open(u, "_blank");
 });
 document.getElementById("muteBtn").addEventListener("click", function(){
@@ -1220,5 +1242,6 @@ requestAnimationFrame(function(t){ lastFrame = t; loop(t); });
 </script>
 <script src="../ads.js" defer></script>
 <script src="../count.js" defer></script>
+<script src="../share-kit.js" defer></script>
 </body>
 </html>
