@@ -774,7 +774,7 @@ function mountShareKit(){
   });
 }
 function gameUrl(){
-  if(/^https?:/.test(location.protocol)) return location.href.split("#")[0];
+  if(/^https?:/.test(location.protocol)) return location.href.split("?")[0].split("#")[0];
   return "https://xiudengyouhe22-eng.github.io/limit-break-999/5-shachiku-gacha/";
 }
 

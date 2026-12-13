@@ -2087,13 +2087,12 @@ function shareText(){
   return lines.join("\n");
 }
 function gameUrl(){
-  if (/^https?:/.test(location.protocol)) return location.href.split("#")[0].split("?")[0];
+  if (/^https?:/.test(location.protocol)) return location.href.split("?")[0].split("#")[0].split("?")[0];
   return "https://xiudengyouhe22-eng.github.io/limit-break-999/18-okuribito-slot/";
 }
 function shareX(){
   try{ if(window.NC && NC.share) NC.share(); }catch(e){}
-  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText())
-        + "&url=" + encodeURIComponent(gameUrl());
+  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText());
   window.open(u, "_blank");
 }
 

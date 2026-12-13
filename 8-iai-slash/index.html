@@ -953,7 +953,7 @@ bindTap(document.getElementById("shareBtn"), function(){
   var avg = reacts.length ? reacts.reduce(function(a,b){return a+b;},0)/reacts.length : 0;
   var rank = rankOf(wins, lives, avg);
   var pct = speedPercentile(avg);
-  var url = /^https?:/.test(location.protocol) ? location.href.split("#")[0] : "";
+  var url = /^https?:/.test(location.protocol) ? location.href.split("?")[0].split("#")[0] : "";
   var pctTxt = pct==null ? "" : ("一般人平均0.25秒で上位" + (pct < 1 ? pct.toFixed(2) : pct.toFixed(1)) + "%");
   var text;
   if (window.ShareKit){
@@ -969,8 +969,7 @@ bindTap(document.getElementById("shareBtn"), function(){
   } else {
     text = "0.01秒の脳汁居合斬りで「"+rank+"」になった。全5戦 " + wins + "人斬り・平均反応 " + (avg/1000).toFixed(3) + "秒" + (pctTxt ? ("・"+pctTxt) : "") + "\n#0.01秒の居合斬り #脳汁ゲー案内所\n" + url + "\n\n";
   }
-  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text)
-        + (url ? "&url=" + encodeURIComponent(url) : "");
+  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
   window.open(u, "_blank");
 });
 document.getElementById("muteBtn").addEventListener("click", function(){

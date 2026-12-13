@@ -1161,12 +1161,11 @@ onTap($("#shareBtn"), function(){
   } else {
     txt = "宇宙を壊すサラリーマンで「"+rank.title+"」になった。"+speedTxt+"【"+rank.name+"】\n#サラリーマン宇宙壊す #脳汁ゲー案内所\n"+url+"\n\n";
   }
-  var u = "https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)
-        + (url?"&url="+encodeURIComponent(url):"");
+  var u = "https://twitter.com/intent/tweet?text="+encodeURIComponent(txt);
   window.open(u,"_blank");
 });
 function gameUrl(){
-  if (/^https?:/.test(location.protocol)) return location.href.split("#")[0];
+  if (/^https?:/.test(location.protocol)) return location.href.split("?")[0].split("#")[0];
   return "https://xiudengyouhe22-eng.github.io/salaryman-universe/";
 }
 

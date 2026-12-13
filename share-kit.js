@@ -346,7 +346,8 @@ window.ShareKit = (function () {
 
   function intent(textStr, url, hashtags) {
     var u = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(textStr);
-    if (url) u += '&url=' + encodeURIComponent(url);
+    /* 結果文にURLが入っていれば &url は足さない（同じリンクが2つ並ぶのを防ぐ） */
+    if (url && textStr.indexOf(url) === -1) u += '&url=' + encodeURIComponent(url);
     if (hashtags) u += '&hashtags=' + encodeURIComponent(hashtags);
     try { window.open(u, '_blank', 'noopener'); } catch (e) { location.href = u; }
   }

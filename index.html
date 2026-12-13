@@ -2784,7 +2784,7 @@ function showResult(){
 }
 
 function gameUrl(){
-  if (/^https?:/.test(location.protocol)) return location.href.split("#")[0];
+  if (/^https?:/.test(location.protocol)) return location.href.split("?")[0].split("#")[0];
   return CONFIG_GAME_URL;
 }
 

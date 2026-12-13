@@ -715,7 +715,7 @@ function endGame(){
 }
 
 function gameUrl(){
-  if (/^https?:/.test(location.protocol)) return location.href.split("#")[0];
+  if (/^https?:/.test(location.protocol)) return location.href.split("?")[0].split("#")[0];
   return "";
 }
 
@@ -1122,8 +1122,7 @@ bindTap(document.getElementById("shareBtn"), function(){
   } else {
     text = "脳汁スポスポ爆破で「"+rank+"」になった。25秒で " + fmt(score) + "点・最大 " + maxCombo + "コンボ\n#脳汁スポスポ爆破 #脳汁ゲー案内所\n" + url + "\n\n";
   }
-  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text)
-        + (url ? "&url=" + encodeURIComponent(url) : "");
+  var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
   window.open(u, "_blank");
 });
 document.getElementById("muteBtn").addEventListener("click", function(){
