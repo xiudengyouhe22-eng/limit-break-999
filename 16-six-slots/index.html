@@ -1449,7 +1449,7 @@ function onAllLanded(){
     S.combo++;
     sfxCombo(bc.maxT);
     if (bc.maxT >= 5 && bc.maxN >= 3){ flash("max"); fxRain(); fxKick(); }
-    else if (bc.maxN >= 5){ flash("max"); fxRain(); fxKick(); }
+    else if (bc.maxN >= 5 && bc.maxT >= 3){ flash("max"); fxRain(); fxKick(); }
     else if (bc.maxN >= 3){ flash(bc.maxT >= 4 ? "red" : "gold"); }
     showBanner(label + " +" + gained, bc.maxT >= 4 ? "kRed" : (bc.maxT >= 3 ? "kGold" : ""), "",
       bc.pts > gained ? ("役ボーナス計 +" + bc.pts) : "");
