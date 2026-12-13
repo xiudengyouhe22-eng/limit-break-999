@@ -1051,15 +1051,15 @@ function drawSpacedIn(g, text, x, y, sp){
 function shareText(){
   var url = gameUrl();
   var subs = [
-    "合計 " + yen(S.total) + "／睡眠 " + S.sleep.toFixed(1) + "h／幸福度 " + Math.round(S.happy) + "%",
-    "朝 " + (S.dateStr||"") + " ／ 8つの二択"
+    "睡眠 " + S.sleep.toFixed(1) + "h／幸福度 " + Math.round(S.happy) + "%／8つの二択",
+    "お買い上げ " + (S.dateStr || "")
   ];
   if(window.ShareKit){
     return ShareKit.text({
       game:"あなたの1日、レシートにします", quoteGame:true,
       title:S.title,
       big:yen(S.total), bigLabel:"合計",
-      tier:"", comment:S.titleSub,
+      tier:"", comment:S.titleSub + "。",
       subs:subs, tag:"あなたの1日レシート", url:url
     });
   }
