@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>六連スロット｜5つの章で、あなたの結末が決まる</title>
-<meta name="description" content="6つのスロットが一斉に回って、体力・知力・運・魅力・技術・胆力が決まる。各能力の上限は20。気に入ったリールを2本までキープしながら5つの章・全10回を進み、途中の選択で出目と補正が変わる。素点120にコンボボーナスが乗ってランクと結末が決まる。無料・登録不要。">
+<meta name="description" content="6つのスロットが一斉に回って、体力・知力・運・魅力・技術・胆力が決まる。各能力の上限は20。気に入ったリールを2本までキープしながら5つの章・全10回を進み、途中の選択で出目と補正が変わる。素点120に同じランクをそろえた役ボーナスが乗ってランクと結末が決まる。無料・登録不要。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="脳汁ゲー案内所">
 <meta property="og:title" content="六連スロット｜5つの章で、あなたの結末が決まる">
-<meta property="og:description" content="6つのリールで能力が決まる。上限20、6つの合計120点にコンボボーナス。5つの章・全10回、章中の選択で出目が変わる。">
+<meta property="og:description" content="6つのリールで能力が決まる。上限20、6つの合計120点に、同じランクをそろえた役ボーナス。5つの章・全10回、章中の選択で出目が変わる。">
 <meta property="og:url" content="https://xiudengyouhe22-eng.github.io/limit-break-999/16-six-slots/">
 <meta property="og:image" content="https://xiudengyouhe22-eng.github.io/limit-break-999/16-six-slots/ogp.png">
 <meta property="og:image:secure_url" content="https://xiudengyouhe22-eng.github.io/limit-break-999/16-six-slots/ogp.png">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="六連スロット｜5つの章で、あなたの結末が決まる">
-<meta name="twitter:description" content="6つのリールで能力が決まる。上限20、6つの合計120点にコンボボーナス。5つの章・全10回、章中の選択で出目が変わる。">
+<meta name="twitter:description" content="6つのリールで能力が決まる。上限20、6つの合計120点に、同じランクをそろえた役ボーナス。5つの章・全10回、章中の選択で出目が変わる。">
 <meta name="twitter:image" content="https://xiudengyouhe22-eng.github.io/limit-break-999/16-six-slots/ogp.png">
 <meta name="theme-color" content="#07030f">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -480,6 +480,7 @@
       6つのリールが一斉に回って、<br>
       <b>体力・知力・運・魅力・技術・胆力</b>が決まる。<br>
       各能力の上限は<b>20</b>、6つの合計は最大<b>120</b>。<br>
+      同じランク2つ以上で<b>役ボーナス</b>（20×3で <b>+52</b>）。<br>
       回すたびに、気に入ったリールを<br>
       <b>2本までキープ</b>（入れ替えOK）。<br>
       <b>5つの章・全10回</b>。途中の<b>選択</b>で出目が変わる。<br>
@@ -563,7 +564,7 @@ var TARGET_IDX = CELLS - 3;
 var SPIN_BASE = 1250;    /* ms, first reel */
 var SPIN_STAGGER = 150;  /* ms added per reel */
 var HASHTAG = "脳汁ゲー,六連スロット";
-var LS_BEST = "six-slots-v2-best";
+var LS_BEST = "six-slots-v3-best";   /* 配点を変えたので自己ベストは新規に */
 var LS_MUTE = "six-slots-v1-muted";
 
 var STATS = [
@@ -593,16 +594,21 @@ function tierOf(v){
   return 0;
 }
 
-/* ランク（素点120点満点） */
+/* ランク（素点120 ＋ 役ボーナス）
+   20が2つでB、3つでA、4つでS、5つでSS、6つでSSSが中心に来るように調整 */
 var RANKS = [
-  { r:"SSS", min:178 },
-  { r:"SS",  min:168 },
-  { r:"S",   min:156 },
-  { r:"A",   min:144 },
-  { r:"B",   min:130 },
-  { r:"C",   min:114 },
+  { r:"SSS", min:220 },
+  { r:"SS",  min:198 },
+  { r:"S",   min:174 },
+  { r:"A",   min:146 },
+  { r:"B",   min:124 },
+  { r:"C",   min:110 },
   { r:"D",   min:0   }
 ];
+
+/* 役ボーナス：最終盤面で同じランクが2つ以上そろったときの、1個ぶんの配点 */
+var COMBO_W = [4, 5, 7, 11, 17, 26];
+var COMBO_SUFFIX = { 2:"ペア", 3:"三連", 4:"四連", 5:"五連", 6:"六連" };
 
 var RANK_WORD = { SSS:"六連神", SS:"限界突破者", S:"ステータスモンスター", A:"才能の塊", B:"ふつうの逸材", C:"伸びしろ枠", D:"これからの原石" };
 var STAT_WORD = { "体力":"鉄壁", "知力":"冷徹", "運":"強運", "魅力":"傾国", "技術":"職人", "胆力":"度胸" };
@@ -1430,15 +1436,26 @@ function onAllLanded(){
   active = [];
   for (var i = 0; i < 6; i++) renderCard(i, false);
 
-  var cb = comboTally(spunThisRound);
-  if (cb.pts > 0 || cb.groups > 0){
-    S.bonus += cb.pts;
-    S.combo += cb.groups;
-    sfxCombo(cb.power);
-    if (cb.maxN >= 5) { flash("max"); fxRain(); fxKick(); }
-    else if (cb.maxN >= 3) { flash(cb.maxT >= 4 ? "red" : ""); }
-    showBanner(cb.label + " +" + cb.pts, cb.maxT >= 4 ? "kRed" : (cb.maxT >= 3 ? "kGold" : ""));
-    if (cb.maxN >= 3){ shake(2); }
+  /* 役は最終盤面で決まる。毎回盤面を評価し直し、増えたぶんを演出する。
+     キープした高値は盤面に残り続けるので、役もキープするほど残る。 */
+  var prevBonus = S.bonus;
+  var bc = boardCombo(S.values);
+  S.bonus = bc.pts;
+  var gained = bc.pts - prevBonus;
+
+  if (gained > 0){
+    var top = bc.list[0];
+    var label = top ? (TIERS[top.t].name + (COMBO_SUFFIX[top.n] || "連")) : "役";
+    S.combo++;
+    sfxCombo(bc.maxT);
+    if (bc.maxT >= 5 && bc.maxN >= 3){ flash("max"); fxRain(); fxKick(); }
+    else if (bc.maxN >= 5){ flash("max"); fxRain(); fxKick(); }
+    else if (bc.maxN >= 3){ flash(bc.maxT >= 4 ? "red" : "gold"); }
+    showBanner(label + " +" + gained, bc.maxT >= 4 ? "kRed" : (bc.maxT >= 3 ? "kGold" : ""), "",
+      bc.pts > gained ? ("役ボーナス計 +" + bc.pts) : "");
+    if (bc.maxN >= 3){ shake(2); }
+  } else if (gained <= -10){
+    toast("役が崩れた −" + (-gained));
   }
   updateMeters();
 
@@ -1452,35 +1469,29 @@ function onAllLanded(){
     } else {
       enterKeep();
     }
-  }, (cb.pts > 0 ? 780 : 520));
+  }, (gained > 0 ? 780 : 520));
 }
 
-function comboTally(indices){
-  var byTier = {}, byVal = {}, pts = 0, groups = 0, maxN = 0, maxT = 0, zoro = 0;
-  indices.forEach(function(i){
-    var v = S.values[i], t = tierOf(v);
-    (byTier[t] = byTier[t] || []).push(v);
-    (byVal[v] = byVal[v] || []).push(i);
-  });
+function boardCombo(vals){
+  /* 最終盤面の役：同じランクが2つ以上そろったら (n-1)×COMBO_W[tier] 点 */
+  var byTier = {}, pts = 0, groups = 0, maxN = 0, maxT = -1, list = [];
+  for (var i = 0; i < 6; i++){
+    if (!vals[i]) continue;
+    var t = tierOf(vals[i]);
+    (byTier[t] = byTier[t] || []).push(i);
+  }
   for (var k in byTier){
     if (!byTier.hasOwnProperty(k)) continue;
     var n = byTier[k].length;
-    if (n >= 2){
-      pts += (n - 1) * (2 + Number(k));
-      groups++;
-      if (n > maxN){ maxN = n; maxT = Number(k); }
-    }
+    if (n < 2) continue;
+    var add = (n - 1) * COMBO_W[Number(k)];
+    pts += add;
+    groups++;
+    list.push({ t:Number(k), n:n, add:add, idx:byTier[k] });
+    if (n > maxN){ maxN = n; maxT = Number(k); }
   }
-  for (var vk in byVal){
-    if (byVal.hasOwnProperty(vk) && byVal[vk].length >= 2) zoro++;
-  }
-  var label = "コンボ";
-  if (maxN >= 6) label = "六連コンボ";
-  else if (maxN >= 4) label = "四連コンボ";
-  else if (maxN >= 3) label = "三連コンボ";
-  else if (maxN >= 2) label = "ペアコンボ";
-  else if (zoro > 0) label = "ゾロ目";
-  return { pts: pts, groups: groups, maxN: maxN, maxT: maxT, zoro: zoro, label: label, power: maxN };
+  list.sort(function(a, b){ return (b.t - a.t) || (b.n - a.n); });
+  return { pts:pts, groups:groups, maxN:maxN, maxT:maxT, list:list };
 }
 
 /* =========================================================
@@ -1705,10 +1716,12 @@ function buildSummary(){
 
 function finishGame(){
   S.phase = "result";
+  var vals = S.values.slice();
+  var bcFinal = boardCombo(vals);
+  S.bonus = bcFinal.pts;
   var base = statTotal();
   var total = base + S.bonus;
   var rank = rankFor(total);
-  var vals = S.values.slice();
   var maxV = 0, maxI = 0, minI = 0;
   for (var i = 0; i < 6; i++){
     if (vals[i] > maxV){ maxV = vals[i]; maxI = i; }
@@ -1720,6 +1733,10 @@ function finishGame(){
   var ending = buildEnding(vals, base, rank);
   var title = STAT_WORD[STATS[maxI].jp] + "の" + RANK_WORD[rank];
 
+  var topC = bcFinal.list[0];
+  var topCombo = topC ? (TIERS[topC.t].name + (COMBO_SUFFIX[topC.n] || "連")) : "";
+  var topComboPts = topC ? topC.add : 0;
+
   if (total > S.best){
     S.best = total;
     try { localStorage.setItem(LS_BEST, String(total)); } catch(e){}
@@ -1729,6 +1746,7 @@ function finishGame(){
     total: total, base: base, rank: rank, title: title, ending: ending,
     values: vals, avg: Math.round(base / 6), max: maxV, maxI: maxI,
     combo: S.combo, bonus: S.bonus, maxCount: maxCount, best: S.best,
+    topCombo: topCombo, topComboPts: topComboPts,
     chapters: S.chapters.slice(), summary: buildSummary(), rounds: ROUNDS
   };
   S.shot = null;
@@ -1764,7 +1782,7 @@ function renderResultRadar(){
 function renderResult(){
   var R = S.result;
   $("#rTotal").textContent = "0";
-  $("#rDen").textContent = R.bonus > 0 ? ("素点" + R.base + " ＋ボーナス" + R.bonus) : "/120";
+  $("#rDen").textContent = R.bonus > 0 ? ("素点" + R.base + " ＋役ボーナス" + R.bonus) : "/120";
   if (R.bonus > 0) $("#rDen").title = "素点" + R.base + " / 120 ＋ コンボボーナス" + R.bonus;
   var rk = $("#rRank");
   rk.textContent = R.rank;
@@ -1775,8 +1793,9 @@ function renderResult(){
 
   var badges = [];
   if (R.maxCount > 0) badges.push("20 × " + R.maxCount);
+  if (R.topCombo) badges.push(R.topCombo);
   if (R.combo > 0) badges.push("コンボ " + R.combo + "回");
-  if (R.bonus > 0) badges.push("ボーナス +" + R.bonus);
+  if (R.bonus > 0) badges.push("役ボーナス +" + R.bonus);
   if (R.total >= S.best) badges.push("自己ベスト更新");
   $("#rBadges").innerHTML = badges.map(function(b, i){
     return '<span class="rbadge' + (i === 0 ? "" : " cool") + '">' + b + "</span>";
@@ -2053,7 +2072,7 @@ function buildCard(){
   g.fillStyle = tg; g.font = numFont(116, "900");
   g.fillText(String(R.total), 960, 296);
   g.fillStyle = "rgba(190,175,255,.6)"; g.font = numFont(24, "700");
-  g.fillText(R.bonus > 0 ? ("素点 " + R.base + " ＋ ボーナス " + R.bonus) : "/ 120", 960, 334);
+  g.fillText(R.bonus > 0 ? ("素点 " + R.base + " ＋ 役ボーナス " + R.bonus) : "/ 120", 960, 334);
 
   /* 称号 */
   g.textAlign = "center";
@@ -2079,7 +2098,7 @@ function buildCard(){
     ["平均", String(R.avg)],
     ["最高", String(R.max)],
     ["コンボ", R.combo + "回"],
-    ["ボーナス", "+" + R.bonus]
+    ["役ボーナス", "+" + R.bonus]
   ];
   var cw = 216, gap = 12, totalW = cells.length * cw + (cells.length - 1) * gap;
   var sx = (W - totalW) / 2, sy = 966, sh = 84;
@@ -2167,7 +2186,7 @@ function shareText(){
   var R = S.result;
   var lines = [];
   lines.push("六連スロット、5つの章・全10回を越えて合計 " + R.total + "（" + R.rank + "）");
-  if (R.bonus > 0) lines.push("素点 " + R.base + "/120 ＋ コンボボーナス " + R.bonus);
+  if (R.bonus > 0) lines.push("素点 " + R.base + "/120 ＋ 役ボーナス " + R.bonus + (R.topCombo ? "（" + R.topCombo + "）" : ""));
   lines.push("体力" + R.values[0] + " 知力" + R.values[1] + " 運" + R.values[2] + " 魅力" + R.values[3] + " 技術" + R.values[4] + " 胆力" + R.values[5]);
   lines.push("称号：「" + R.title + "」");
   lines.push("結末：「" + R.ending.t + "」");
@@ -2177,7 +2196,7 @@ function shareText(){
     .map(function(c){ return c.n + "「" + c.choice + "」"; });
   if (chTxt.length) lines.push("選択：" + chTxt.join(" / "));
   lines.push("");
-  lines.push("6つのリールで能力が決まる。上限20、合計120点。");
+  lines.push("6つのリールで能力が決まる。上限20、同じランクをそろえて役ボーナス。");
   return lines.join("\n");
 }
 function gameUrl(){
