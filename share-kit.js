@@ -192,7 +192,7 @@ window.ShareKit = (function () {
     var cl = o.comment ? wrap(g, o.comment, 880).slice(0, 2) : [];
 
     function contentH(rhh) {
-      return (o.tier ? 82 : 0) + tfs + 34
+      return (o.tier ? 82 : 0) + tfs + 44
         + (bigTxt ? (32 + bfs + 32) : 0)
         + (rfs ? (rfs + 26) : 0)
         + (rows.length ? (rows.length * rhh + 20 + 34) : 0)
