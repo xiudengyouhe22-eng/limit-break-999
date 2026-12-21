@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
 <title>8番鹿口 〜近鉄奈良・鹿の地下道〜｜3D一人称・異変探し</title>
-<meta name="description" content="近鉄奈良の地下道を一人称視点で歩く3D異変探し。左に座る鹿は奈良では通常。異変を見つけたら引き返し、8番出口を目指せ。全14種の異変。">
+<meta name="description" content="近鉄奈良の地下道を一人称視点で歩く3D異変探し。左に座る鹿は奈良では通常。異変を見つけたら引き返し、8番出口を目指せ。全13種の異変。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="8番鹿口 〜近鉄奈良・鹿の地下道〜">
 <meta property="og:title" content="8番鹿口 〜近鉄奈良・鹿の地下道〜">
-<meta property="og:description" content="地下道に鹿がいるのは、奈良では通常。異変を見つけたら引き返せ。全14種の異変を3D一人称視点で探すブラウザゲーム。">
+<meta property="og:description" content="地下道に鹿がいるのは、奈良では通常。異変を見つけたら引き返せ。全13種の異変を3D一人称視点で探すブラウザゲーム。">
 <meta property="og:url" content="https://xiudengyouhe22-eng.github.io/limit-break-999/20-nara-exit/">
 <meta property="og:image" content="https://xiudengyouhe22-eng.github.io/limit-break-999/20-nara-exit/ogp.png">
 <meta property="og:image:secure_url" content="https://xiudengyouhe22-eng.github.io/limit-break-999/20-nara-exit/ogp.png">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="8番鹿口 〜近鉄奈良・鹿の地下道〜">
-<meta name="twitter:description" content="地下道に鹿がいるのは、奈良では通常。異変を見つけたら引き返せ。全14種の異変を3D一人称視点で探すブラウザゲーム。">
+<meta name="twitter:description" content="地下道に鹿がいるのは、奈良では通常。異変を見つけたら引き返せ。全13種の異変を3D一人称視点で探すブラウザゲーム。">
 <meta name="twitter:image" content="https://xiudengyouhe22-eng.github.io/limit-break-999/20-nara-exit/ogp.png">
 <meta name="theme-color" content="#07090d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -36,8 +36,12 @@
   #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;background:#05060a;}
   #vignette{position:fixed;inset:0;pointer-events:none;z-index:5;
     background:
-      radial-gradient(ellipse 78% 72% at 50% 48%, rgba(0,0,0,0) 52%, rgba(0,0,0,.34) 82%, rgba(0,0,0,.62) 100%),
-      linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 80%, rgba(0,0,0,.46) 100%);}
+      radial-gradient(ellipse 76% 70% at 50% 47%, rgba(0,0,0,0) 46%, rgba(4,8,10,.36) 80%, rgba(2,5,7,.72) 100%),
+      linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 17%, rgba(0,0,0,0) 78%, rgba(0,0,0,.52) 100%);}
+  #grain{position:fixed;inset:-40%;pointer-events:none;z-index:6;opacity:.085;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation:grain .55s steps(3) infinite;}
+  @keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-1.4%,.9%)}66%{transform:translate(1.1%,-1.2%)}100%{transform:translate(0,0)}}
   #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:70;transition:opacity .5s;}
   #flash.on{opacity:1;transition:opacity .05s;}
 
@@ -206,6 +210,7 @@
 <body>
 <canvas id="gl"></canvas>
 <div id="vignette"></div>
+<div id="grain"></div>
 
 <!-- HUD (in-game, minimal) -->
 <div id="hud">
@@ -228,6 +233,8 @@
   <div class="rulecard">
     <p class="lead"><span class="deer">🦌</span> 左の手すり下に<b>鹿が1頭</b>座って<br>こちらを見ている。<br>それは<b>奈良では通常</b>です。<br>安心して奥へ進もう。</p>
     <div class="hr"></div>
+    <p class="sub">近づくと鹿がペコッと<b>お辞儀</b>をしてくることも。<br>それも<b>奈良では通常</b>です。</p>
+    <div class="hr"></div>
     <p class="sub"><b>異変</b>に気づいたら、入口まで<b>引き返す</b>。<br>見逃して奥へ進むと、<b>0番出口</b>へ逆戻り。</p>
     <div class="hr"></div>
     <div class="ctl">
@@ -238,7 +245,7 @@
   <div class="titlebtns">
     <button class="btn" id="startBtn">▶ 地下道へ入る</button>
     <div class="row">
-      <button class="btn ghost" id="dexBtn">📖 異変図鑑 <span id="dexCount">0/14</span></button>
+      <button class="btn ghost" id="dexBtn">📖 異変図鑑 <span id="dexCount">0/13</span></button>
       <button class="btn ghost" id="muteBtn2">🔊 音 ON</button>
     </div>
     <div class="foundline" id="bestLine"></div>
@@ -255,7 +262,7 @@
     <div class="rr"><span>到達出口</span><b id="rReach">8番出口</b></div>
     <div class="rr"><span>やり直し回数</span><b id="rMiss">0回</b></div>
     <div class="rr"><span>クリアタイム</span><b id="rTime">0:00</b></div>
-    <div class="rr"><span>発見した異変</span><b id="rFound">0 / 14</b></div>
+    <div class="rr"><span>発見した異変</span><b id="rFound">0 / 13</b></div>
   </div>
   <canvas id="rCard" width="1080" height="1350"></canvas>
   <div class="r-btns" id="shareKit"></div>
@@ -289,7 +296,7 @@
 <!-- Dex -->
 <div id="dexModal">
   <div class="dex-head">
-    <h2><small>ANOMALY COLLECTION</small>異変図鑑 <span id="dexCount2">0 / 14</span></h2>
+    <h2><small>ANOMALY COLLECTION</small>異変図鑑 <span id="dexCount2">0 / 13</span></h2>
     <button id="dexClose">閉じる</button>
   </div>
   <div class="dex-grid" id="dexGrid"></div>
@@ -316,12 +323,11 @@ var ANOMS = [
   { id:'deer_triple',      name:'鹿が3頭に増えている',         desc:'1頭のはずの鹿が、いつの間にか3頭に増えている。', easy:true },
   { id:'deer_giant',       name:'鹿が巨大化している',         desc:'鹿が天井に届くほど巨大化して、こちらを見下ろしている。', easy:true },
   { id:'deer_chase',       name:'鹿が追いかけてくる',         desc:'鹿が二足歩行で、ゆっくりこちらへ歩いてくる。捕まる前に引き返せ！', easy:false },
-  { id:'deer_bow',         name:'鹿が礼儀正しい',             desc:'近づくと、鹿が座ったまま深々とお辞儀を連発してくる。', easy:false },
   { id:'deer_senbei_stack',name:'鹿せんべいを抱えている',     desc:'鹿が前足で、鹿せんべいの束を抱えている。', easy:true },
   { id:'swap_daibutsu',    name:'鹿の代わりに大仏',           desc:'鹿がいるはずの場所に、大仏のミニチュアが座っている。', easy:true },
   { id:'swap_sentokun',    name:'鹿の代わりにせんとくん風',   desc:'鹿の代わりに、人間の顔をしたせんとくん風の何かが座っている。', easy:true },
   { id:'braille_senbei',   name:'点字ブロックが鹿せんべい',   desc:'足元の黄色い点字ブロックが、すべて鹿せんべいに変わっている。', easy:true },
-  { id:'poster_human',     name:'ポスターが「人間ニ注意」',   desc:'奥の「鹿に注意」のポスターが「人間ニ注意」に変わっている。', easy:false },
+  { id:'poster_human',     name:'ポスターが「人間ニ注意」',   desc:'途中の壁の「鹿に注意」のポスターが「人間ニ注意」に変わっている。', easy:false },
   { id:'lights_warp',      name:'蛍光灯が点滅して鹿がワープ', desc:'照明が激しく点滅し、消えるたびに鹿が目の前までワープしてくる。', easy:false },
   { id:'sound_eerie',      name:'鹿の鳴き声と寺の鐘が響く',   desc:'見た目は通常。でも、どこからともなく鹿の鳴き声と寺の鐘が響いている。', easy:false }
 ];
@@ -339,6 +345,7 @@ var STORE_FOUND = 'nara8-found-v1', STORE_BEST = 'nara8-best-v1', STORE_MUTE = '
    ========================================================= */
 var found = {};
 try { found = JSON.parse(localStorage.getItem(STORE_FOUND) || '{}') || {}; } catch(e){ found = {}; }
+for (var fk in found){ if (!ANOM_BY_ID[fk]) delete found[fk]; } // 廃止した異変（お辞儀）は図鑑から除外
 var best = null;
 try { best = JSON.parse(localStorage.getItem(STORE_BEST) || 'null'); } catch(e){ best = null; }
 var muted = false;
@@ -487,102 +494,210 @@ function rnd(seed){ var s = seed || 1; return function(){ s = (s * 16807) % 2147
 
 function tileWallCanvas(){
   var c = makeCanvas(512,512), g = c.getContext('2d'), R = rnd(1234);
-  g.fillStyle = '#b9b4a6'; g.fillRect(0,0,512,512);
+  g.fillStyle = '#8d8c84'; g.fillRect(0,0,512,512); // grout
   var cols = 4, rows = 6, tw = 512/cols, th = 512/rows;
   for (var y=0;y<rows;y++) for (var x=0;x<cols;x++){
-    var v = 232 + Math.floor(R()*13 - 6);
-    g.fillStyle = 'rgb(' + v + ',' + (v-2) + ',' + (v-11) + ')';
-    g.fillRect(x*tw+1.5, y*th+1.5, tw-3, th-3);
-    // subtle vertical streak
-    var sg = g.createLinearGradient(x*tw, 0, x*tw+tw, 0);
-    sg.addColorStop(0,'rgba(120,112,96,.10)'); sg.addColorStop(.25,'rgba(255,255,255,.10)'); sg.addColorStop(.75,'rgba(255,255,255,.03)'); sg.addColorStop(1,'rgba(110,104,90,.13)');
-    g.fillStyle = sg; g.fillRect(x*tw+1.5, y*th+1.5, tw-3, th-3);
+    var v = 212 + Math.floor(R()*24 - 11);
+    if (R() < 0.12) v -= 10 + Math.floor(R()*16);       // くすんだタイル
+    if (R() < 0.08) v += 10;                           // 白すぎる交換タイル
+    g.fillStyle = 'rgb(' + v + ',' + (v-1) + ',' + (v-9) + ')';
+    g.fillRect(x*tw+1.4, y*th+1.4, tw-2.8, th-2.8);
+    var sg = g.createLinearGradient(x*tw, y*th, x*tw+tw, y*th+th);
+    sg.addColorStop(0,'rgba(255,255,250,.13)'); sg.addColorStop(.45,'rgba(255,255,250,.02)'); sg.addColorStop(1,'rgba(40,44,46,.12)');
+    g.fillStyle = sg; g.fillRect(x*tw+1.4, y*th+1.4, tw-2.8, th-2.8);
+    g.strokeStyle = 'rgba(255,255,250,.09)'; g.lineWidth = 1; g.strokeRect(x*tw+2.4, y*th+2.4, tw-4.8, th-4.8);
   }
-  // grime specks & drips
-  for (var i=0;i<260;i++){
-    g.fillStyle = 'rgba(' + (R()>0.5?'80,74,60':'255,252,240') + ',' + (0.03+R()*0.06) + ')';
-    var ww = 2+R()*22, hh = 2+R()*12;
-    g.fillRect(R()*512, R()*512, ww, hh);
+  // 目地の汚れ・欠け
+  for (var gg=0; gg<80; gg++){
+    if (R()<0.5){
+      var gx = Math.floor(R()*cols)*tw, gy = R()*512, gh = 10+R()*46;
+      g.fillStyle = 'rgba(50,50,44,'+(0.08+R()*0.2)+')'; g.fillRect(gx-1.2, gy, 2.6, gh);
+    } else {
+      var gy2 = Math.floor(R()*rows)*th, gx2 = R()*512, gw = 10+R()*46;
+      g.fillStyle = 'rgba(50,50,44,'+(0.08+R()*0.2)+')'; g.fillRect(gx2, gy2-1.2, gw, 2.6);
+    }
   }
-  for (var d=0;d<16;d++){
-    var dx = R()*512, dy = R()*300, dl = 40+R()*180;
+  // 釉薬の細かな粒・汚れ
+  for (var i=0;i<2000;i++){
+    g.fillStyle = 'rgba(' + (R()>0.45?'70,68,58':'250,250,242') + ',' + (0.02+R()*0.055) + ')';
+    g.fillRect(R()*512, R()*512, 1+R()*5, 1+R()*4);
+  }
+  // 上から流れる水染み
+  for (var d=0;d<24;d++){
+    var dx = R()*512, dy = R()*220, dl = 70+R()*280;
     var dg = g.createLinearGradient(dx,dy,dx,dy+dl);
-    dg.addColorStop(0,'rgba(96,86,66,.16)'); dg.addColorStop(1,'rgba(96,86,66,0)');
-    g.fillStyle = dg; g.fillRect(dx, dy, 2+R()*5, dl);
+    dg.addColorStop(0,'rgba(74,80,72,0)'); dg.addColorStop(0.22,'rgba(74,80,72,.13)'); dg.addColorStop(1,'rgba(74,80,72,0)');
+    g.fillStyle = dg; g.fillRect(dx, dy, 1.5+R()*5.5, dl);
   }
-  // bottom grime band
-  var bg = g.createLinearGradient(0,380,0,512); bg.addColorStop(0,'rgba(70,64,52,0)'); bg.addColorStop(1,'rgba(70,64,52,.26)');
-  g.fillStyle = bg; g.fillRect(0,380,512,132);
+  // カビ・水垢の広がり
+  for (var m2=0;m2<16;m2++){
+    var mx=R()*512, my=R()*512, mr=14+R()*42;
+    var mg=g.createRadialGradient(mx,my,0,mx,my,mr);
+    mg.addColorStop(0,'rgba(60,66,56,'+(0.07+R()*0.11)+')'); mg.addColorStop(1,'rgba(60,66,56,0)');
+    g.fillStyle=mg; g.beginPath(); g.arc(mx,my,mr,0,Math.PI*2); g.fill();
+  }
   return c;
 }
 function floorCanvas(){
   var c = makeCanvas(512,512), g = c.getContext('2d'), R = rnd(777);
-  g.fillStyle = '#8f8d85'; g.fillRect(0,0,512,512);
+  g.fillStyle = '#66655f'; g.fillRect(0,0,512,512);
   var n = 2, s = 512/n;
   for (var y=0;y<n;y++) for (var x=0;x<n;x++){
-    var v = 158 + Math.floor(R()*16 - 8);
-    g.fillStyle = 'rgb(' + v + ',' + (v-1) + ',' + (v-8) + ')';
+    var v = 140 + Math.floor(R()*24 - 10);
+    if (R() < 0.15) v -= 8 + Math.floor(R()*12);
+    g.fillStyle = 'rgb(' + v + ',' + v + ',' + (v-5) + ')';
     g.fillRect(x*s+3, y*s+3, s-6, s-6);
     var sg = g.createLinearGradient(x*s, y*s, x*s+s, y*s+s);
-    sg.addColorStop(0,'rgba(255,255,255,.10)'); sg.addColorStop(.5,'rgba(255,255,255,0)'); sg.addColorStop(1,'rgba(0,0,0,.10)');
+    sg.addColorStop(0,'rgba(255,255,255,.09)'); sg.addColorStop(.5,'rgba(255,255,255,0)'); sg.addColorStop(1,'rgba(0,0,0,.12)');
     g.fillStyle = sg; g.fillRect(x*s+3, y*s+3, s-6, s-6);
-    // small dot pattern (nonslip tiles)
-    g.fillStyle = 'rgba(80,78,70,.16)';
-    for (var dy=18;dy<s-10;dy+=24) for (var dx=18;dx<s-10;dx+=24) g.fillRect(x*s+dx, y*s+dy, 4, 4);
+    // 滑り止めの細かい凸粒
+    for (var dy=14;dy<s-8;dy+=18) for (var dx=14;dx<s-8;dx+=18){
+      g.fillStyle = 'rgba(70,70,64,'+(0.13+R()*0.10)+')';
+      g.fillRect(x*s+dx, y*s+dy, 4, 4);
+      g.fillStyle = 'rgba(230,230,224,.10)';
+      g.fillRect(x*s+dx+1, y*s+dy+1, 2, 2);
+    }
   }
-  for (var i=0;i<220;i++){
-    g.fillStyle = 'rgba(' + (R()>0.5?'60,58,52':'230,228,220') + ',' + (0.04+R()*0.07) + ')';
-    g.fillRect(R()*512, R()*512, 3+R()*26, 2+R()*8);
+  // 擦れ・靴跡・汚れ
+  for (var i=0;i<340;i++){
+    g.fillStyle = 'rgba(' + (R()>0.45?'50,50,46':'225,224,216') + ',' + (0.035+R()*0.075) + ')';
+    g.fillRect(R()*512, R()*512, 3+R()*34, 2+R()*9);
   }
+  for (var k=0;k<26;k++){
+    var kx=R()*512, ky=R()*512, kr=18+R()*54;
+    var kg=g.createRadialGradient(kx,ky,0,kx,ky,kr);
+    kg.addColorStop(0,'rgba(48,48,44,'+(0.06+R()*0.10)+')'); kg.addColorStop(1,'rgba(48,48,44,0)');
+    g.fillStyle=kg; g.beginPath(); g.arc(kx,ky,kr,0,Math.PI*2); g.fill();
+  }
+  // 目地の黒ずみ
+  g.strokeStyle = 'rgba(40,40,36,.28)'; g.lineWidth = 2.5;
+  g.beginPath(); g.moveTo(0,256); g.lineTo(512,256); g.moveTo(256,0); g.lineTo(256,512); g.stroke();
   return c;
 }
 function ceilingCanvas(){
   var c = makeCanvas(512,512), g = c.getContext('2d'), R = rnd(4455);
-  g.fillStyle = '#b9b8b0'; g.fillRect(0,0,512,512);
+  g.fillStyle = '#b3b5ae'; g.fillRect(0,0,512,512);
+  // コンクリートの雲状ムラ
+  for (var cl=0;cl<26;cl++){
+    var cx=R()*512, cy=R()*512, cr=40+R()*90;
+    var cg=g.createRadialGradient(cx,cy,0,cx,cy,cr);
+    var dark = R()<0.55;
+    cg.addColorStop(0, dark ? 'rgba(84,88,82,'+(0.035+R()*0.055)+')' : 'rgba(232,234,226,'+(0.05+R()*0.07)+')');
+    cg.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=cg; g.beginPath(); g.arc(cx,cy,cr,0,Math.PI*2); g.fill();
+  }
   for (var i=0;i<2600;i++){
-    g.fillStyle = 'rgba(' + (R()>0.5?'120,118,108':'232,232,224') + ',' + (0.015+R()*0.035) + ')';
+    g.fillStyle = 'rgba(' + (R()>0.5?'110,110,100':'226,228,220') + ',' + (0.015+R()*0.035) + ')';
     var r = 1+R()*5;
     g.beginPath(); g.arc(R()*512, R()*512, r, 0, Math.PI*2); g.fill();
   }
-  // panel joints
-  g.strokeStyle = 'rgba(96,94,86,.22)'; g.lineWidth = 2;
+  // パネル目地
+  g.strokeStyle = 'rgba(70,72,66,.34)'; g.lineWidth = 2.5;
   g.beginPath(); g.moveTo(0,256); g.lineTo(512,256); g.moveTo(256,0); g.lineTo(256,512); g.stroke();
-  // faint water stains
-  for (var s2=0;s2<6;s2++){
-    var x = R()*512, y = R()*512, l = 70+R()*150;
-    var dg = g.createLinearGradient(x,y,x+l,y+16);
-    dg.addColorStop(0,'rgba(96,88,70,.11)'); dg.addColorStop(1,'rgba(96,88,70,0)');
-    g.fillStyle = dg; g.fillRect(x,y,l,8+R()*14);
+  g.strokeStyle = 'rgba(230,232,224,.10)'; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(0,259); g.lineTo(512,259); g.moveTo(259,0); g.lineTo(259,512); g.stroke();
+  // 雨漏りの輪ジミ
+  for (var s2=0;s2<5;s2++){
+    var x = R()*512, y = R()*512, rr = 22+R()*40;
+    g.strokeStyle = 'rgba(96,90,74,'+(0.045+R()*0.045)+')'; g.lineWidth = 1.5+R()*2;
+    g.beginPath(); g.ellipse(x, y, rr, rr*0.55, R()*3, 0, Math.PI*2); g.stroke();
+  }
+  for (var s3=0;s3<6;s3++){
+    var x3 = R()*512, y3 = R()*512, l = 70+R()*150;
+    var dg = g.createLinearGradient(x3,y3,x3+l,y3+16);
+    dg.addColorStop(0,'rgba(86,80,64,.13)'); dg.addColorStop(1,'rgba(86,80,64,0)');
+    g.fillStyle = dg; g.fillRect(x3,y3,l,8+R()*14);
   }
   return c;
 }
 function tactileCanvas(){
-  var c = makeCanvas(128,128), g = c.getContext('2d');
-  g.fillStyle = '#a8801c'; g.fillRect(0,0,128,128);
-  g.fillStyle = '#c79f2a'; g.fillRect(3,3,122,122);
+  var c = makeCanvas(128,128), g = c.getContext('2d'), R = rnd(2468);
+  g.fillStyle = '#8a6c1e'; g.fillRect(0,0,128,128);
+  g.fillStyle = '#a8842a'; g.fillRect(2,2,124,124);
+  // 鈍い樹脂の光沢ムラ
+  var lg = g.createLinearGradient(0,0,128,0);
+  lg.addColorStop(0,'rgba(255,236,170,.16)'); lg.addColorStop(.5,'rgba(255,236,170,0)'); lg.addColorStop(1,'rgba(40,30,8,.16)');
+  g.fillStyle = lg; g.fillRect(2,2,124,124);
   // raised bars (guidance blocks)
   for (var i=0;i<4;i++){
     var x = 14 + i*27;
-    g.fillStyle = '#96700f'; g.fillRect(x, 12, 18, 104);
-    g.fillStyle = '#d4ac34'; g.fillRect(x+2, 14, 14, 100);
+    g.fillStyle = '#7c6017'; g.fillRect(x-1, 12, 20, 106);
+    g.fillStyle = '#b28e30'; g.fillRect(x+1, 13, 16, 103);
+    g.fillStyle = 'rgba(255,238,176,.28)'; g.fillRect(x+1, 13, 3, 103);
+    g.fillStyle = 'rgba(60,44,10,.30)'; g.fillRect(x+15, 14, 3, 101);
   }
-  g.fillStyle = 'rgba(60,42,4,.18)';
-  for (var k=0;k<40;k++) g.fillRect(Math.random()*128, Math.random()*128, 2, 2);
+  // 汚れ・擦れ
+  for (var k=0;k<90;k++){
+    g.fillStyle = 'rgba(' + (R()>0.5?'58,44,14':'226,208,150') + ',' + (0.05+R()*0.12) + ')';
+    g.fillRect(R()*128, R()*128, 2+R()*14, 1+R()*5);
+  }
+  for (var m=0;m<8;m++){
+    var mx=R()*128, my=R()*128, mr=8+R()*20;
+    var mg=g.createRadialGradient(mx,my,0,mx,my,mr);
+    mg.addColorStop(0,'rgba(52,40,14,.16)'); mg.addColorStop(1,'rgba(52,40,14,0)');
+    g.fillStyle=mg; g.beginPath(); g.arc(mx,my,mr,0,Math.PI*2); g.fill();
+  }
   return c;
 }
 function furCanvas(){
   var c = makeCanvas(256,256), g = c.getContext('2d'), R = rnd(99);
-  g.fillStyle = '#7d5b3d'; g.fillRect(0,0,256,256);
-  for (var i=0;i<1400;i++){
-    var v = R();
-    g.fillStyle = v>0.5 ? 'rgba(156,116,78,'+(0.05+R()*0.14)+')' : 'rgba(52,34,20,'+(0.05+R()*0.16)+')';
-    g.fillRect(R()*256, R()*256, 1+R()*5, 2+R()*9);
+  g.fillStyle = '#8c6d4d'; g.fillRect(0,0,256,256);
+  // 背筋（u=0.5,1.5 → x=128, 0/256 付近）をやや濃く
+  var dg = g.createLinearGradient(0,0,256,0);
+  dg.addColorStop(0,'rgba(58,40,24,.34)'); dg.addColorStop(0.16,'rgba(58,40,24,0)');
+  dg.addColorStop(0.34,'rgba(58,40,24,0)'); dg.addColorStop(0.5,'rgba(52,36,22,.40)');
+  dg.addColorStop(0.66,'rgba(58,40,24,0)'); dg.addColorStop(0.84,'rgba(58,40,24,0)'); dg.addColorStop(1,'rgba(58,40,24,.34)');
+  g.fillStyle = dg; g.fillRect(0,0,256,256);
+  // 細かい毛並み（縦方向のストローク）
+  for (var i=0;i<6200;i++){
+    var v = R(), len = 5 + R()*12, x = R()*256, y = R()*256;
+    g.strokeStyle = v>0.5 ? 'rgba(196,166,124,'+(0.05+R()*0.13)+')' : 'rgba(44,30,18,'+(0.05+R()*0.14)+')';
+    g.lineWidth = 0.8 + R()*0.9;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + (R()-0.5)*2.2, y + len); g.stroke();
   }
-  // white sika spots on back
-  for (var s=0;s<22;s++){
-    g.fillStyle = 'rgba(236,222,196,'+(0.22+R()*0.22)+')';
-    g.beginPath(); g.ellipse(40+R()*176, 30+R()*110, 2+R()*3, 3+R()*4, 0, 0, Math.PI*2); g.fill();
+  // 白い鹿の斑点（背中寄りに自然に散らす）
+  for (var s=0;s<34;s++){
+    var sx = (R()<0.62) ? (96 + R()*64) : R()*256;
+    if (R()<0.4) sx = (sx + 128) % 256;
+    var sy = R()*256, rx = 2.2+R()*3.6, ry = 3+R()*4.6;
+    var sg = g.createRadialGradient(sx,sy,0,sx,sy,rx*1.6);
+    sg.addColorStop(0,'rgba(238,226,200,'+(0.42+R()*0.30)+')'); sg.addColorStop(0.55,'rgba(232,218,190,'+(0.20+R()*0.14)+')'); sg.addColorStop(1,'rgba(232,218,190,0)');
+    g.fillStyle = sg; g.beginPath(); g.ellipse(sx, sy, rx*1.5, ry*1.4, 0, 0, Math.PI*2); g.fill();
   }
+  return c;
+}
+function shadowCanvas(){
+  var c = makeCanvas(128,128), g = c.getContext('2d');
+  var gr = g.createRadialGradient(64,64,4,64,64,62);
+  gr.addColorStop(0,'rgba(0,0,0,0.72)'); gr.addColorStop(0.45,'rgba(0,0,0,0.42)'); gr.addColorStop(0.8,'rgba(0,0,0,0.12)'); gr.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0,0,128,128);
+  return c;
+}
+function aoStripCanvas(top){
+  // 壁の下端（または上端）に沿う汚れグラデーション
+  var c = makeCanvas(8, 128), g = c.getContext('2d');
+  var gr = g.createLinearGradient(0,0,0,128);
+  if (!top){
+    gr.addColorStop(0,'rgba(16,18,15,0)'); gr.addColorStop(0.5,'rgba(18,20,16,0.14)'); gr.addColorStop(0.82,'rgba(16,18,14,0.40)'); gr.addColorStop(1,'rgba(14,16,12,0.68)');
+  } else {
+    gr.addColorStop(0,'rgba(12,14,14,0.26)'); gr.addColorStop(0.35,'rgba(14,16,15,0.09)'); gr.addColorStop(1,'rgba(14,16,15,0)');
+  }
+  g.fillStyle = gr; g.fillRect(0,0,8,128);
+  return c;
+}
+function aoFloorStripCanvas(){
+  // 床の壁際の汚れ（左端が壁側）
+  var c = makeCanvas(128, 8), g = c.getContext('2d');
+  var gr = g.createLinearGradient(0,0,128,0);
+  gr.addColorStop(0,'rgba(18,20,18,0.50)'); gr.addColorStop(0.3,'rgba(18,20,18,0.22)'); gr.addColorStop(1,'rgba(18,20,18,0)');
+  g.fillStyle = gr; g.fillRect(0,0,128,8);
+  return c;
+}
+function glowWhiteCanvas(){
+  var c = makeCanvas(128,64), g = c.getContext('2d');
+  var gr = g.createRadialGradient(64,32,2,64,32,62);
+  gr.addColorStop(0,'rgba(236,247,255,0.92)'); gr.addColorStop(0.35,'rgba(200,228,250,0.34)'); gr.addColorStop(1,'rgba(180,215,245,0)');
+  g.fillStyle = gr; g.beginPath(); g.ellipse(64,32,62,30,0,0,Math.PI*2); g.fill();
   return c;
 }
 function glowCanvas(color){
@@ -626,6 +741,7 @@ function drawNumberSign(g, n, exitMode){
 }
 function drawPosterDeer(g, human){
   var W2=256, H2=352;
+  g.setTransform(2,0,0,2,0,0); // 512x704 canvas に等倍座標で描く
   if (!human){
     g.fillStyle = '#f4e6b8'; g.fillRect(0,0,W2,H2);
     g.strokeStyle = '#c92f1e'; g.lineWidth = 10; g.strokeRect(5,5,W2-10,H2-10);
@@ -668,6 +784,7 @@ function drawPosterDeer(g, human){
 }
 function drawPosterSenbei(g){
   var W2=256, H2=352;
+  g.setTransform(2,0,0,2,0,0);
   g.fillStyle = '#f2eee2'; g.fillRect(0,0,W2,H2);
   g.strokeStyle = '#2f5d8a'; g.lineWidth = 9; g.strokeRect(5,5,W2-10,H2-10);
   g.fillStyle = '#c9862e'; g.beginPath(); g.ellipse(128,170,66,58,0,0,Math.PI*2); g.fill();
@@ -702,102 +819,230 @@ function exitSignCanvas(){
    Three.js scene
    ========================================================= */
 var canvas = $('#gl');
+var OG_MODE = /[?&]og=1/.test(location.search);
 var renderer, scene, camera;
 var SP = {}; // scene parts
 var animT = 0;
 
-function makeFurMats(){
-  var tc = furCanvas(), g = tc.getContext('2d');
-  // plain fur canvas (no spots) for neck/head/legs
-  var pc = makeCanvas(256,256), pg = pc.getContext('2d');
-  pg.drawImage(tc, 0, 0);
-  pg.fillStyle = '#7d5b3d'; pg.fillRect(0,0,256,256);
-  var R = rnd(31);
-  for (var i=0;i<1400;i++){
-    var v = R();
-    pg.fillStyle = v>0.5 ? 'rgba(150,112,76,'+(0.05+R()*0.14)+')' : 'rgba(52,34,20,'+(0.05+R()*0.16)+')';
-    pg.fillRect(R()*256, R()*256, 1+R()*4, 2+R()*8);
+/* ---- lofted geometry (rings along Z, elliptical cross-sections) ---- */
+function loftGeometry(sections, radial, gradColors){
+  var N = radial || 16, M = sections.length;
+  var pos = [], uv = [], col = [], idx = [];
+  for (var i=0;i<M;i++){
+    var s = sections[i];
+    for (var j=0;j<N;j++){
+      var a = j/N * Math.PI*2, ca = Math.cos(a), sa = Math.sin(a);
+      pos.push((s.x || 0) + ca*s.a, s.y + sa*s.b, s.z);
+      uv.push(j/N*2, i/(M-1));
+      if (gradColors){
+        // 背上は濃く、腹側は淡く（頂点カラーでグラデーション）
+        var t = 0.58 + 0.42 * (1 - (sa*0.5 + 0.5));
+        var warm = 0.94 + 0.06 * (1 - (sa*0.5 + 0.5));
+        col.push(t*warm, t*0.98, t*0.92);
+      }
+    }
   }
+  for (var i2=0;i2<M-1;i2++){
+    for (var j2=0;j2<N;j2++){
+      var a0 = i2*N + j2, a1 = i2*N + (j2+1)%N, b0 = (i2+1)*N + j2, b1 = (i2+1)*N + (j2+1)%N;
+      idx.push(a0, a1, b0, a1, b1, b0);
+    }
+  }
+  var geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  if (gradColors) geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function furCanvasPlain(){
+  var c = makeCanvas(256,256), g = c.getContext('2d'), R = rnd(77);
+  g.fillStyle = '#8e7052'; g.fillRect(0,0,256,256);
+  for (var i=0;i<5200;i++){
+    var v = R(), len = 5 + R()*12, x = R()*256, y = R()*256;
+    g.strokeStyle = v>0.5 ? 'rgba(190,158,120,'+(0.05+R()*0.12)+')' : 'rgba(48,32,18,'+(0.05+R()*0.13)+')';
+    g.lineWidth = 0.8 + R()*0.9;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + (R()-0.5)*2, y + len); g.stroke();
+  }
+  return c;
+}
+
+function makeFurMats(){
+  var tc = furCanvas();
+  var pc = furCanvasPlain();
   var tex = ctex(tc, 1, 1);
   var plain = ctex(pc, 1, 1);
-  var furSpot = new THREE.MeshStandardMaterial({ map: tex, color: 0xffffff, roughness: 0.94, metalness: 0.0 });
-  var fur = new THREE.MeshStandardMaterial({ map: plain, color: 0xffffff, roughness: 0.94, metalness: 0.0 });
-  var belly = new THREE.MeshStandardMaterial({ color: 0xd9c8ab, roughness: 0.95 });
-  var hoof = new THREE.MeshStandardMaterial({ color: 0x231a13, roughness: 0.7 });
-  var nose = new THREE.MeshStandardMaterial({ color: 0x17120f, roughness: 0.35 });
-  var eye = new THREE.MeshStandardMaterial({ color: 0x0c0907, roughness: 0.12, metalness: 0.2 });
+  var furSpot = new THREE.MeshStandardMaterial({ map: tex, color: 0xffffff, roughness: 0.96, metalness: 0.0 });
+  var hideSpot = new THREE.MeshStandardMaterial({ map: tex, color: 0xffffff, roughness: 0.96, metalness: 0.0, vertexColors: true });
+  var fur = new THREE.MeshStandardMaterial({ map: plain, color: 0xffffff, roughness: 0.95, metalness: 0.0 });
+  var belly = new THREE.MeshStandardMaterial({ color: 0xd6c7ab, roughness: 0.96 });
+  var hoof = new THREE.MeshStandardMaterial({ color: 0x1a1410, roughness: 0.45, metalness: 0.05 });
+  var nose = new THREE.MeshStandardMaterial({ color: 0x17130f, roughness: 0.28, metalness: 0.05 });
+  var eye = new THREE.MeshStandardMaterial({ color: 0x090705, roughness: 0.06, metalness: 0.15 });
   var eyeRed = new THREE.MeshStandardMaterial({ color: 0xff2a12, emissive: 0xff1a08, emissiveIntensity: 2.4, roughness: 0.2 });
-  var antler = new THREE.MeshStandardMaterial({ color: 0x9a8868, roughness: 0.72 });
-  return { fur: fur, furSpot: furSpot, belly: belly, hoof: hoof, nose: nose, eye: eye, eyeRed: eyeRed, antler: antler };
+  var antler = new THREE.MeshStandardMaterial({ color: 0x62533e, roughness: 0.88, metalness: 0.02 });
+  var socket = new THREE.MeshStandardMaterial({ color: 0x3a2b1c, roughness: 0.88 });
+  var earIn = new THREE.MeshStandardMaterial({ color: 0x775d4d, roughness: 0.92 });
+  var shadowTex = new THREE.CanvasTexture(shadowCanvas());
+  var shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, color: 0x000000, opacity: 0.9 });
+  return { fur: fur, furSpot: furSpot, hideSpot: hideSpot, belly: belly, hoof: hoof, nose: nose, eye: eye, eyeRed: eyeRed, antler: antler, socket: socket, earIn: earIn, shadowMat: shadowMat };
 }
 
 function bone(a, b, r1, r2, material){
   var va = new THREE.Vector3(a[0],a[1],a[2]), vb = new THREE.Vector3(b[0],b[1],b[2]);
   var len = va.distanceTo(vb);
-  var m = new THREE.Mesh(new THREE.CylinderGeometry(r2, r1, len, 7, 1), material);
+  var m = new THREE.Mesh(new THREE.CylinderGeometry(r2, r1, len, 10, 1), material);
   m.position.copy(va).add(vb).multiplyScalar(0.5);
   m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), vb.clone().sub(va).normalize());
   return m;
 }
 
+function contactShadow(w, d, opacity){
+  var m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), SP.M.shadowMat);
+  m.rotation.x = -Math.PI/2; m.position.y = 0.012; m.renderOrder = 2;
+  return m;
+}
+
 function makeAntler(side, M, scale){
+  // 細身で枝分かれしたニホンジカの角（骨〜樹皮寄りの色）
   var g = new THREE.Group();
-  var P = [[0,0,0],[0.10,0.16,0.02],[0.20,0.34,-0.02],[0.24,0.52,-0.10],[0.20,0.68,-0.06],[0.12,0.80,0.02]];
-  var R = [0.036,0.032,0.028,0.024,0.020,0.012];
+  var P = [[0,0,0],[0.055,0.13,-0.04],[0.115,0.29,-0.11],[0.14,0.45,-0.13],[0.10,0.58,-0.075],[0.045,0.66,0.02]];
+  var R = [0.027,0.022,0.018,0.015,0.011,0.006];
   function P2(p){ return [p[0]*side, p[1], p[2]]; }
   for (var i=0;i<P.length-1;i++) g.add(bone(P2(P[i]), P2(P[i+1]), R[i], R[i+1], M.antler));
   var tines = [
-    [P[1], [0.13, 0.33, 0.20], 0.022, 0.009],
-    [P[2], [0.28, 0.50, 0.16], 0.020, 0.008],
-    [P[3], [0.25, 0.70, 0.10], 0.017, 0.007],
-    [P[4], [0.17, 0.82, 0.10], 0.014, 0.006]
+    [P[1], [0.15, 0.20, 0.11], 0.014, 0.005],
+    [P[2], [0.235, 0.40, -0.005], 0.013, 0.005],
+    [P[3], [0.21, 0.56, -0.045], 0.012, 0.004],
+    [P[4], [0.135, 0.70, -0.045], 0.010, 0.004]
   ];
   tines.forEach(function(t){ g.add(bone(P2(t[0]), P2(t[1]), t[2], t[3], M.antler)); });
-  g.scale.setScalar(scale || 0.78);
+  var burr = new THREE.Mesh(new THREE.SphereGeometry(0.034, 8, 6), M.antler); burr.scale.set(1,0.8,1); g.add(burr);
+  g.scale.setScalar(scale || 0.8);
   return g;
 }
 
 function makeDeerHead(M){
   var head = new THREE.Group();
-  var skull = new THREE.Mesh(new THREE.SphereGeometry(0.15, 18, 14), M.fur); skull.scale.set(0.82,0.9,1.2); skull.position.set(0,0.03,0.02); head.add(skull);
-  var snout = new THREE.Mesh(new THREE.SphereGeometry(0.105, 14, 10), M.fur); snout.scale.set(0.62,0.72,1.75); snout.position.set(0,-0.035,0.21); head.add(snout);
-  var nose = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), M.nose); nose.position.set(0,-0.03,0.365); head.add(nose);
-  var eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 8), M.eye); eyeL.position.set(0.098,0.062,0.122); head.add(eyeL);
-  var eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 8), M.eye); eyeR.position.set(-0.098,0.062,0.122); head.add(eyeR);
-  var earL = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), M.fur); earL.scale.set(0.7,2.1,0.4); earL.position.set(0.14,0.14,-0.02); earL.rotation.z = -0.58; earL.rotation.y = 0.45; head.add(earL);
-  var earR = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), M.fur); earR.scale.set(0.7,2.1,0.4); earR.position.set(-0.14,0.14,-0.02); earR.rotation.z = 0.58; earR.rotation.y = -0.45; head.add(earR);
-  var antL = makeAntler(1, M, 0.78), antR = makeAntler(-1, M, 0.78);
-  antL.position.set(0.065,0.16,0.0); antR.position.set(-0.065,0.16,0.0);
+  // 頭蓋〜鼻筋〜マズルを一続きのロフトで
+  var skull = new THREE.Mesh(loftGeometry([
+    {z:-0.14, y:0.018, a:0.012, b:0.012},
+    {z:-0.115,y:0.024, a:0.052, b:0.056},
+    {z:-0.06, y:0.032, a:0.078, b:0.088},
+    {z: 0.00, y:0.030, a:0.082, b:0.086},
+    {z: 0.075,y:0.018, a:0.064, b:0.066},
+    {z: 0.15, y:0.003, a:0.048, b:0.050},
+    {z: 0.23, y:-0.009,a:0.039, b:0.040},
+    {z: 0.30, y:-0.016,a:0.032, b:0.031},
+    {z: 0.342,y:-0.020,a:0.014, b:0.014}
+  ], 18, false), M.fur);
+  head.add(skull);
+  // 下顎
+  var jaw = new THREE.Mesh(loftGeometry([
+    {z:-0.03, y:-0.010, a:0.052, b:0.045},
+    {z: 0.05, y:-0.040, a:0.047, b:0.038},
+    {z: 0.15, y:-0.050, a:0.035, b:0.027},
+    {z: 0.25, y:-0.050, a:0.027, b:0.019},
+    {z: 0.315,y:-0.046, a:0.013, b:0.010}
+  ], 12, false), M.fur);
+  head.add(jaw);
+  // 鼻孔・鼻先
+  var nose = new THREE.Mesh(new THREE.SphereGeometry(0.027, 12, 10), M.nose); nose.scale.set(1.12,0.80,0.70); nose.position.set(0,-0.019,0.336); head.add(nose);
+  // 口元の暗い線
+  var mouth = new THREE.Mesh(new THREE.BoxGeometry(0.052,0.006,0.012), M.socket); mouth.position.set(0,-0.040,0.315); head.add(mouth);
+  // 目（切れ長の暗い瞳＋まぶたの縁）
+  var rimL = new THREE.Mesh(new THREE.SphereGeometry(0.031, 12, 10), M.socket); rimL.scale.set(0.5,0.92,1.12); rimL.position.set(0.068,0.048,0.072); rimL.rotation.z = -0.2; head.add(rimL);
+  var rimR = new THREE.Mesh(new THREE.SphereGeometry(0.031, 12, 10), M.socket); rimR.scale.set(0.5,0.92,1.12); rimR.position.set(-0.068,0.048,0.072); rimR.rotation.z = 0.2; head.add(rimR);
+  var eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.024, 14, 10), M.eye); eyeL.scale.set(0.55,0.86,1.0); eyeL.position.set(0.081,0.048,0.078); head.add(eyeL);
+  var eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.024, 14, 10), M.eye); eyeR.scale.set(0.55,0.86,1.0); eyeR.position.set(-0.081,0.048,0.078); head.add(eyeR);
+  // 眉のふくらみ
+  var browL = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), M.socket); browL.scale.set(0.9,0.5,1.7); browL.position.set(0.070,0.086,0.070); browL.rotation.x = 0.15; head.add(browL);
+  var browR = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), M.socket); browR.scale.set(0.9,0.5,1.7); browR.position.set(-0.070,0.086,0.070); browR.rotation.x = 0.15; head.add(browR);
+  // 大きな立ち耳（内側の陰影つき）
+  function makeEar(side){
+    var eg = new THREE.Group();
+    var outer = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 12), M.fur); outer.scale.set(0.092, 0.23, 0.048); outer.position.set(0, 0.112, 0); eg.add(outer);
+    var inner = new THREE.Mesh(new THREE.SphereGeometry(0.5, 12, 10), M.earIn); inner.scale.set(0.052, 0.155, 0.026); inner.position.set(0, 0.112, 0.013); eg.add(inner);
+    eg.position.set(side*0.068, 0.098, -0.032);
+    eg.rotation.set(-0.22, side*0.5, side*-0.62);
+    return eg;
+  }
+  var earL = makeEar(1), earR = makeEar(-1); head.add(earL); head.add(earR);
+  // 角
+  var antL = makeAntler(1, M, 0.8), antR = makeAntler(-1, M, 0.8);
+  antL.position.set(0.052,0.108,-0.03); antR.position.set(-0.052,0.108,-0.03);
+  antL.rotation.x = -0.08; antR.rotation.x = -0.08;
   head.add(antL); head.add(antR);
   return { group: head, eyeL: eyeL, eyeR: eyeR, earL: earL, earR: earR, antL: antL, antR: antR };
 }
 
 function makeSittingDeer(M){
   var g = new THREE.Group(); var parts = {};
-  var body = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 18), M.furSpot); body.scale.set(0.60,0.58,1.24); body.position.set(0,0.37,0.0); g.add(body);
-  var shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.5, 18, 14), M.furSpot); shoulder.scale.set(0.52,0.5,0.56); shoulder.position.set(0,0.44,0.3); g.add(shoulder);
+  // ---- 胴体（座り姿勢のニホンジカ：胸を起こし、腰は丸く床へ） ----
+  var torso = new THREE.Mesh(loftGeometry([
+    {z:-0.70, y:0.30, a:0.012, b:0.012},
+    {z:-0.65, y:0.305,a:0.10,  b:0.14},
+    {z:-0.54, y:0.325,a:0.215, b:0.295},
+    {z:-0.36, y:0.345,a:0.265, b:0.335},
+    {z:-0.13, y:0.36, a:0.24,  b:0.335},
+    {z: 0.07, y:0.39, a:0.205, b:0.325},
+    {z: 0.23, y:0.44, a:0.19,  b:0.315},
+    {z: 0.35, y:0.455,a:0.155, b:0.265},
+    {z: 0.43, y:0.46, a:0.09,  b:0.16},
+    {z: 0.465,y:0.46, a:0.012, b:0.012}
+  ], 22, true), M.hideSpot);
+  g.add(torso);
+  // 胸のふくらみ（首の付け根のつなぎ目を隠す）
+  var brisket = new THREE.Mesh(new THREE.SphereGeometry(0.5, 18, 14), M.fur); brisket.scale.set(0.32, 0.46, 0.30); brisket.position.set(0, 0.385, 0.375); g.add(brisket);
+  // 腿のふくらみ（左右の腰）
   [1,-1].forEach(function(s){
-    var h = new THREE.Mesh(new THREE.SphereGeometry(0.5, 18, 14), M.furSpot); h.scale.set(0.28,0.33,0.40); h.position.set(s*0.16,0.30,-0.20); g.add(h);
+    var h = new THREE.Mesh(new THREE.SphereGeometry(0.5, 20, 16), M.furSpot); h.scale.set(0.38, 0.52, 0.64); h.position.set(s*0.185, 0.275, -0.24); g.add(h);
   });
-  var tail = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), M.belly); tail.scale.set(0.8,1.2,0.8); tail.position.set(0,0.46,-0.64); g.add(tail);
-  // folded front legs tucked under chest, hooves forward on the floor
+  // 白い尻斑と尾
+  var rump = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 10), M.belly); rump.scale.set(0.36, 0.28, 0.14); rump.position.set(0, 0.335, -0.665); g.add(rump);
+  var tail = new THREE.Mesh(new THREE.SphereGeometry(0.5, 12, 10), M.belly); tail.scale.set(0.13, 0.24, 0.09); tail.position.set(0, 0.40, -0.69); tail.rotation.x = -0.35; g.add(tail);
+  // ---- たたんだ脚 ----
   [1,-1].forEach(function(s){
-    var knee = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), M.fur); knee.scale.set(1.0,0.62,1.5); knee.position.set(s*0.155,0.07,0.22); g.add(knee);
-    var hoof = new THREE.Mesh(new THREE.BoxGeometry(0.055,0.036,0.075), M.hoof); hoof.position.set(s*0.115,0.03,0.425); hoof.rotation.x = 0.08; g.add(hoof);
+    // 前脚：肩から膝、床に沿って伸ばした管骨とひづめ
+    g.add(bone([s*0.135,0.43,0.275],[s*0.132,0.16,0.355],0.058,0.040,M.fur));
+    var knee = new THREE.Mesh(new THREE.SphereGeometry(0.050, 12, 10), M.fur); knee.scale.set(1,0.9,1.2); knee.position.set(s*0.132,0.140,0.360); g.add(knee);
+    g.add(bone([s*0.130,0.072,0.37],[s*0.118,0.046,0.60],0.038,0.030,M.fur));
+    var hs = new THREE.SphereGeometry(0.5, 10, 8);
+    var h1 = new THREE.Mesh(hs, M.hoof); h1.scale.set(0.05,0.06,0.125); h1.position.set(s*0.104,0.030,0.635); h1.rotation.y = s*0.10; g.add(h1);
+    var h2 = new THREE.Mesh(hs, M.hoof); h2.scale.set(0.05,0.06,0.125); h2.position.set(s*0.130,0.030,0.635); h2.rotation.y = s*-0.10; g.add(h2);
+    // 後脚：腿の横から床へ折りたたみ、ひづめを前方に
+    g.add(bone([s*0.275,0.20,-0.32],[s*0.29,0.075,-0.02],0.062,0.042,M.fur));
+    g.add(bone([s*0.29,0.07,-0.02],[s*0.27,0.05,0.10],0.040,0.032,M.fur));
+    var hh = new THREE.Mesh(hs, M.hoof); hh.scale.set(0.055,0.062,0.12); hh.position.set(s*0.268,0.034,0.13); g.add(hh);
   });
-  var neck = new THREE.Group(); neck.position.set(0,0.56,0.42); g.add(neck);
-  var neckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.066,0.108,0.46,14), M.fur); neckMesh.position.set(0,0.18,0.085); neckMesh.rotation.x = 0.50; neck.add(neckMesh);
+  // ---- 首（細く長い） ----
+  var neck = new THREE.Group(); neck.position.set(0,0.55,0.33); g.add(neck);
+  var neckGeo = loftGeometry([
+    {z:0.00, y:0.004,a:0.135,b:0.150},
+    {z:0.10, y:0.008,a:0.112,b:0.126},
+    {z:0.22, y:0.012,a:0.088,b:0.100},
+    {z:0.34, y:0.010,a:0.072,b:0.082},
+    {z:0.43, y:0.002,a:0.064,b:0.072},
+    {z:0.48, y:0.000,a:0.050,b:0.056}
+  ], 16, false);
+  var neckMesh = new THREE.Mesh(neckGeo, M.fur);
+  neckMesh.rotation.x = -Math.PI/2 + 0.24; neck.add(neckMesh);
   var hd = makeDeerHead(M);
-  hd.group.scale.setScalar(1.16); hd.group.position.set(0,0.40,0.225); neck.add(hd.group);
+  hd.group.position.set(0, 0.445, 0.105); hd.group.rotation.x = -0.14; neck.add(hd.group);
   parts.neck = neck; parts.head = hd.group; parts.eyeL = hd.eyeL; parts.eyeR = hd.eyeR; parts.earL = hd.earL; parts.earR = hd.earR;
   var glowTex = new THREE.CanvasTexture(glowCanvas('rgba(255,60,30,1)'));
   var glowMat = new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.95 });
-  var gL = new THREE.Sprite(glowMat); gL.scale.set(0.24,0.24,1); gL.position.set(0.098,0.062,0.155); gL.visible = false;
-  var gR = new THREE.Sprite(glowMat.clone()); gR.scale.set(0.24,0.24,1); gR.position.set(-0.098,0.062,0.155); gR.visible = false;
+  var gL = new THREE.Sprite(glowMat); gL.scale.set(0.24,0.24,1); gL.position.set(0.10,0.048,0.10); gL.visible = false;
+  var gR = new THREE.Sprite(glowMat.clone()); gR.scale.set(0.24,0.24,1); gR.position.set(-0.10,0.048,0.10); gR.visible = false;
   hd.group.add(gL); hd.group.add(gR);
   parts.glowL = gL; parts.glowR = gR;
-  var eyeLight = new THREE.PointLight(0xff2a12, 0, 4.5, 2); eyeLight.position.set(0,0.06,0.35); hd.group.add(eyeLight);
+  var eyeLight = new THREE.PointLight(0xff2a12, 0, 4.5, 2); eyeLight.position.set(0,0.05,0.30); hd.group.add(eyeLight);
   parts.eyeLight = eyeLight;
+  // 接地影（胴体下の濃いソフトシャドウ）
+  var sh = contactShadow(1.05, 1.75, 0.9); sh.position.set(0, 0.012, -0.10); g.add(sh);
+  var sh2 = contactShadow(1.5, 2.15, 0.55); sh2.position.set(0, 0.010, -0.06); sh2.material = sh.material; g.add(sh2);
   // senbei bundle held in the front hooves (hidden normally)
   var bundle = new THREE.Group();
   var senbeiMat = new THREE.MeshStandardMaterial({ color: 0xc08a44, roughness: 0.85 });
@@ -844,7 +1089,8 @@ function makeStandingDeer(M){
   var tail = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), M.belly); tail.scale.set(0.8,1.2,0.8); tail.position.set(0,0.78,-0.26); g.add(tail);
   var neck = new THREE.Group(); neck.position.set(0,1.5,0.06); g.add(neck);
   var neckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.145,0.5,12), M.fur); neckMesh.position.set(0,0.2,0.06); neckMesh.rotation.x = 0.3; neck.add(neckMesh);
-  var hd = makeDeerHead(M); hd.group.position.set(0,0.42,0.16); neck.add(hd.group);
+  var hd = makeDeerHead(M); hd.group.position.set(0,0.40,0.13); hd.group.rotation.x = -0.10; neck.add(hd.group);
+  var csh = contactShadow(1.0, 1.0, 0.8); csh.position.set(0, 0.012, 0.05); g.add(csh);
   parts.neck = neck; parts.head = hd.group;
   g.userData.parts = parts;
   g.userData.headY = 2.05;
@@ -877,6 +1123,7 @@ function makeDaibutsu(){
   var nose = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), bronze); nose.scale.set(0.8,1.2,0.8); nose.position.set(0,1.34,0.24); g.add(nose);
   var halo = new THREE.Mesh(new THREE.CylinderGeometry(0.44,0.44,0.025,28), bronze2); halo.rotation.x = Math.PI/2; halo.position.set(0,1.42,-0.14); g.add(halo);
   g.scale.setScalar(1.05);
+  var dsh = contactShadow(1.15, 1.15, 0.8); dsh.position.set(0, 0.012, 0.02); g.add(dsh);
   return g;
 }
 
@@ -915,6 +1162,7 @@ function makeSentokun(){
   var smile = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.012, 6, 16, Math.PI), dark); smile.rotation.z = Math.PI; smile.position.set(0,0.955,0.292); g.add(smile);
   var topknot = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), dark); topknot.position.set(0,1.34,0); g.add(topknot);
   g.scale.setScalar(1.05);
+  var ssh = contactShadow(1.2, 1.2, 0.8); ssh.position.set(0, 0.012, 0.02); g.add(ssh);
   return g;
 }
 
@@ -925,10 +1173,10 @@ function buildScene(){
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.0;
   scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x080a0e);
-  scene.fog = new THREE.Fog(0x0a0d12, 15, 38);
+  scene.background = new THREE.Color(0x05080b);
+  scene.fog = new THREE.Fog(0x090d12, 11, 35);
   camera = new THREE.PerspectiveCamera(fovFor(window.innerWidth / window.innerHeight), window.innerWidth / window.innerHeight, 0.05, 80);
   camera.rotation.order = 'YXZ';
 
@@ -939,22 +1187,39 @@ function buildScene(){
     ceil: ctex(ceilingCanvas(), 4, 14),
     tactile: ctex(tactileCanvas(), 1, LEN/0.3)
   };
-  SP.tex.wall.anisotropy = 8; SP.tex.floor.anisotropy = 8;
+  SP.tex.wall.anisotropy = 8; SP.tex.floor.anisotropy = 8; SP.tex.tactile.anisotropy = 8;
+  SP.tex.wallBump = SP.tex.wall.clone(); SP.tex.wallBump.needsUpdate = true;
+  SP.tex.floorBump = SP.tex.floor.clone(); SP.tex.floorBump.needsUpdate = true;
+  SP.aoBottom = new THREE.CanvasTexture(aoStripCanvas(false));
+  SP.aoTop = new THREE.CanvasTexture(aoStripCanvas(true));
+  SP.aoSide = new THREE.CanvasTexture(aoFloorStripCanvas());
 
-  // floor
-  var floorMat = new THREE.MeshStandardMaterial({ map: SP.tex.floor, roughness: 0.82, metalness: 0.03 });
+  // floor（うっすら湿ったタイルの照り）
+  var floorMat = new THREE.MeshStandardMaterial({ map: SP.tex.floor, bumpMap: SP.tex.floorBump, bumpScale: 0.012, roughness: 0.55, metalness: 0.07, color: 0xdfe4e2 });
   var floor = new THREE.Mesh(new THREE.PlaneGeometry(W, LEN), floorMat);
   floor.rotation.x = -Math.PI/2; floor.position.set(0, 0, -LEN/2); scene.add(floor);
 
   // ceiling
-  var ceilMat = new THREE.MeshStandardMaterial({ map: SP.tex.ceil, roughness: 0.9, metalness: 0.0 });
+  var ceilMat = new THREE.MeshStandardMaterial({ map: SP.tex.ceil, roughness: 0.92, metalness: 0.0, color: 0xe9ecea });
   var ceil = new THREE.Mesh(new THREE.PlaneGeometry(W, LEN), ceilMat);
   ceil.rotation.x = Math.PI/2; ceil.position.set(0, H, -LEN/2); scene.add(ceil);
 
-  // walls
-  var wallMat = new THREE.MeshStandardMaterial({ map: SP.tex.wall, roughness: 0.55, metalness: 0.04 });
+  // walls（タイルの目地をバンプで）
+  var wallMat = new THREE.MeshStandardMaterial({ map: SP.tex.wall, bumpMap: SP.tex.wallBump, bumpScale: 0.02, roughness: 0.48, metalness: 0.05, color: 0xe3e8e6 });
   var wl = new THREE.Mesh(new THREE.PlaneGeometry(LEN, H), wallMat); wl.rotation.y = Math.PI/2; wl.position.set(-HALF, H/2, -LEN/2); scene.add(wl);
   var wr = new THREE.Mesh(new THREE.PlaneGeometry(LEN, H), wallMat); wr.rotation.y = -Math.PI/2; wr.position.set(HALF, H/2, -LEN/2); scene.add(wr);
+
+  // 壁の下端・上端の汚れ（環境遮蔽っぽいグラデーション）
+  var aoMatB = new THREE.MeshBasicMaterial({ map: SP.aoBottom, transparent: true, depthWrite: false });
+  var aoMatT = new THREE.MeshBasicMaterial({ map: SP.aoTop, transparent: true, depthWrite: false });
+  [1,-1].forEach(function(side){
+    var b1 = new THREE.Mesh(new THREE.PlaneGeometry(LEN, 0.95), aoMatB);
+    b1.rotation.y = side > 0 ? -Math.PI/2 : Math.PI/2; b1.position.set(side*(HALF-0.004), 0.475, -LEN/2); scene.add(b1);
+    var b2 = new THREE.Mesh(new THREE.PlaneGeometry(LEN, 0.34), aoMatT);
+    b2.rotation.y = side > 0 ? -Math.PI/2 : Math.PI/2; b2.position.set(side*(HALF-0.004), H-0.17, -LEN/2); scene.add(b2);
+    var b3 = new THREE.Mesh(new THREE.PlaneGeometry(0.62, LEN), new THREE.MeshBasicMaterial({ map: SP.aoSide, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+    b3.rotation.x = -Math.PI/2; b3.scale.x = side; b3.position.set(side*(HALF-0.31), 0.006, -LEN/2); b3.renderOrder = 1; scene.add(b3);
+  });
 
   // entrance back wall (dark tiled) at z=+0.6
   var backMat = new THREE.MeshStandardMaterial({ map: SP.tex.wall.clone(), color: 0x3a3d42, roughness: 0.7 });
@@ -965,15 +1230,15 @@ function buildScene(){
   var pilMat = new THREE.MeshStandardMaterial({ map: SP.tex.wall.clone(), roughness: 0.42 });
   pilMat.map.needsUpdate = true; pilMat.map.repeat.set(0.5, H/1.2);
   var pil = new THREE.Mesh(new THREE.BoxGeometry(0.26, H, 1.3), pilMat); pil.position.set(-HALF + 0.13, H/2, -1.5); scene.add(pil);
-  var beam = new THREE.Mesh(new THREE.BoxGeometry(W, 0.16, 0.5), new THREE.MeshStandardMaterial({ color: 0xa9a89f, roughness: 0.9 })); beam.position.set(0, H - 0.08, -1.5); scene.add(beam);
+  var beam = new THREE.Mesh(new THREE.BoxGeometry(W, 0.16, 0.5), new THREE.MeshStandardMaterial({ color: 0x96968e, roughness: 0.9 })); beam.position.set(0, H - 0.08, -1.5); scene.add(beam);
   // ceiling beams for depth
   for (var bz=-6.5; bz>-26; bz-=6.5){
-    var b2 = new THREE.Mesh(new THREE.BoxGeometry(W, 0.1, 0.24), new THREE.MeshStandardMaterial({ color: 0x9c9b92, roughness: 0.9 }));
+    var b2 = new THREE.Mesh(new THREE.BoxGeometry(W, 0.1, 0.24), new THREE.MeshStandardMaterial({ color: 0x8b8c84, roughness: 0.9 }));
     b2.position.set(0, H - 0.05, bz); scene.add(b2);
   }
 
   // handrails (2 per side) + brackets
-  var railMat = new THREE.MeshStandardMaterial({ color: 0x9aa1a8, roughness: 0.3, metalness: 0.85 });
+  var railMat = new THREE.MeshStandardMaterial({ color: 0x858d94, roughness: 0.34, metalness: 0.88 });
   [1,-1].forEach(function(side){
     [0.78, 0.6].forEach(function(y){
       var rail = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, LEN - 3.2, 10), railMat);
@@ -986,7 +1251,7 @@ function buildScene(){
   });
 
   // conduit pipe along top of left wall + fire alarm
-  var pipeMat = new THREE.MeshStandardMaterial({ color: 0xb9bab4, roughness: 0.5, metalness: 0.5 });
+  var pipeMat = new THREE.MeshStandardMaterial({ color: 0x9ea29c, roughness: 0.52, metalness: 0.55 });
   var conduit = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, LEN - 2, 8), pipeMat); conduit.rotation.x = Math.PI/2; conduit.position.set(-HALF + 0.05, 2.12, -LEN/2); scene.add(conduit);
   var alarm = new THREE.Group(); alarm.position.set(-HALF + 0.03, 1.52, -3.0);
   var abox = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.27, 0.18), new THREE.MeshStandardMaterial({ color: 0xf0ede2, roughness: 0.5 })); alarm.add(abox);
@@ -996,8 +1261,8 @@ function buildScene(){
   scene.add(alarm);
 
   // tactile strip
-  SP.stripMat = new THREE.MeshStandardMaterial({ map: SP.tex.tactile, roughness: 0.72, metalness: 0.02, color: 0xffffff });
-  var strip = new THREE.Mesh(new THREE.PlaneGeometry(0.28, LEN - 1.0), SP.stripMat);
+  SP.stripMat = new THREE.MeshStandardMaterial({ map: SP.tex.tactile, roughness: 0.62, metalness: 0.03, color: 0xe8e2d6 });
+  var strip = new THREE.Mesh(new THREE.PlaneGeometry(0.29, LEN - 1.0), SP.stripMat);
   strip.rotation.x = -Math.PI/2; strip.position.set(0.55, 0.013, -LEN/2); scene.add(strip);
   SP.strip = strip;
 
@@ -1015,9 +1280,10 @@ function buildScene(){
   SP.senbeiRow.visible = false; scene.add(SP.senbeiRow);
 
   // fluorescent fixtures + lights
-  SP.tubes = []; SP.tubeMats = []; SP.lights = [];
-  var tubeMatBase = new THREE.MeshBasicMaterial({ color: 0xdcecf7 });
-  var housingMat = new THREE.MeshStandardMaterial({ color: 0xd9dbd6, roughness: 0.5, metalness: 0.3 });
+  SP.tubes = []; SP.tubeMats = []; SP.lights = []; SP.tubeGlows = [];
+  var tubeMatBase = new THREE.MeshBasicMaterial({ color: 0xdcf0fa });
+  var housingMat = new THREE.MeshStandardMaterial({ color: 0xb9bcb8, roughness: 0.55, metalness: 0.3 });
+  var glowTexW = new THREE.CanvasTexture(glowWhiteCanvas()); glowTexW.encoding = THREE.sRGBEncoding;
   var fixtureZ = [-3.0, -7.4, -11.8, -16.2, -20.6, -24.6];
   fixtureZ.forEach(function(z, idx){
     [1,-1].forEach(function(side){
@@ -1026,14 +1292,17 @@ function buildScene(){
       var tm = tubeMatBase.clone();
       var tube = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.05, 1.12), tm); tube.position.y = -0.045; grp.add(tube);
       scene.add(grp); SP.tubes.push(tube); SP.tubeMats.push(tm);
+      // 蛍光灯のにじみ
+      var gs = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexW, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.34, color: 0xbcdcf5 }));
+      gs.scale.set(1.45, 0.62, 1); gs.position.set(side*1.30, H - 0.27, z); scene.add(gs); SP.tubeGlows.push(gs);
     });
-    var pl = new THREE.PointLight(0xd8ecff, 0.46, 11.5, 1.6);
+    var pl = new THREE.PointLight(0xcfe6ff, 0.52, 12.5, 1.9);
     pl.position.set(0, H - 0.35, z); scene.add(pl); SP.lights.push(pl);
   });
-  // base light levels
-  SP.amb = new THREE.HemisphereLight(0xd7e4f2, 0x262622, 0.5); scene.add(SP.amb);
-  SP.amb2 = new THREE.AmbientLight(0x8b96a5, 0.12); scene.add(SP.amb2);
-  SP.baseAmb = 0.5; SP.baseAmb2 = 0.12;
+  // base light levels（冷たく薄暗い地下道の空気）
+  SP.amb = new THREE.HemisphereLight(0xa9c4d6, 0x4a5453, 0.46); scene.add(SP.amb);
+  SP.amb2 = new THREE.AmbientLight(0x6f8794, 0.08); scene.add(SP.amb2);
+  SP.baseAmb = 0.46; SP.baseAmb2 = 0.08;
 
   // far wall + noticeboard + posters
   SP.farWall = new THREE.Mesh(new THREE.PlaneGeometry(W, H), wallMat.clone()); SP.farWall.material.map = SP.tex.wall.clone(); SP.farWall.material.map.repeat.set(2.2, 2.08); SP.farWall.material.map.needsUpdate = true;
@@ -1043,20 +1312,30 @@ function buildScene(){
   // noticeboard
   SP.signCanvas = makeCanvas(512, 384); SP.signCtx = SP.signCanvas.getContext('2d');
   SP.signTex = new THREE.CanvasTexture(SP.signCanvas); SP.signTex.encoding = THREE.sRGBEncoding; SP.signTex.anisotropy = 8;
-  var boardFrame = new THREE.Mesh(new THREE.BoxGeometry(1.56, 1.0, 0.045), new THREE.MeshStandardMaterial({ color: 0x6a665c, roughness: 0.7 }));
-  boardFrame.position.set(-0.78, 1.62, FARZ + 0.035); SP.signGroup.add(boardFrame);
-  var board = new THREE.Mesh(new THREE.PlaneGeometry(1.46, 0.92), new THREE.MeshStandardMaterial({ map: SP.signTex, roughness: 0.65 }));
-  board.position.set(-0.78, 1.62, FARZ + 0.06); SP.signGroup.add(board);
-  // poster A (鹿に注意)
-  SP.posterACanvas = makeCanvas(256, 352); SP.posterACtx = SP.posterACanvas.getContext('2d'); drawPosterDeer(SP.posterACtx, false);
+  var boardFrame = new THREE.Mesh(new THREE.BoxGeometry(1.56, 1.0, 0.045), new THREE.MeshStandardMaterial({ color: 0x5f5c54, roughness: 0.7 }));
+  boardFrame.position.set(0, 1.62, FARZ + 0.035); SP.signGroup.add(boardFrame);
+  var board = new THREE.Mesh(new THREE.PlaneGeometry(1.46, 0.92), new THREE.MeshStandardMaterial({ map: SP.signTex, roughness: 0.62 }));
+  board.position.set(0, 1.62, FARZ + 0.06); SP.signGroup.add(board);
+  // ---- 途中の壁の張り紙（右壁・手すりの上〜目の高さ・歩いていて視界に入る位置） ----
+  var POSTER_Z_A = -11.55, POSTER_Z_B = -12.46, POSTER_Y = 1.62, POSTER_X = HALF - 0.024;
+  SP.posterACanvas = makeCanvas(512, 704); SP.posterACtx = SP.posterACanvas.getContext('2d'); drawPosterDeer(SP.posterACtx, false);
   SP.posterATex = new THREE.CanvasTexture(SP.posterACanvas); SP.posterATex.encoding = THREE.sRGBEncoding; SP.posterATex.anisotropy = 8;
-  var pA = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.77), new THREE.MeshStandardMaterial({ map: SP.posterATex, roughness: 0.7 }));
-  pA.position.set(0.42, 1.66, FARZ + 0.035); SP.signGroup.add(pA); SP.posterA = pA;
+  var pA = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.8525), new THREE.MeshStandardMaterial({ map: SP.posterATex, roughness: 0.72, metalness: 0.0 }));
+  pA.rotation.y = -Math.PI/2; pA.position.set(POSTER_X, POSTER_Y, POSTER_Z_A); SP.signGroup.add(pA); SP.posterA = pA;
   // poster B (鹿せんべいを持たないこと)
-  SP.posterBCanvas = makeCanvas(256, 352); SP.posterBCtx = SP.posterBCanvas.getContext('2d'); drawPosterSenbei(SP.posterBCtx);
+  SP.posterBCanvas = makeCanvas(512, 704); SP.posterBCtx = SP.posterBCanvas.getContext('2d'); drawPosterSenbei(SP.posterBCtx);
   SP.posterBTex = new THREE.CanvasTexture(SP.posterBCanvas); SP.posterBTex.encoding = THREE.sRGBEncoding; SP.posterBTex.anisotropy = 8;
-  var pB = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.77), new THREE.MeshStandardMaterial({ map: SP.posterBTex, roughness: 0.7 }));
-  pB.position.set(1.14, 1.66, FARZ + 0.035); SP.signGroup.add(pB); SP.posterB = pB;
+  var pB = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.8525), new THREE.MeshStandardMaterial({ map: SP.posterBTex, roughness: 0.72, metalness: 0.0 }));
+  pB.rotation.y = -Math.PI/2; pB.position.set(POSTER_X, POSTER_Y, POSTER_Z_B); SP.signGroup.add(pB); SP.posterB = pB;
+  // 養生テープ風の四隅（貼り付けた感）
+  var tapeMat = new THREE.MeshStandardMaterial({ color: 0xb9b28a, roughness: 0.8 });
+  [POSTER_Z_A, POSTER_Z_B].forEach(function(pz){
+    [1,-1].forEach(function(sy){
+      var tp = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.05, 0.14), tapeMat);
+      tp.position.set(HALF - 0.018, POSTER_Y + sy*0.425, pz); tp.rotation.x = 0.5*sy; SP.signGroup.add(tp);
+    });
+  });
+  SP.posterPos = { A: [POSTER_X, POSTER_Y, POSTER_Z_A], B: [POSTER_X, POSTER_Y, POSTER_Z_B] };
   // number plate on left wall near entrance
   SP.plateCanvas = makeCanvas(128,128); SP.plateCtx = SP.plateCanvas.getContext('2d'); drawPlate(SP.plateCtx, 0);
   SP.plateTex = new THREE.CanvasTexture(SP.plateCanvas); SP.plateTex.encoding = THREE.sRGBEncoding;
@@ -1100,7 +1379,8 @@ var S = {
   playT: 0,
   plan: [],
   cleared: false,
-  busy: false
+  busy: false,
+  bowSeen: false
 };
 var player = { x: 0.05, z: START_Z, yaw: 0, pitch: 0 };
 var walkPhase = 0, lastStepIdx = 0;
@@ -1121,8 +1401,8 @@ function drawSigns(n, exitMode){
 /* lights */
 function setLights(k, red){
   for (var i=0;i<SP.lights.length;i++){
-    SP.lights[i].intensity = 0.46 * k;
-    if (red) SP.lights[i].color.setHex(0xff2a12); else SP.lights[i].color.setHex(0xd8ecff);
+    SP.lights[i].intensity = 0.52 * k;
+    if (red) SP.lights[i].color.setHex(0xff2a12); else SP.lights[i].color.setHex(0xcfe6ff);
   }
   for (var j=0;j<SP.tubeMats.length;j++){
     SP.tubeMats[j].color.setHex(red ? 0xff2a14 : 0xdcecf7);
@@ -1141,7 +1421,9 @@ function applyCorridor(n, anomalyId){
   // reset defaults
   SP.deer.visible = true;
   SP.deer.position.set(DEER_X, 0, DEER_Z); SP.deer.rotation.set(0, 0.28, 0); SP.deer.scale.setScalar(1.1);
-  P.neck.rotation.set(0,0,0); P.head.rotation.set(0,0,0);
+  P.neck.rotation.set(0,0,0); P.head.rotation.set(-0.14,0,0);
+  P.neck.position.set(0,0.55,0.33);
+  bowPhase = 0; S.bowSeen = false;
   P.eyeL.material = SP.M.eye; P.eyeR.material = SP.M.eye;
   P.glowL.visible = false; P.glowR.visible = false; P.eyeLight.intensity = 0;
   P.bundle.visible = false;
@@ -1177,8 +1459,6 @@ function applyCorridor(n, anomalyId){
     case 'deer_chase':
       SP.deer.visible = false;
       SP.chaseDeer.visible = true;
-      break;
-    case 'deer_bow':
       break;
     case 'deer_senbei_stack':
       P.bundle.visible = true;
@@ -1262,6 +1542,10 @@ function showResetOverlay(kind, anomalyId){
     $('#rvKick').textContent = 'MISSED ANOMALY';
     $('#rvBig').textContent = '異変：' + (a ? a.name : '');
     $('#rvLine').textContent = a ? a.desc : '';
+  } else if (S.bowSeen){
+    $('#rvKick').textContent = 'NO ANOMALY — IT WAS NORMAL';
+    $('#rvBig').textContent = '鹿がお辞儀をするのは、奈良では通常です。';
+    $('#rvLine').textContent = '近づくとペコッと頭を下げる鹿。奈良では当たり前の挨拶——ただの近鉄奈良の日常。安心して奥へ進もう。';
   } else {
     $('#rvKick').textContent = 'NO ANOMALY — IT WAS NORMAL';
     $('#rvBig').textContent = '鹿がいるのは、奈良では通常です。';
@@ -1419,7 +1703,7 @@ function showResult(cleared, reached, title, time){
     title: title,
     big: cleared ? '8番出口' : (reached + '番出口'), bigLabel: cleared ? '到達' : '途中',
     tier: tier,
-    comment: cleared ? (S.mistakes === 0 ? 'ノーミス脱出。鹿がいるのは通常です。' : '鹿に惑わされず、地上へ。') : '地下道の出口はまだ先。',
+    comment: cleared ? (S.mistakes === 0 ? 'ノーミス脱出。鹿がお辞儀しても通常です。' : '鹿に惑わされず、地上へ。') : '地下道の出口はまだ先。',
     subs: ['やり直し ' + S.mistakes + '回 ／ ' + fmtTime(time), '発見した異変 ' + foundCount() + '/' + TOTAL],
     tag: '8番鹿口', url: url
   });
@@ -1430,7 +1714,7 @@ function showResult(cleared, reached, title, time){
         title: title, tier: tier,
         big: cleared ? '8' : String(reached), bigLabel: cleared ? '到達出口' : '途中出口', unit: '番',
         rows: [['クリアタイム', fmtTime(time)], ['やり直し回数', S.mistakes + '回'], ['発見した異変', foundCount() + ' / ' + TOTAL]],
-        comment: '鹿がいるのは、奈良では通常です。',
+        comment: '鹿がいるのも、お辞儀するのも、奈良では通常です。',
         tag: '#8番鹿口', url: url, accent: ['#ffd166', '#ff7a3d']
       });
     }
@@ -1663,28 +1947,25 @@ function updateDeer(dt){
     twistAngle += dt * 1.65;
     P.neck.rotation.y = twistAngle;
     P.neck.rotation.x = Math.sin(animT * 0.7) * 0.05;
-  } else if (id === 'deer_bow' && active){
-    var dist = Math.hypot(player.x - SP.deer.position.x, player.z - SP.deer.position.z);
-    var bowing = (player.z > SP.deer.position.z) && dist < 6.5 && S.phase === 'play';
-    var target = 0;
-    if (bowing){
-      bowPhase += dt * 0.82;
-      var ph = bowPhase % 1;
-      target = 1.12 * (0.5 - 0.5 * Math.cos(ph * Math.PI * 2));
-      var prev = bowPhase - dt * 0.82;
-      if (Math.floor(ph * 2) !== Math.floor((prev % 1) * 2)) sfx.bow();
-      // body follows a little
-      P.neck.rotation.x = lerp(P.neck.rotation.x, target, 0.35);
-      P.neck.position.y = 0.56 - 0.14 * (target / 1.12);
-      P.neck.position.z = 0.42 + 0.10 * (target / 1.12);
-    } else {
-      P.neck.rotation.x = lerp(P.neck.rotation.x, 0, 0.12);
-      P.neck.position.y = 0.56; P.neck.position.z = 0.42;
-    }
   } else if (active){
+    // 通常通路：近づくと座ったまま静かにペコッとお辞儀（奈良では通常）
+    var normalBow = !id && SP.deer.visible && S.phase === 'play';
+    var bdist = Math.hypot(player.x - SP.deer.position.x, player.z - SP.deer.position.z);
+    if (normalBow && player.z > SP.deer.position.z && bdist < 6.5){
+      bowPhase += dt * 0.82;
+      var bph = bowPhase % 1;
+      var btar = 1.02 * (0.5 - 0.5 * Math.cos(bph * Math.PI * 2));
+      var bprev = bowPhase - dt * 0.82;
+      if (Math.floor(bph * 2) !== Math.floor((bprev % 1) * 2)) sfx.bow();
+      P.neck.rotation.x = lerp(P.neck.rotation.x, btar, 0.35);
+      P.neck.position.y = 0.55 - 0.12 * (btar / 1.02);
+      P.neck.position.z = 0.33 + 0.09 * (btar / 1.02);
+      S.bowSeen = true;
+    } else {
+      P.neck.position.y = 0.55; P.neck.position.z = 0.33;
+      P.neck.rotation.x = lerp(P.neck.rotation.x, 0, 0.12);
+    }
     // natural head follow (clamped)
-    P.neck.position.y = 0.56; P.neck.position.z = 0.42;
-    if (id !== 'deer_bow') P.neck.rotation.x = lerp(P.neck.rotation.x, 0, 0.1);
     var dx = player.x - SP.deer.position.x, dz = player.z - SP.deer.position.z;
     var ang = Math.atan2(dx, dz) - SP.deer.rotation.y;
     while (ang > Math.PI) ang -= Math.PI*2;
@@ -1767,6 +2048,7 @@ function loop(t){
     // gentle idle look on title
     var wide = (window.innerWidth / window.innerHeight) > 1.2;
     player.x = 0.05; player.z = START_Z; player.yaw = wide ? (-0.52 + Math.sin(animT * 0.25) * 0.06) : (Math.sin(animT * 0.25) * 0.12); player.pitch = Math.sin(animT * 0.18) * 0.02;
+    if (OG_MODE){ player.x = 0.28; player.z = -2.35; player.yaw = 0.50; player.pitch = -0.03; }
     camera.position.set(player.x, PLAYER_H + Math.sin(animT * 1.4) * 0.01, player.z);
     camera.rotation.y = player.yaw; camera.rotation.x = player.pitch; camera.rotation.z = 0;
     updateDeer(dt);
@@ -1807,9 +2089,9 @@ setMuted(muted);
 placePlayer();
 applyCorridor(0, null);
 refreshTitleMeta();
-// URL ?og=1 : clean scene shot for OGP capture
+// URL ?og=1 : clean scene shot for OGP capture（鹿＝左・点字ブロック＝右の実配置のまま、鹿と途中の壁の張り紙が映る構図）
 if (/[?&]og=1/.test(location.search)){
-  showScreen(null); $('#hud').classList.remove('on'); player.x = 0.25; player.z = -2.4; player.yaw = 0.03; player.pitch = -0.02;
+  showScreen(null); $('#hud').classList.remove('on'); $('#grain').style.display = 'none';
 }
 lastT = performance.now();
 requestAnimationFrame(loop);
@@ -1822,6 +2104,7 @@ window.GAME = {
     return { phase: S.phase, n: S.n, anomaly: S.anomalyId, mistakes: S.mistakes, playT: Math.round(S.playT*100)/100,
       cleared: S.cleared, found: foundCount(), total: TOTAL, x: Math.round(player.x*100)/100, z: Math.round(player.z*100)/100,
       yaw: Math.round(player.yaw*100)/100, pitch: Math.round(player.pitch*100)/100, plan: S.plan.slice(),
+      bowSeen: !!S.bowSeen, neckX: Math.round(SP.deer.userData.parts.neck.rotation.x*100)/100,
       deerVisible: SP.deer.visible, chaseVisible: SP.chaseDeer.visible, busy: S.busy };
   },
   start: function(){ startRun(); },
